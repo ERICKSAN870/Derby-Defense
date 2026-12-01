@@ -333,7 +333,7 @@
   @media(max-width:640px){.pcols{grid-template-columns:1fr}.pmed{grid-template-columns:repeat(2,1fr)}}
   /* --- buzón --- */
   #hubMail{position:relative;padding:0}
-  #mailBadge,#dailyBadge{position:absolute;right:-10px;top:-10px;min-width:22px;height:22px;border-radius:50%;background:#e53935;border:2px solid #fff;color:#fff;font:14px/20px 'Lilita One',sans-serif;font-style:normal;animation:mbP 1s ease-in-out infinite}
+  #mailBadge,#dailyBadge,#achBadge{position:absolute;right:-10px;top:-10px;min-width:22px;height:22px;border-radius:50%;background:#e53935;border:2px solid #fff;color:#fff;font:14px/20px 'Lilita One',sans-serif;font-style:normal;animation:mbP 1s ease-in-out infinite}
   @keyframes mbP{50%{transform:scale(1.18)}}
   #menu.prof .mail{width:min(720px,94vw)}
   .mtitle{text-align:center;margin:0 0 10px}
@@ -400,6 +400,27 @@
   .dwait{text-align:center;font-size:15px;color:#b3c7e6}
   .dmis .mclaim{display:block;padding:6px 8px;font-size:14px;margin:0}
   @media(max-width:640px){.dcal{grid-template-columns:repeat(4,1fr)}.dmis{grid-template-columns:1fr auto}}
+  /* --- logros --- */
+  #hubAch{position:relative;padding:0}
+  #menu.prof .achw{width:auto}
+  .achsum{text-align:center;font-size:16px;color:#b9f6ca;margin:-4px 0 8px;text-shadow:1px 1px 0 #1a4f7a}
+  #achList{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:58vh;overflow:auto;background:#4a7fb0;border-radius:12px;padding:8px;box-shadow:inset 0 3px 0 #3a6a96}
+  .achc{display:flex;gap:8px;align-items:center;background:#36435f;border:3px solid #1d2638;border-radius:10px;padding:6px 8px}
+  .achc .aci{width:44px;height:44px;flex:none;border-radius:50%;background:#2a3550;border:3px solid #1d2638;display:flex;align-items:center;justify-content:center;font-size:22px;filter:grayscale(1);opacity:.55}
+  .achc.ok .aci{filter:none;opacity:1;background:radial-gradient(#fff3cf,#ffb300);border-color:#a65c00}
+  .achc.ok{background:#4b5a2d;border-color:#2f3a18}
+  .achc.got{opacity:.72;background:#36435f;border-color:#1d2638}
+  .acm{flex:1;min-width:0}
+  .acm b{display:block;font-size:15px;font-weight:normal}
+  .acm small{display:block;font:11px 'Segoe UI',sans-serif;margin-bottom:4px;color:#dbe7f7}
+  .acr{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px;min-width:74px}
+  .acr span{display:inline-flex;align-items:center;gap:3px}
+  .acr .mclaim{display:block;margin:0;padding:4px 6px;font-size:12px}
+  .acr .dok{font-size:20px}
+  #toast{position:fixed;left:50%;top:-90px;transform:translateX(-50%);z-index:30;background:linear-gradient(#ffe082,#ffb300);border:3px solid #fff;box-shadow:0 0 0 3px #a65c00,0 8px 20px rgba(0,0,0,.4);border-radius:12px;padding:10px 18px;color:#5a3100;font:17px 'Lilita One',sans-serif;pointer-events:none;white-space:nowrap}
+  #toast.on{animation:toast 3.6s ease forwards}
+  @keyframes toast{0%{top:-90px}10%,85%{top:16px}100%{top:-90px}}
+  @media(max-width:640px){#achList{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -432,7 +453,7 @@
   <div id="hubProf" title="Ver tu perfil"><canvas id="hubAv" width="64" height="64"></canvas>
     <div class="hpi"><div class="hlrow"><div class="hstar"><b id="hubLvl">1</b></div><div class="hxp"><div id="hubXpF"></div><span id="hubXpT"></span></div></div><div id="hubName"></div></div></div>
   <div id="hubTR"><div class="pill"><i class="cn"></i><b id="hubCoinTxt">0</b></div><div class="pill exp"><i class="xi"></i> EXP <b id="hubExpTxt">0</b></div></div>
-  <div id="hubL"><button class="rb" id="hubDaily" title="Diario: regalo y misiones">🎁<i id="dailyBadge"></i></button><button class="rb" id="hubMail" title="Buzón">✉️<i id="mailBadge"></i></button><button class="rb" id="hubMed" title="Medallas y perfil">🏅</button><button class="rb" id="hubGuide" title="Guía de Umas">📖</button><button class="rb" id="hubMus" title="Música sí / no">🎵</button></div>
+  <div id="hubL"><button class="rb" id="hubDaily" title="Diario: regalo y misiones">🎁<i id="dailyBadge"></i></button><button class="rb" id="hubAch" title="Logros">🏆<i id="achBadge"></i></button><button class="rb" id="hubMail" title="Buzón">✉️<i id="mailBadge"></i></button><button class="rb" id="hubMed" title="Medallas y perfil">🏅</button><button class="rb" id="hubGuide" title="Guía de Umas">📖</button><button class="rb" id="hubMus" title="Música sí / no">🎵</button></div>
   <div id="hubBot">
     <button class="hb" id="colBtn"><span class="ci"><canvas id="hbUma" width="92" height="92"></canvas></span><b>UMAS</b><small id="colInfo" hidden></small></button>
     <button class="hb" id="heroBtn"><span class="ci"><canvas id="hbHero" width="92" height="92"></canvas></span><b>HEROÍNAS</b><small id="heroInfo" hidden></small></button>
@@ -443,6 +464,12 @@
   <h1 class="logo px">DERBY<br>DEFENSE</h1>
   <p class="sub">¡Defiende el hipódromo con tus Umas!</p>
   <div id="mMain"></div>
+  <div id="mAch" style="display:none"><div class="prof achw">
+    <div class="mtitle"><span>LOGROS</span></div>
+    <div class="achsum" id="achSum"></div>
+    <div id="achList"></div>
+    <button id="achBack" class="bbk" style="margin-top:10px">◀ VOLVER</button>
+  </div></div>
   <div id="mDaily" style="display:none"><div class="prof daily">
     <div class="mtitle"><span>DIARIO</span></div>
     <div class="dsec"><div class="dhead">🎁 Recompensa diaria <small id="dStreak"></small></div><div id="dCal" class="dcal"></div></div>
@@ -501,6 +528,7 @@
     <button id="backBtn" class="mb small">◀ VOLVER</button>
   </div>
 </div></div>
+<div id="toast"></div>
 <div id="pause"><div class="pwrap">
   <div class="pside">
     <button class="pst on" data-p="pSet"><span>⚙️</span>AJUSTES</button>
@@ -738,14 +766,14 @@ const heroCum=w=>40*w+5*w*(w+1);                            // XP que dan w olea
 const heroVis=t=>t.hl>=20?4:t.hl>=10?3:2;                    // aspecto según el nivel
 function heroLevelCheck(t,quiet){
   let up=false;while(t.hl<20&&t.xp>=heroT(t.hl+1)){t.hl++;up=true;}
-  if(up){computeStats(t);if(!quiet){addText(t.x,t.y-10,'¡Nivel '+t.hl+'!','#ffd54f',16,1.8,5);burst(t.x,t.y,'#ffd54f',24,1.8);sfx('upgrade');}
+  if(up){computeStats(t);if(t.hl>=20)S.flags.hero20=true;if(!quiet){addText(t.x,t.y-10,'¡Nivel '+t.hl+'!','#ffd54f',16,1.8,5);burst(t.x,t.y,'#ffd54f',24,1.8);sfx('upgrade');}
     if(S.sel===t)renderInfo();}
 }
 // ---- perfil: quilates y heroínas desbloqueadas ----
 const UNL_BASE=[0,0,0,500,2000];
 function unlockCost(k,tier){return Math.round(UNL_BASE[tier]*TOWERS[k].baseCost/300/50)*50;}
 function getProf(){const p=lsGet('dd_prof')||{};p.coins=p.coins|0;p.name=typeof p.name==='string'&&p.name?p.name.slice(0,14):'ENTRENADORA';p.av=TOWERS[p.av]?p.av:'kaze';p.pxp=Math.max(0,p.pxp|0);
-  p.st=Object.assign({games:0,wins:0,best:0,waves:0,kills:0,bosses:0,abil:0,dmg:0,coinsTot:0,expTot:0},p.st||{});p.placed=p.placed||{};p.uxp=p.uxp||{};p.unl=p.unl||{};
+  p.st=Object.assign({games:0,wins:0,best:0,waves:0,kills:0,bosses:0,abil:0,dmg:0,coinsTot:0,expTot:0},p.st||{});p.placed=p.placed||{};p.ach=Object.assign({claimed:[],seen:[],flags:{},maps:[]},p.ach||{});p.uxp=p.uxp||{};p.unl=p.unl||{};
   for(const k of KINDS){p.uxp[k]=Math.max(0,p.uxp[k]|0);const u=p.unl[k];p.unl[k]=Array.isArray(u)&&u.length===3?u.map(v=>Math.max(2,Math.min(4,v|0))):[2,2,2];}
   p.owned=Array.isArray(p.owned)?p.owned:['aoi'];if(!p.owned.includes('aoi'))p.owned.push('aoi');
   if(!HERO[p.sel]||!p.owned.includes(p.sel))p.sel='aoi';return p;}
@@ -899,7 +927,10 @@ function flushXp(){
   for(const k in S.st)if(k!=='waves'||true){pf.st[k]=(pf.st[k]||0)+S.st[k];if(S.st[k])any=true;S.st[k]=0;}
   for(const k in S.placed){pf.placed[k]=(pf.placed[k]||0)+S.placed[k];any=true;}S.placed={};
   if(S.pxp){pf.pxp+=Math.round(S.pxp);S.pxp=0;any=true;}
+  if(!pf.ach.maps.includes(S.map)){pf.ach.maps.push(S.map);any=true;}
+  for(const k in S.flags){pf.ach.flags[k]=true;any=true;}S.flags={};
   S.xp={};if(any)setProf(pf);
+  achCheck();
 }
 function record(won){
   const r=getRec();const m=r[S.map]=r[S.map]||{};const x=m[S.diff]||{best:0,wins:0};
@@ -909,7 +940,7 @@ function record(won){
   S.earned=Math.round((cleared*{easy:2,normal:3,hard:4}[S.diff]+(won?{easy:40,normal:60,hard:90}[S.diff]:0))*[1,1.2,1.4,1.6][MAP.tier]);
   S.pxp+=won?Math.round(300*[1,1.2,1.4,1.6][MAP.tier]):0;flushXp();const pf=getProf();pf.coins+=S.earned;
   if(won)missionTick({win:1});
-  pf.st.games++;if(won)pf.st.wins++;pf.st.best=Math.max(pf.st.best,cleared);pf.st.coinsTot+=S.earned;setProf(pf);
+  pf.st.games++;if(won)pf.st.wins++;pf.st.best=Math.max(pf.st.best,cleared);pf.st.coinsTot+=S.earned;if(won){if(!S.lostLife)pf.ach.flags.perfect=true;if(!S.sold)pf.ach.flags.noSell=true;}setProf(pf);achCheck();
 }
 const MODES=['Primero','Último','Fuerte','Cerca'];
 function outfit(def,lvl){
@@ -1096,7 +1127,7 @@ function newGame(diff,save,mapId){
   if(S)clearWorld();
   mapId=MAPS.some(m=>m.id===mapId)?mapId:'prado';if(!MAP||MAP.id!==mapId)loadMap(mapId);
   diff=DIFF[diff]?diff:'normal';const dm=DIFF[diff];applyCosts(dm.cost);
-  S={diff,dm,map:mapId,st:{kills:0,bosses:0,abil:0,dmg:0,waves:0},placed:{},pxp:0,loading:false,xp:{},xpTot:0,unl:getProf().unl,traps:[],heroId:(save&&HERO[save.heroId])?save.heroId:getProf().sel,spawnN:0,menu:false,paused:false,dirty:true,money:dm.money+(MAP.money||0),lives:dm.lives,wave:0,waveActive:false,queue:[],waveT:0,enemies:[],towers:[],projs:[],parts:[],texts:[],rings:[],bolts:[],
+  S={diff,dm,map:mapId,flags:{},sold:false,lostLife:false,st:{kills:0,bosses:0,abil:0,dmg:0,waves:0},placed:{},pxp:0,loading:false,xp:{},xpTot:0,unl:getProf().unl,traps:[],heroId:(save&&HERO[save.heroId])?save.heroId:getProf().sel,spawnN:0,menu:false,paused:false,dirty:true,money:dm.money+(MAP.money||0),lives:dm.lives,wave:0,waveActive:false,queue:[],waveT:0,enemies:[],towers:[],projs:[],parts:[],texts:[],rings:[],bolts:[],
      placing:null,sel:null,speed:1,over:false,ovT:0,shake:0,nextId:1,autoT:-1,banner:null};
   document.getElementById('overlay').style.display='none';
   document.getElementById('spdTxt').textContent='x1';
@@ -1136,7 +1167,7 @@ function endWave(){
   for(const t of S.towers)bonus+=t.s.income||0;
   for(const t of S.towers)if(t.hero){t.xp+=40+S.wave*10;heroLevelCheck(t);}else S.xp[t.kind]=(S.xp[t.kind]||0)+8+S.wave*2;
   S.st.waves++;S.pxp+=20+S.wave*2;
-  S.money+=bonus;flushXp();
+  S.money+=bonus;if(S.money>=10000)S.flags.rich=true;flushXp();
   addText(480,320,'+$'+bonus+' ¡Oleada superada!','#ffd54f',22,2.5);
   if(S.wave>=WAVES.length){win();return;}
   sfx('clear');S.dirty=true;
@@ -1298,7 +1329,7 @@ function updateEnemy(e,dt){
   if(e.slowT>0)e.slowT-=dt;
   const p=posAt(e.d,e.pi);e.x=p.x;e.y=p.y;
   if(e.d>=PATHS[e.pi].len){
-    e.dead=true;S.lives-=def.leak;sfx('leak');addText(930,570,'-'+Math.min(def.leak,999)+' ❤','#ff5252',22,1.4,3);
+    e.dead=true;S.lives-=def.leak;S.lostLife=true;sfx('leak');addText(930,570,'-'+Math.min(def.leak,999)+' ❤','#ff5252',22,1.4,3);
     if(S.lives<=0){S.lives=0;gameOver();}
     return;
   }
@@ -2143,10 +2174,10 @@ function renderInfo(){
   document.getElementById('tgtPrev').onclick=()=>{t.mode=(t.mode+3)%4;S.dirty=true;renderInfo();};
   document.getElementById('tgtNext').onclick=()=>{t.mode=(t.mode+1)%4;S.dirty=true;renderInfo();};
   document.getElementById('closeUpg').onclick=()=>{S.sel=null;renderInfo();};
-  document.getElementById('sellBtn').onclick=()=>{S.money+=Math.floor(t.spent*0.7);S.towers=S.towers.filter(o=>o!==t);sfx('sell');S.dirty=true;burst(t.x,t.y,'#ffd54f',12,1);S.sel=null;renderInfo();};
+  document.getElementById('sellBtn').onclick=()=>{S.money+=Math.floor(t.spent*0.7);S.towers=S.towers.filter(o=>o!==t);sfx('sell');S.sold=true;S.dirty=true;burst(t.x,t.y,'#ffd54f',12,1);S.sel=null;renderInfo();};
   upg.querySelectorAll('button.up').forEach(b=>b.onclick=()=>{
     const i=+b.dataset.p;if(!canUp(t,i))return;const u=def.paths[i].ups[t.tiers[i]];if(S.money<u[1])return;
-    S.money-=u[1];t.spent+=u[1];S.dirty=true;const before=maxTier(t);t.tiers[i]++;computeStats(t);
+    S.money-=u[1];t.spent+=u[1];S.dirty=true;const before=maxTier(t);t.tiers[i]++;computeStats(t);if(t.tiers[i]>=4)S.flags.tier4=true;
     burst(t.x,t.y,'#fff59d',24,1.5);sfx('upgrade');
     const after=maxTier(t);
     if(after>before){const msg=['','¡Accesorio nuevo!','¡Uniforme escolar!','¡Traje de carrera!','¡Corona y aura!'][after];if(msg)addText(t.x,t.y,msg,'#ffd54f',14,1.4,3.2);}
@@ -2186,8 +2217,8 @@ function showMenu(){
   menuScreen('mMain');$('menu').style.display='flex';
   if(!window.__dailyShown&&dailyView(getDaily()).next){window.__dailyShown=true;buildDaily();menuScreen('mDaily');}
 }
-function menuScreen(id){for(const k of['mMain','mMap','mDiff','mHero','mCol','mUma','mProf','mMail','mDaily'])$(k).style.display=k===id?'':'none';$('menu').classList.toggle('wide',id!=='mMain'&&id!=='mDiff');
-  $('menu').classList.toggle('sub',id!=='mMain');$('menu').classList.toggle('prof',id==='mProf'||id==='mMail'||id==='mDaily');if(id==='mMain')refreshHub();setHub(true);}
+function menuScreen(id){for(const k of['mMain','mMap','mDiff','mHero','mCol','mUma','mProf','mMail','mDaily','mAch'])$(k).style.display=k===id?'':'none';$('menu').classList.toggle('wide',id!=='mMain'&&id!=='mDiff');
+  $('menu').classList.toggle('sub',id!=='mMain');$('menu').classList.toggle('prof',['mProf','mMail','mDaily','mAch'].includes(id));if(id==='mMain')refreshHub();setHub(true);}
 let selMap='prado',mapTab=0;
 const pxUp=t=>t.toUpperCase().replace(/[ÁÉÍÓÚ]/g,c=>({Á:'A',É:'E',Í:'I',Ó:'O',Ú:'U'})[c]);
 function buildMaps(){
@@ -2239,7 +2270,7 @@ function renderHeroInfo(t,upg){
   document.getElementById('tgtPrev').onclick=()=>{t.mode=(t.mode+3)%4;S.dirty=true;renderInfo();};
   document.getElementById('tgtNext').onclick=()=>{t.mode=(t.mode+1)%4;S.dirty=true;renderInfo();};
   document.getElementById('closeUpg').onclick=()=>{S.sel=null;renderInfo();};
-  document.getElementById('sellBtn').onclick=()=>{S.money+=Math.floor(t.spent*0.7);S.towers=S.towers.filter(o=>o!==t);sfx('sell');S.dirty=true;burst(t.x,t.y,'#ffd54f',12,1);S.sel=null;renderShop();renderInfo();};
+  document.getElementById('sellBtn').onclick=()=>{S.money+=Math.floor(t.spent*0.7);S.towers=S.towers.filter(o=>o!==t);sfx('sell');S.sold=true;S.dirty=true;burst(t.x,t.y,'#ffd54f',12,1);S.sel=null;renderShop();renderInfo();};
 }
 function updateHeroXp(){
   const t=S.sel;if(!t||!t.hero)return;const f=document.getElementById('xpf');if(!f)return;
@@ -2283,7 +2314,7 @@ function refreshHub(){
   $('hubCoinTxt').textContent=pf.coins.toLocaleString('es');$('hubExpTxt').textContent=KINDS.reduce((a,k)=>a+pf.uxp[k],0).toLocaleString('es');
   drawAvatar($('hbUma'),'kaze',4);drawAvatar($('hbHero'),pf.sel,4);
   $('hubMus').classList.toggle('off',!AU.music);
-  updateMailBadge();updateDailyBadge();
+  achCheck();updateMailBadge();updateDailyBadge();updateAchBadge();
 }
 // escena animada: las Umas corren por la pista del último mapa
 const hubBuf=document.createElement('canvas');hubBuf.width=BW;hubBuf.height=BH;
@@ -2319,7 +2350,7 @@ function buildProfile(){
   tops(HERO_IDS,'topHero');tops(KINDS,'topUma');
   const rows=[['Partidas jugadas',st.games],['Partidas ganadas',st.wins],['Ronda más alta',st.best],['Oleadas superadas',st.waves],
     ['Enemigos derrotados',st.kills],['Jefes derrotados',st.bosses],['Habilidades usadas',st.abil],['Umas colocadas',Object.values(pf.placed).reduce((a,b)=>a+(b|0),0)],
-    ['Daño total causado',Math.round(st.dmg)],['Quilates ganados',st.coinsTot],['EXP ganada por tus Umas',st.expTot],['Medallas de pista',won]];
+    ['Daño total causado',Math.round(st.dmg)],['Quilates ganados',st.coinsTot],['EXP ganada por tus Umas',st.expTot],['Medallas de pista',won],['Logros desbloqueados',ACH.filter(a=>achDone(a,pf)).length]];
   $('profStats').innerHTML=rows.map(([a,b])=>`<div><span>${a}</span><b>${(b||0).toLocaleString('es')}</b></div>`).join('');
 }
 $('profName').onchange=()=>{const p=getProf();p.name=($('profName').value||'').trim().slice(0,14)||'ENTRENADORA';setProf(p);$('profName').value=p.name;};
@@ -2331,6 +2362,8 @@ $('hubMus').onclick=()=>{audioToggle('music');refreshHub();};
 /* ================= BUZÓN (noticias de actualizaciones) ================= */
 // Para avisar de una actualización nueva: añade un mensaje AL PRINCIPIO de esta lista con un id nuevo.
 const NEWS=[
+  {id:'n11',date:'1 dic. 2026',ic:'luna',title:'¡Llegan los logros!',body:`<p>Pulsa el trofeo 🏆 de la pantalla principal para ver <b>26 logros</b>: ganar sin perder vidas, vencer en Difícil, conseguir todas las medallas, llevar una heroína al nivel 20…</p>
+    <p>Cada logro da <b>quilates</b>. ¡Muchos ya los habrás conseguido!</p>`},
   {id:'n10',date:'1 dic. 2026',ic:'hana',title:'¡Regalo diario y misiones!',body:`<p>Toca el botón 🎁 de la pantalla principal:</p>
     <ul><li><b>Recompensa diaria</b>: entra cada día y reclama tu regalo. Si no faltas ningún día, el día 7 te da un premio enorme.</li>
     <li><b>3 misiones nuevas cada día</b> que dan quilates, y un bonus si las completas todas.</li></ul>`},
@@ -2442,7 +2475,7 @@ function buildDaily(){
   $('dStreak').textContent=v.claimed?'Racha: '+v.claimed+(v.claimed===1?' día':' días'):'';
   $('dCal').innerHTML=DAY_R.map((r,i)=>{const n=i+1;const st=n<=v.claimed?'ok':(n===v.next?'now':'off');
     return `<div class="dday ${st}${n===7?' big':''}"><b>DÍA ${n}</b><div class="drw">${rwHtml(r)}</div>${st==='ok'?'<i class="dchk">✔</i>':''}${st==='now'?'<button class="mclaim" id="dClaim">RECLAMAR</button>':''}</div>`;}).join('');
-  if($('dClaim'))$('dClaim').onclick=()=>{const dd=getDaily(),vv=dailyView(dd);if(!vv.next)return;giveReward(DAY_R[vv.next-1]);dd.streak=vv.next;dd.lastClaim=todayK();setDaily(dd);sfx('coins');buildDaily();refreshHub();};
+  if($('dClaim'))$('dClaim').onclick=()=>{const dd=getDaily(),vv=dailyView(dd);if(!vv.next)return;giveReward(DAY_R[vv.next-1]);dd.streak=vv.next;dd.lastClaim=todayK();setDaily(dd);if(dd.streak>=7)setFlag('streak7');sfx('coins');buildDaily();refreshHub();};
   $('dMis').innerHTML=d.list.map((m,i)=>`<div class="dmis${m.claimed?' got':''}"><div class="dmt"><span>${mTxt(m)}</span><div class="dbar"><div style="width:${m.prog/m.n*100}%"></div><em>${Math.floor(m.prog).toLocaleString('es')} / ${m.n.toLocaleString('es')}</em></div></div>
     <div class="dmr">${rwHtml({coins:m.r})}</div>${m.claimed?'<div class="dok">✔</div>':m.done?`<button class="mclaim dmc" data-i="${i}">RECLAMAR</button>`:'<div class="dwait">En curso</div>'}</div>`).join('');
   $('dMis').querySelectorAll('.dmc').forEach(b=>b.onclick=()=>{const dd=getDaily(),m=dd.list[+b.dataset.i];if(!m.done||m.claimed)return;m.claimed=true;setDaily(dd);giveReward({coins:m.r});sfx('coins');buildDaily();refreshHub();});
@@ -2455,6 +2488,64 @@ function buildDaily(){
 }
 $('hubDaily').onclick=()=>{sfx('click');buildDaily();menuScreen('mDaily');};
 $('dailyBack').onclick=()=>{sfx('click');showMenu();};
+/* ================= LOGROS ================= */
+function medalCount(){const r=getRec();let n=0;for(const m of MAPS)for(const k in DIFF)if(r[m.id]&&r[m.id][k]&&r[m.id][k].wins)n++;return n;}
+const winsOn=f=>{const r=getRec();return MAPS.some(m=>Object.keys(DIFF).some(k=>f(m,k)&&r[m.id]&&r[m.id][k]&&r[m.id][k].wins));};
+const fl=(pf,k)=>pf.ach.flags[k]?1:0;
+const ACH=[
+  {id:'g1',ic:'🏁',n:'Primera carrera',d:'Juega tu primera partida',t:1,v:p=>p.st.games,r:20},
+  {id:'w1',ic:'🥇',n:'Primera victoria',d:'Gana una partida',t:1,v:p=>p.st.wins,r:50},
+  {id:'w10',ic:'👑',n:'Campeona',d:'Gana 10 partidas',t:10,v:p=>p.st.wins,r:150},
+  {id:'k1',ic:'🥕',n:'Cazadora de zanahorias',d:'Derrota 1.000 enemigos',t:1000,v:p=>p.st.kills,r:50},
+  {id:'k2',ic:'💥',n:'Exterminadora',d:'Derrota 10.000 enemigos',t:10000,v:p=>p.st.kills,r:150},
+  {id:'b1',ic:'🚚',n:'Matajefes',d:'Derrota 10 jefes',t:10,v:p=>p.st.bosses,r:60},
+  {id:'b2',ic:'🐉',n:'Leyenda de los jefes',d:'Derrota 50 jefes',t:50,v:p=>p.st.bosses,r:150},
+  {id:'o1',ic:'🌊',n:'Resistencia',d:'Supera 100 oleadas',t:100,v:p=>p.st.waves,r:80},
+  {id:'o2',ic:'🏃',n:'Maratón',d:'Supera 500 oleadas',t:500,v:p=>p.st.waves,r:200},
+  {id:'a1',ic:'⚡',n:'Poder especial',d:'Usa 25 habilidades',t:25,v:p=>p.st.abil,r:60},
+  {id:'d1',ic:'💢',n:'Golpe devastador',d:'Causa 100.000 de daño',t:100000,v:p=>Math.floor(p.st.dmg),r:100},
+  {id:'p1',ic:'🐴',n:'Constructora',d:'Coloca 100 Umas',t:100,v:p=>Object.keys(p.placed).filter(k=>KINDS.includes(k)).reduce((a,k)=>a+p.placed[k],0),r:60},
+  {id:'f1',ic:'💖',n:'Sin un rasguño',d:'Gana una partida sin perder ninguna vida',t:1,v:p=>fl(p,'perfect'),r:150},
+  {id:'f2',ic:'🔥',n:'Modo difícil',d:'Gana una partida en Difícil',t:1,v:()=>winsOn((m,k)=>k==='hard')?1:0,r:150},
+  {id:'f3',ic:'🧠',n:'Pura estrategia',d:'Gana sin vender ninguna Uma',t:1,v:p=>fl(p,'noSell'),r:100},
+  {id:'f4',ic:'💀',n:'Nivel experto',d:'Gana en una pista de nivel Experto',t:1,v:()=>winsOn(m=>m.tier===3)?1:0,r:200},
+  {id:'m1',ic:'🗺️',n:'Exploradora',d:'Juega en las 8 pistas',t:8,v:p=>p.ach.maps.length,r:120},
+  {id:'m2',ic:'🏅',n:'Coleccionista de medallas',d:'Consigue 12 medallas de pista',t:12,v:()=>medalCount(),r:150},
+  {id:'m3',ic:'🌟',n:'Medallista total',d:'Consigue las 24 medallas',t:24,v:()=>medalCount(),r:400},
+  {id:'h1',ic:'🦸',n:'Heroína legendaria',d:'Lleva una heroína al nivel 20',t:1,v:p=>fl(p,'hero20'),r:150},
+  {id:'h2',ic:'⭐',n:'Equipo completo',d:'Desbloquea las 3 heroínas',t:3,v:p=>p.owned.filter(h=>HERO[h]).length,r:100},
+  {id:'c1',ic:'🔓',n:'Maestra de la colección',d:'Desbloquea 12 mejoras en la Colección',t:12,v:p=>KINDS.reduce((a,k)=>a+p.unl[k].reduce((b,v)=>b+v-2,0),0),r:100},
+  {id:'u4',ic:'👗',n:'Máximo poder',d:'Consigue una mejora de nivel 4 en una partida',t:1,v:p=>fl(p,'tier4'),r:60},
+  {id:'l10',ic:'📈',n:'Entrenadora experta',d:'Alcanza el nivel de jugador 10',t:10,v:p=>plLevel(p.pxp).l,r:150},
+  {id:'s7',ic:'📅',n:'Constancia',d:'Consigue una racha diaria de 7 días',t:1,v:p=>fl(p,'streak7'),r:150},
+  {id:'r1',ic:'💰',n:'Ahorradora',d:'Termina una oleada con 10.000 monedas',t:1,v:p=>fl(p,'rich'),r:60}
+];
+function achDone(a,p){return a.v(p)>=a.t;}
+function achClaimable(){const p=getProf();return ACH.filter(a=>achDone(a,p)&&!p.ach.claimed.includes(a.id)).length;}
+function updateAchBadge(){const n=achClaimable();const b=$('achBadge');b.textContent=n;b.style.display=n?'':'none';}
+function showToast(txt){const t=$('toast');t.innerHTML=txt;t.classList.remove('on');void t.offsetWidth;t.classList.add('on');}
+// revisa logros nuevos y avisa
+function achCheck(){
+  const p=getProf();let ch=false;
+  for(const a of ACH)if(!p.ach.seen.includes(a.id)&&achDone(a,p)){p.ach.seen.push(a.id);ch=true;
+    if(S&&!S.menu&&!S.over)addText(480,200,'🏆 ¡Logro! '+a.n,'#ffd54f',18,3.2,6);else showToast('🏆 <b>¡Logro desbloqueado!</b> '+a.ic+' '+a.n);
+    sfx('win');}
+  if(ch)setProf(p);
+}
+function setFlag(k){const p=getProf();if(!p.ach.flags[k]){p.ach.flags[k]=true;setProf(p);}}
+function buildAch(){
+  const p=getProf();const done=ACH.filter(a=>achDone(a,p)).length;
+  $('achSum').textContent=done+' / '+ACH.length+' desbloqueados';
+  $('achList').innerHTML=ACH.map(a=>{const v=Math.min(a.t,a.v(p)),ok=v>=a.t,cl=p.ach.claimed.includes(a.id);
+    return `<div class="achc${ok?' ok':''}${cl?' got':''}"><span class="aci">${a.ic}</span><div class="acm"><b>${a.n}</b><small>${a.d}</small>
+      <div class="dbar"><div style="width:${v/a.t*100}%"></div><em>${v.toLocaleString('es')} / ${a.t.toLocaleString('es')}</em></div></div>
+      <div class="acr"><span><i class="cn"></i>${a.r}</span>${cl?'<div class="dok">✔</div>':ok?`<button class="mclaim acb" data-id="${a.id}">RECLAMAR</button>`:''}</div></div>`;}).join('');
+  $('achList').querySelectorAll('.acb').forEach(b=>b.onclick=()=>{const q=getProf(),a=ACH.find(x=>x.id===b.dataset.id);if(!achDone(a,q)||q.ach.claimed.includes(a.id))return;
+    q.ach.claimed.push(a.id);q.coins+=a.r;setProf(q);sfx('coins');buildAch();refreshHub();});
+  updateAchBadge();
+}
+$('hubAch').onclick=()=>{sfx('click');buildAch();menuScreen('mAch');};
+$('achBack').onclick=()=>{sfx('click');showMenu();};
 $('heroBack').onclick=()=>{sfx('click');showMenu();};
 // ---- colección de Umas (EXP y desbloqueos) ----
 const UCAT={kaze:['🏃','VELOCIDAD'],luna:['🎯','ALCANCE'],hana:['💥','AREA'],stella:['🎤','APOYO']};
