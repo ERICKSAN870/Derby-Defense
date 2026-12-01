@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
 <title>Derby Defense</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -422,6 +422,71 @@
   #toast.on{animation:toast 3.6s ease forwards}
   @keyframes toast{0%{top:-90px}10%,85%{top:16px}100%{top:-90px}}
   @media(max-width:640px){#achList{grid-template-columns:1fr}}
+  /* ===== adaptable a celular, tablet, laptop y PC ===== */
+  html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  #game{touch-action:none}
+  html,body{overflow-x:hidden}
+  body.stack #hub{background:#5eac44}
+  body.stack #hubCv{object-fit:contain;object-position:center 45%}
+  #panel,#hub,.mbox,#pause{-webkit-user-select:none;user-select:none}
+  #profName,#codeIn{-webkit-user-select:text;user-select:text}
+  #fsBtn{font-size:14px}
+  /* pantallas bajas en horizontal (celular acostado, laptops pequeñas) */
+  body.compact #wrap{border-width:2px}
+  body.compact #panel{width:150px;padding:4px}
+  body.compact #mejBtn{font-size:8px;padding:6px 2px;margin-bottom:3px}
+  body.compact #plaque{font-size:6px;padding:5px 2px;margin-bottom:4px}
+  body.compact #shop{grid-template-columns:repeat(2,minmax(0,58px));gap:4px}
+  body.compact .shopBtn.heroT{height:46px}
+  body.compact .shopBtn.heroT canvas{width:46px;height:46px}
+  body.compact .shopBtn.heroT .hname{font-size:6px;top:6px}
+  body.compact .shopBtn.heroT .key{display:none}
+  body.compact .shopBtn .cost{font-size:8px;bottom:2px}
+  body.compact .bigBtns{padding-top:4px;gap:4px}
+  body.compact .bigBtns button{flex:0 0 58px;height:46px;font-size:22px}
+  body.compact .autoL{font-size:9px}
+  body.compact #info{display:none}
+  /* pantallas verticales: panel debajo del mapa */
+  body.stack{display:block}
+  body.stack #wrap{flex-direction:column;margin:4px auto;border-width:2px;width:max-content}
+  body.stack #panel{height:auto!important;border-left:none;border-top:4px solid #111;display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"mej plq" "shop shop" "btns auto";gap:5px;padding:6px;box-sizing:border-box;overflow:visible}
+  body.stack #mejBtn{grid-area:mej;margin:0;font-size:8px;padding:8px 2px}
+  body.stack #plaque{grid-area:plq;margin:0;font-size:7px;display:flex;align-items:center;justify-content:center}
+  body.stack #shop{grid-area:shop;grid-template-columns:repeat(5,minmax(0,64px));gap:5px;margin:0}
+  body.stack .shopBtn.heroT{grid-column:auto;aspect-ratio:1/1;height:auto}
+  body.stack .shopBtn.heroT canvas{position:static;width:100%;height:100%}
+  body.stack .shopBtn.heroT .hname{display:none}
+  body.stack .shopBtn.heroT .cost{left:0;right:0;bottom:4px}
+  body.stack .shopBtn.heroT .key{left:4px;right:auto;top:4px;bottom:auto}
+  body.stack #info{display:none}
+  body.stack .bigBtns{grid-area:btns;margin:0;padding:0;justify-content:flex-start}
+  body.stack .bigBtns button{flex:0 0 64px;height:50px;font-size:24px}
+  body.stack .autoL{grid-area:auto;margin:0;justify-content:flex-end;font-size:11px}
+  /* panel de mejoras: hoja inferior / lateral en pantallas pequeñas */
+  body.stack #upg{position:fixed;left:6px!important;right:6px!important;top:auto;bottom:6px;width:auto;max-height:58vh;overflow:auto;z-index:7}
+  body.compact #upg{position:fixed;right:6px!important;left:auto!important;top:6px;width:240px;max-height:calc(100vh - 12px);overflow:auto;z-index:7}
+  body.stack .ab,body.compact .ab{width:38px;height:38px}
+  body.stack .ab .ic,body.compact .ab .ic{font-size:18px;line-height:32px}
+  body.stack .hudTxt,body.compact .hudTxt{font-size:9px}
+  body.stack .aBtn,body.compact .aBtn{width:24px;height:22px;font-size:11px}
+  /* menús en pantallas bajas */
+  @media(max-height:560px){
+    .hublogo{display:none}
+    #hubL{top:72px;gap:7px;display:grid;grid-template-columns:repeat(2,44px)}.rb{width:44px;height:44px;font-size:19px;border-width:3px}
+    .hb .ci{width:62px;height:62px;font-size:30px;border-width:4px}.hb.play .ci{width:84px;height:84px;font-size:42px}
+    .hb{font-size:14px}.hb.play b{font-size:17px}.hb small{display:none}
+    #hubAv{width:48px;height:48px}.hstar{width:38px;height:38px}.hxp{width:120px;height:16px}.hxp span{font-size:11px;line-height:16px}#hubName{font-size:15px}
+    .pill{font-size:15px;padding:2px 10px}
+    .pwrap{transform:scale(.7);transform-origin:center}
+    .mbox{max-height:96vh;padding:10px 12px}
+  }
+  @media(max-width:560px){
+    .hb .ci{width:60px;height:60px;font-size:28px;border-width:4px}.hb.play .ci{width:82px;height:82px;font-size:40px}
+    .hb{font-size:14px}.hb.play b{font-size:17px}#hubBot{gap:8px}
+    .rb{width:46px;height:46px;font-size:20px}#hubL{top:88px}
+    .hxp{width:110px}#hubName{font-size:15px}
+    .pwrap{transform:scale(.85);transform-origin:top center}
+  }
 </style>
 </head>
 <body>
@@ -430,7 +495,7 @@
     <canvas id="game" width="960" height="640"></canvas>
     <div id="hudL" class="hudTxt px"><span class="hl">❤ <b id="lives"></b></span><span class="mo"><i class="mn"></i><b id="money"></b></span></div>
     <div id="hudW" class="hudTxt px"><small id="diffTxt">RONDA</small><b id="wave"></b></div>
-    <div id="hudR"><button id="pauseBtn" class="aBtn" title="Pausa (P / Esc)">⏸</button><button id="musBtn" class="aBtn" title="Música (M)">♪</button><button id="sfxBtn" class="aBtn" title="Efectos de sonido">🔊</button></div>
+    <div id="hudR"><button id="fsBtn" class="aBtn" title="Pantalla completa">⛶</button><button id="pauseBtn" class="aBtn" title="Pausa (P / Esc)">⏸</button><button id="musBtn" class="aBtn" title="Música (M)">♪</button><button id="sfxBtn" class="aBtn" title="Efectos de sonido">🔊</button></div>
     <div id="abil"></div>
     <div id="upg"></div>
   </div>
@@ -1429,13 +1494,27 @@ const bx=buf.getContext('2d');bx.imageSmoothingEnabled=false;
 const cv=document.getElementById('game');const dctx=cv.getContext('2d');
 let SCALE=2;
 function resize(){
-  // Ocupa todo el espacio disponible (escala fraccionaria). Se dibuja a la escala entera
-  // superior y el navegador ajusta con "pixelated", así los píxeles siguen sin desenfoque.
-  const fit=Math.max(0.5,Math.min((window.innerWidth-240-24)/BW,(window.innerHeight-24)/BH));
-  SCALE=Math.max(1,Math.ceil(fit));
+  // Se adapta a cualquier pantalla: PC/laptop (panel a la derecha), celular u otra pantalla baja
+  // en horizontal (panel estrecho) y pantallas verticales (panel debajo del mapa).
+  const de=document.documentElement,vw=de.clientWidth||window.innerWidth,vh=de.clientHeight||window.innerHeight,b=document.body;
+  const stack=vw<vh*0.95;
+  const compact=!stack&&(vh<560||vw<900);
+  b.classList.toggle('stack',stack);b.classList.toggle('compact',compact);
+  const panel=document.getElementById('panel');
+  let fit;
+  if(stack){
+    panel.style.height='';
+    const ph=Math.max(150,panel.offsetHeight||170);
+    fit=Math.min((vw-8)/BW,(vh-ph-12)/BH);
+  }else{
+    const pw=compact?150:240;
+    fit=Math.min((vw-pw-(compact?8:24))/BW,(vh-(compact?8:24))/BH);
+  }
+  fit=Math.max(0.4,fit);
+  SCALE=Math.max(1,Math.ceil(fit*(window.devicePixelRatio>1.5?1.5:1)));
   cv.width=BW*SCALE;cv.height=BH*SCALE;
   cv.style.width=Math.floor(BW*fit)+'px';cv.style.height=Math.floor(BH*fit)+'px';
-  document.getElementById('panel').style.height=Math.floor(BH*fit)+'px';
+  if(stack)panel.style.width=Math.floor(BW*fit)+'px';else{panel.style.width='';panel.style.height=Math.floor(BH*fit)+'px';}
   dctx.imageSmoothingEnabled=false;
 }
 window.addEventListener('resize',resize);resize();
@@ -2054,6 +2133,7 @@ function render(rdt){
     pdisc(c,x,y,r,ok?'rgba(102,255,102,0.18)':'rgba(255,68,68,0.22)');pcircle(c,x,y,r,ok?'#66ff66':'#ff4444',true);
     c.globalAlpha=0.65;const ped=pedSpr(S.placing);blit(c,ped,x-ped.width/2,y-2);const u=umaSpr(S.placing,0,false);blit(c,u,x-u.width/2,y+2-u.height);c.globalAlpha=1;
     if(!ok){pline(c,x-5,y-18,x+5,y-8,'#ff4444');pline(c,x+5,y-18,x-5,y-8,'#ff4444');}
+    else if(lastPtr!=='mouse'){const tx='TOCA OTRA VEZ';c.fillStyle=OUTLINE;c.fillRect(Math.round(x-tx.length*2)-2,Math.round(y-46),tx.length*4+3,8);pxText(c,tx,Math.round(x-tx.length*2),Math.round(y-45),'#7cfc6a');}
   }
   // escalado entero al canvas visible
   dctx.imageSmoothingEnabled=false;
@@ -2090,17 +2170,21 @@ function drawPxString(t,x,y,col,size){
 //                         INTERFAZ Y ENTRADA
 // =====================================================================
 function canvasPos(ev){const r=cv.getBoundingClientRect();return{x:(ev.clientX-r.left)*W/r.width,y:(ev.clientY-r.top)*H/r.height};}
-cv.addEventListener('mousemove',ev=>{const p=canvasPos(ev);mouse.x=p.x;mouse.y=p.y;mouse.in=true;});
-cv.addEventListener('mouseleave',()=>{mouse.in=false;});
+let lastPtr='mouse';
+cv.addEventListener('pointerdown',ev=>{lastPtr=ev.pointerType||'mouse';});
+cv.addEventListener('pointermove',ev=>{if(ev.pointerType!=='mouse'&&!S.placing)return;const p=canvasPos(ev);mouse.x=p.x;mouse.y=p.y;mouse.in=true;});
+cv.addEventListener('pointerleave',ev=>{if(ev.pointerType==='mouse')mouse.in=false;});
 cv.addEventListener('contextmenu',ev=>{ev.preventDefault();S.placing=null;renderShop();renderInfo();});
 cv.addEventListener('click',ev=>{
   if(S.over||S.menu||S.paused)return;
   const p=canvasPos(ev);
   if(S.placing){
+    // en pantalla táctil: el primer toque muestra la Uma fantasma, tocarla otra vez la coloca
+    if(lastPtr!=='mouse'){if(!mouse.in||dist(mouse.x,mouse.y,p.x,p.y)>34){mouse.x=p.x;mouse.y=p.y;mouse.in=true;return;}p.x=mouse.x;p.y=mouse.y;}
     if(validSpot(p.x,p.y)&&S.money>=TOWERS[S.placing].cost&&!(TOWERS[S.placing].hero&&S.towers.some(t=>t.hero))){
       const k=S.placing;const t=placeTower(k,p.x,p.y);
       if(!(ev.shiftKey||OPTS.multi)||S.money<TOWERS[k].cost||t.hero){S.placing=null;S.sel=t;}
-      renderShop();renderInfo();
+      renderShop();renderInfo();if(lastPtr!=='mouse')mouse.in=false;
     }
     return;
   }
@@ -2378,6 +2462,9 @@ $('hubMus').onclick=()=>{audioToggle('music');refreshHub();};
 /* ================= BUZÓN (noticias de actualizaciones) ================= */
 // Para avisar de una actualización nueva: añade un mensaje AL PRINCIPIO de esta lista con un id nuevo.
 const NEWS=[
+  {id:'n13',date:'1 dic. 2026',ic:'stella',title:'¡Juega en celular y tablet!',body:`<p>El juego ahora se adapta a <b>cualquier pantalla</b>: PC, laptop, tablet y celular, en horizontal o vertical. 📱💻</p>
+    <ul><li>En pantalla táctil: elige una Uma, <b>toca el mapa</b> para ver dónde va (puedes arrastrarla) y <b>toca otra vez</b> para colocarla.</li>
+    <li>Usa el botón <b>⛶</b> de arriba para jugar a pantalla completa.</li></ul>`},
   {id:'n12',date:'1 dic. 2026',ic:'aoi',title:'¡Modo libre!',body:`<p>Cuando ganes la ronda 25 aparecerá el botón <b>▶ MODO LIBRE</b>: sigue jugando con tus Umas contra <b>oleadas infinitas</b> cada vez más duras, con jefes cada 5 rondas.</p>
     <p>Tu récord se ve en cada pista (♾️) y en tu perfil. Hay 2 logros nuevos: llegar a la ronda 40 y a la 60.</p>`},
   {id:'n11',date:'1 dic. 2026',ic:'luna',title:'¡Llegan los logros!',body:`<p>Pulsa el trofeo 🏆 de la pantalla principal para ver <b>26 logros</b>: ganar sin perder vidas, vencer en Difícil, conseguir todas las medallas, llevar una heroína al nivel 20…</p>
@@ -2649,6 +2736,10 @@ document.querySelectorAll('#pause .pst').forEach(b=>b.onclick=()=>{
   for(const id of['pSet','pKeys'])$(id).style.display=id===b.dataset.p?'':'none';});
 $('icMus').onclick=()=>audioToggle('music');$('icFx').onclick=()=>audioToggle('sfx');
 $('pGuide').onclick=()=>{sfx('click');renderGuide();$('guide').style.display='flex';};
+$('fsBtn').onclick=()=>{sfx('click');const d=document.documentElement;
+  if(!document.fullscreenElement&&!document.webkitFullscreenElement){const r=(d.requestFullscreen||d.webkitRequestFullscreen);if(r){const pr=r.call(d);if(pr&&pr.then)pr.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{});}catch(e){}}).catch(()=>{});}}
+  else{(document.exitFullscreen||document.webkitExitFullscreen).call(document);}};
+window.addEventListener('orientationchange',()=>setTimeout(resize,250));
 $('pauseBtn').onclick=()=>{sfx('click');setPause(!S.paused);};
 $('resumeBtn').onclick=()=>{sfx('click');setPause(false);};
 $('restartBtn').onclick=()=>{sfx('click');$('pause').style.display='none';startGame(S.diff,null,S.map);};
