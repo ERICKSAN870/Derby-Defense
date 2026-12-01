@@ -580,7 +580,7 @@
   @media(max-height:560px){.rb.sm{width:36px;height:36px;font-size:16px}#hubL{display:flex!important;flex-direction:column}}
   @media(max-width:560px){#hubProf .hxp{width:84px}#hubTR{transform:scale(.85);transform-origin:top right}#hubName{font-size:14px}}
   @media(max-width:560px){.setbox.tgrid{grid-template-columns:1fr}}
-  /* --- récords con entrenadores --- */
+  /* --- récords con umamigos --- */
   #menu.prof .frw{width:auto}
   .fshare{display:flex;gap:8px;margin-bottom:8px}
   .fshare .mclaim{display:block;flex:1;margin:0;font-size:16px;padding:9px 6px}
@@ -643,8 +643,8 @@
   <div id="hubL"><button class="rb" id="hubEvent" title="Evento semanal">📅<i id="eventBadge"></i></button><button class="rb" id="hubDaily" title="Diario: regalo y misiones">🎁<i id="dailyBadge"></i></button><button class="rb" id="hubAch" title="Logros">🏆<i id="achBadge"></i></button></div>
   <div id="hubBot">
     <button class="hb" id="colBtn"><span class="ci"><canvas id="hbUma" width="92" height="92"></canvas></span><b>UMAS</b><small id="colInfo" hidden></small></button>
-    <button class="hb" id="heroBtn"><span class="ci"><canvas id="hbHero" width="92" height="92"></canvas></span><b>HEROÍNAS</b><small id="heroInfo" hidden></small></button>
-    <button class="hb" id="friendBtn"><span class="ci">🤝</span><b>ENTRENADORES</b></button>
+    <button class="hb" id="heroBtn"><span class="ci"><canvas id="hbHero" width="92" height="92"></canvas></span><b>ENTRENADORES</b><small id="heroInfo" hidden></small></button>
+    <button class="hb" id="friendBtn"><span class="ci">🤝</span><b>UMAMIGOS</b></button>
     <button class="hb play" id="newBtn"><span class="ci">▶</span><b>JUGAR</b></button>
     <button class="hb cont" id="contBtn"><span class="ci">⏩</span><b>CONTINUAR</b><small id="contInfo"></small></button>
   </div>
@@ -654,7 +654,7 @@
   <div id="mMain"></div>
   <div id="mTutAsk" style="display:none">
     <h2>¿ES TU PRIMERA VEZ?</h2>
-    <p class="tutq">Te enseñamos a jugar en una partida corta en el Prado (Fácil): elegir, colocar y mejorar Umas, tu heroína y las habilidades. ¡Ganarás <b>100 quilates</b>!</p>
+    <p class="tutq">Te enseñamos a jugar en una partida corta en el Prado (Fácil): elegir, colocar y mejorar Umas, tu entrenador y las habilidades. ¡Ganarás <b>100 quilates</b>!</p>
     <button id="tutYes" class="mb green">🎓 HACER EL TUTORIAL</button>
     <button id="tutNo" class="mb">YA SÉ JUGAR</button>
   </div>
@@ -693,13 +693,13 @@
     <button id="setBack" class="bbk" style="margin-top:10px">◀ VOLVER</button>
   </div></div>
   <div id="mFriends" style="display:none"><div class="prof frw">
-    <div class="mtitle"><span>RÉCORDS CON ENTRENADORES</span></div>
+    <div class="mtitle"><span>RÉCORDS CON UMAMIGOS</span></div>
     <div class="fshare"><button id="fCopy" class="mclaim">📋 COPIAR MI CÓDIGO</button><button id="fShare" class="mclaim fsh">📤 COMPARTIR ENLACE</button></div>
-    <div class="fadd"><input id="fCode" placeholder="Pega aquí el código de otro entrenador (DD1…)" spellcheck="false" autocomplete="off"><button id="fAdd" class="cok">AÑADIR</button></div>
+    <div class="fadd"><input id="fCode" placeholder="Pega aquí el código de otro umamigo (DD1…)" spellcheck="false" autocomplete="off"><button id="fAdd" class="cok">AÑADIR</button></div>
     <div id="fMsg" class="fmsg"></div>
     <div id="fTabs" class="ftabs"></div>
     <div id="fList" class="flist"></div>
-    <div class="evnote">Los récords no se actualizan solos: cuando otro entrenador mejore, pídele que te mande su código o enlace otra vez.</div>
+    <div class="evnote">Los récords no se actualizan solos: cuando otro umamigo mejore, pídele que te mande su código o enlace otra vez.</div>
     <button id="fBack" class="bbk">◀ VOLVER</button>
   </div></div>
   <div id="mAch" style="display:none"><div class="prof achw">
@@ -727,7 +727,7 @@
       <div class="pill"><i class="cn"></i><b id="profCoins">0</b></div></div>
     <div class="pblk"><div class="pbt">MEDALLAS <span id="profMedN"></span></div><div id="profMed" class="pmed"></div></div>
     <div class="pcols">
-      <div class="pleft"><div class="ribbon">TOP HEROÍNAS</div><div id="topHero" class="tops"></div><div class="ribbon">TOP UMAS</div><div id="topUma" class="tops"></div></div>
+      <div class="pleft"><div class="ribbon">TOP ENTRENADORES</div><div id="topHero" class="tops"></div><div class="ribbon">TOP UMAS</div><div id="topUma" class="tops"></div></div>
       <div class="pright"><div class="pbt2">ESTADÍSTICAS GENERALES</div><div id="profStats" class="pstats"></div></div>
     </div>
     <button id="profBack" class="bbk">◀ VOLVER</button>
@@ -754,7 +754,7 @@
     <button id="umaBack" class="mb small">◀ VOLVER</button>
   </div>
   <div id="mHero" style="display:none">
-    <div class="hhead"><h2>HEROÍNAS</h2><div class="coins"><i class="cn"></i> <b id="coinTxt">0</b></div></div>
+    <div class="hhead"><h2>ENTRENADORES</h2><div class="coins"><i class="cn"></i> <b id="coinTxt">0</b></div></div>
     <div class="hwrap"><div id="hgrid"></div><div id="hdet"></div></div>
     <button id="heroBack" class="mb small">◀ VOLVER</button>
   </div>
@@ -805,7 +805,7 @@
     </div>
     <div id="pKeys" class="pbox keys" style="display:none">
       <div><kbd>Espacio</kbd>Iniciar oleada</div><div><kbd>1</kbd>–<kbd>4</kbd>Elegir Uma</div>
-      <div><kbd>H</kbd>Elegir heroína</div><div><kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd>…Usar habilidades</div>
+      <div><kbd>H</kbd>Elegir entrenador</div><div><kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd>…Usar habilidades</div>
       <div><kbd>P</kbd>/<kbd>Esc</kbd>Pausa</div><div><kbd>Esc</kbd>Cancelar / deseleccionar</div>
       <div><kbd>M</kbd>Música sí / no</div><div><kbd>Shift</kbd>+clic Colocar varias</div>
       <div><kbd>Clic der.</kbd>Cancelar colocación</div><div><kbd>⚡</kbd>Velocidad x1 / x2 / x3</div>
@@ -1048,11 +1048,11 @@ Object.assign(TOWERS,{
     ]}
 });
 const KINDS=Object.keys(TOWERS);
-/* ================= HEROÍNAS ================= */
+/* ================= ENTRENADORES (antes heroínas) ================= */
 // Se registran en TOWERS (después de calcular KINDS) para reutilizar sprites, disparos y panel.
 const HERO={
   aoi:{name:'Aoi Raiko',title:'La Capitana',ic:'⚡',price:0,cost:540,
-    desc:'Líder nata y velocísima. Sus rayos rebotan de enemigo en enemigo. Una heroína equilibrada, ideal para empezar.',
+    desc:'Líder nata y velocísima. Sus rayos rebotan de enemigo en enemigo. Equilibrada, ideal para empezar.',
     hair:'#3f6fd8',eye:'#ffca28',acc:'#ffeb3b',race:['#1565c0','#ffffff','#ffeb3b'],
     base:{range:150,rate:0.85,dmg:1,pierce:3,type:'phys',proj:'bolt',pspeed:700,multi:1,bounce:true},
     abil:['aoi1','aoi2'],
@@ -1121,7 +1121,7 @@ Object.assign(HERO,{
 const HERO_IDS=Object.keys(HERO);
 const HERO_SOON=[];
 for(const id of HERO_IDS){const h=HERO[id];
-  TOWERS[id]={hero:true,name:h.name,role:'Heroína · '+h.title,desc:h.desc,cost:h.cost,hair:h.hair,eye:h.eye,acc:h.acc,accType:'hero',race:h.race,base:h.base,paths:[]};}
+  TOWERS[id]={hero:true,name:h.name,role:'Entrenador · '+h.title,desc:h.desc,cost:h.cost,hair:h.hair,eye:h.eye,acc:h.acc,accType:'hero',race:h.race,base:h.base,paths:[]};}
 function heroStats(id,l){const h=HERO[id];const s=Object.assign({},h.base);for(const[lv,,fn]of h.lv)if(lv<=l&&fn)fn(s);return s;}
 const heroT=l=>Math.round(22*Math.pow(l-1,1.71));          // XP total para llegar al nivel l
 const heroCum=w=>40*w+5*w*(w+1);                            // XP que dan w oleadas
@@ -1131,7 +1131,7 @@ function heroLevelCheck(t,quiet){
   if(up){computeStats(t);if(t.hl>=20)S.flags.hero20=true;if(!quiet){addText(t.x,t.y-10,'¡Nivel '+t.hl+'!','#ffd54f',16,1.8,5);burst(t.x,t.y,'#ffd54f',24,1.8);sfx('upgrade');}
     if(S.sel===t)renderInfo();}
 }
-// ---- perfil: quilates y heroínas desbloqueadas ----
+// ---- perfil: quilates y entrenadores desbloqueados ----
 const UNL_BASE=[0,0,0,500,2000];
 function unlockCost(k,tier){return Math.round(UNL_BASE[tier]*TOWERS[k].baseCost/300/50)*50;}
 function getProf(){const p=lsGet('dd_prof')||{};p.coins=p.coins|0;p.name=typeof p.name==='string'&&p.name?p.name.slice(0,14):'ENTRENADOR';if(p.name==='ENTRENADORA')p.name='ENTRENADOR';p.av=TOWERS[p.av]?p.av:'kaze';p.pxp=Math.max(0,p.pxp|0);
@@ -1257,7 +1257,7 @@ Object.assign(ABIL,{
     for(const e of alive())if(dist(e.x,e.y,t.x,t.y)<=r){n++;e.slowT=6;e.slowF=0.3;hurt(e,40,ABSRC);}if(!n)return false;addRing(t.x,t.y,r,0.6,'#ff7043',0.3);sfx('clank');return true;}}
 });
 for(const k of KINDS)TOWERS[k].paths.forEach((p,i)=>{const a=ABIL[k+i];p.ups[3][2]+=' ⚡ Habilidad «'+a.n+'»: '+a.d+'.';});
-// habilidades de las heroínas (se desbloquean en los niveles 3 y 10)
+// habilidades de los entrenadores (se desbloquean en los niveles 3 y 10)
 Object.assign(ABIL,{
   aoi1:{n:'Tormenta',ic:'⛈️',cd:40,d:'un rayo en cadena salta entre muchos enemigos',run:t=>{
     const pool=alive();if(!pool.length)return false;const n=10+t.hl,dmg=6+t.hl;const hitS=new Set();let cur={x:t.x,y:t.y};
@@ -1714,7 +1714,7 @@ function canUp(t,i){
 function placeTower(kind,x,y){
   const t={id:S.nextId++,kind,x,y,tiers:[0,0,0],cool:0,mode:0,spent:TOWERS[kind].cost,face:0,ang:Math.PI/2,stunT:0,blindT:0,anim:0,rateMul:1,dmgAdd:0,obj:null,hero:!!TOWERS[kind].hero,hl:1,xp:0,cd:{}};
   computeStats(t);S.towers.push(t);S.money-=TOWERS[kind].cost;if(!S.loading)S.placed[kind]=(S.placed[kind]||0)+1;
-  if(t.hero){t.xp=Math.round(heroCum(S.wave)*0.5);heroLevelCheck(t,true);addText(x,y,'¡Heroína!','#ffd54f',16,1.6,4);}
+  if(t.hero){t.xp=Math.round(heroCum(S.wave)*0.5);heroLevelCheck(t,true);addText(x,y,'¡Entrenador!','#ffd54f',16,1.6,4);}
 
   burst(x,y,'#ffd54f',14,1);sfx('place');S.dirty=true;
   return t;
@@ -2703,7 +2703,7 @@ function renderShop(){
   const box=document.getElementById('shop');box.innerHTML='';
   if(S.heroId){const k=S.heroId,d=TOWERS[k];const b=document.createElement('button');b.className='shopBtn heroT'+(S.placing===k?' active':'');b.dataset.k=k;
     b.title=`${d.name} (${d.role}): ${d.desc}`;
-    b.innerHTML=`<canvas width="64" height="64"></canvas><span class="hname">HEROINA</span><span class="key">H</span><span class="cost"><i class="mn"></i>${d.cost}</span>`;
+    b.innerHTML=`<canvas width="64" height="64"></canvas><span class="hname">ENTRENADOR</span><span class="key">H</span><span class="cost"><i class="mn"></i>${d.cost}</span>`;
     b.onclick=()=>{sfx('click');S.placing=S.placing===k?null:k;S.sel=null;renderShop();renderInfo();};
     b.onmouseenter=()=>{hoverKind=k;setPlaque();};b.onmouseleave=()=>{hoverKind=null;setPlaque();};
     box.appendChild(b);drawTile(b.querySelector('canvas'),k);}
@@ -2846,12 +2846,12 @@ function setPause(on){
 }
 $('contBtn').onclick=()=>{const sv=loadSave();if(!sv)return;sfx('place');startGame(sv.diff,sv,sv.map);};
 $('newBtn').onclick=()=>{sfx('click');if(!getProf().tutDone){menuScreen('mTutAsk');return;}mapTab=(MAPS.find(m=>m.id===selMap)||MAPS[0]).tier;buildMaps();menuScreen('mMap');};
-// ---- panel de la heroína en partida ----
+// ---- panel del entrenador en partida ----
 function renderHeroInfo(t,upg){
   const h=HERO[t.kind],def=TOWERS[t.kind];
   const next=h.lv.find(x=>x[0]===t.hl+1);
   let x=`<div class="uhead"><div class="tname">${pxUp(def.name)} <span class="hlv">NV ${t.hl}</span></div><button class="x" id="closeUpg" title="Cerrar (Esc)">✕</button></div>`;
-  x+=`<div class="card"><canvas id="pcv" width="78" height="96"></canvas><div class="mid"><div class="outf">${h.ic} Heroína · ${h.title}</div>
+  x+=`<div class="card"><canvas id="pcv" width="78" height="96"></canvas><div class="mid"><div class="outf">${h.ic} Entrenador · ${h.title}</div>
       <div class="xpb"><div id="xpf"></div><span id="xpt"></span></div>
       <div class="tgt"><button class="arr" id="tgtPrev">◀</button><b>${MODES[t.mode].toUpperCase()}</b><button class="arr" id="tgtNext">▶</button></div></div></div>`;
   x+=`<div class="tstats" id="tstats"></div>`;
@@ -2872,7 +2872,7 @@ function updateHeroXp(){
   f.style.width=(t.hl<20?Math.max(0,Math.min(100,(t.xp-a)/(b-a)*100)):100)+'%';
   const txt=t.hl<20?Math.floor(Math.max(0,t.xp-a))+'/'+(b-a)+' XP':'MAX';const el=document.getElementById('xpt');if(el.textContent!==txt)el.textContent=txt;
 }
-// ---- pantalla de heroínas del menú ----
+// ---- pantalla de entrenadores del menú ----
 let heroView='aoi';
 function buildHeroes(){
   const pf=getProf();$('coinTxt').textContent=pf.coins;
@@ -2886,9 +2886,9 @@ function buildHeroes(){
     b.onclick=()=>{sfx('click');heroView=b.dataset.h;buildHeroes();};});
   const h=HERO[heroView],own=pf.owned.includes(heroView),sel=pf.sel===heroView;
   let d=`<div class="hban"><b class="px">${pxUp(h.name)}</b><span>${h.ic} ${h.title}</span></div><div class="hbig"><canvas id="hcv" width="128" height="140"></canvas></div>`;
-  d+=sel?'<div class="hstate px">✔ SELECCIONADA</div>':own?'<button id="hSel" class="mb green">SELECCIONAR</button>':`<button id="hBuy" class="mb gold"${pf.coins<h.price?' disabled':''}>DESBLOQUEAR · <i class="cn"></i> ${h.price}</button>`;
+  d+=sel?'<div class="hstate px">✔ SELECCIONADO</div>':own?'<button id="hSel" class="mb green">SELECCIONAR</button>':`<button id="hBuy" class="mb gold"${pf.coins<h.price?' disabled':''}>DESBLOQUEAR · <i class="cn"></i> ${h.price}</button>`;
   if(!own&&pf.coins<h.price)d+=`<div class="hcost">Te faltan <i class="cn"></i> ${h.price-pf.coins}. Ganas quilates al terminar partidas.</div>`;
-  d+=`<div class="hcost">Coste en la partida: <b><i class="mn"></i>${h.cost}</b> (solo una heroína por partida)</div><div class="hdesc">${h.desc}</div>`;
+  d+=`<div class="hcost">Coste en la partida: <b><i class="mn"></i>${h.cost}</b> (solo un entrenador por partida)</div><div class="hdesc">${h.desc}</div>`;
   d+=`<div class="hlist">${h.lv.map(([l,txt])=>`<div><span class="lvb px">${l}</span><span>${txt}</span></div>`).join('')}</div>`;
   $('hdet').innerHTML=d;
   drawPortrait($('hcv'),heroView,3,4);
@@ -2953,11 +2953,12 @@ for(const id of['hubProf'])$(id).onclick=()=>{sfx('click');buildProfile();menuSc
 /* ================= BUZÓN (noticias de actualizaciones) ================= */
 // Para avisar de una actualización nueva: añade un mensaje AL PRINCIPIO de esta lista con un id nuevo.
 const NEWS=[
-  {id:'n23',date:'1 dic. 2026',ic:'kaze',title:'¡Récords con entrenadores!',body:`<p>Nuevo botón <b>🤝 ENTRENADORES</b> en la pantalla principal:</p>
-    <ul><li>Pulsa <b>📤 COMPARTIR ENLACE</b> y mándaselo a otros entrenadores. Cuando lo abran, te añadirán automáticamente.</li>
+  {id:'n24',date:'1 dic. 2026',ic:'aoi',title:'Nuevos nombres',body:`<ul><li>Las <b>heroínas</b> ahora se llaman <b>Entrenadores</b>: guían a tu equipo como un entrenador de verdad.</li><li><b>Récords con amigos</b> ahora es <b>🤝 UMAMIGOS</b>.</li></ul><p>Todo tu progreso sigue igual.</p>`},
+  {id:'n23',date:'1 dic. 2026',ic:'kaze',title:'¡Récords con umamigos!',body:`<p>Nuevo botón <b>🤝 UMAMIGOS</b> en la pantalla principal:</p>
+    <ul><li>Pulsa <b>📤 COMPARTIR ENLACE</b> y mándaselo a tus umamigos. Cuando lo abran, te añadirán automáticamente.</li>
     <li>O copia tu <b>código</b> y pégalo en el chat; lo pegan en «AÑADIR».</li>
     <li>Comparad quién va primero en <b>nivel, victorias, modo libre, medallas, logros</b> y la ronda más alta de <b>cada pista</b>. 🏆</li></ul>`},
-  {id:'n22',date:'1 dic. 2026',ic:'mochi',title:'¡Eventos semanales!',body:`<p>Pulsa el botón <b>📅</b> de la pantalla principal: <b>cada lunes</b> llega un evento nuevo con una pista y reglas especiales (solo ciertas Umas, todos los enemigos camuflados, sin heroína…).</p>
+  {id:'n22',date:'1 dic. 2026',ic:'mochi',title:'¡Eventos semanales!',body:`<p>Pulsa el botón <b>📅</b> de la pantalla principal: <b>cada lunes</b> llega un evento nuevo con una pista y reglas especiales (solo ciertas Umas, todos los enemigos camuflados, sin entrenador…).</p>
     <p>Gánalo para conseguir <b>quilates</b> y un <b>título exclusivo</b> que se muestra en tu perfil y en la pantalla principal. 🏅</p>`},
   {id:'n21',date:'1 dic. 2026',ic:'stella',title:'¡Música para cada pista!',body:`<p>Cada pista tiene ahora <b>su propia canción</b>, en versión tranquila entre rondas y con ritmo durante las carreras:</p>
     <ul><li>🏖️ Playa: <i>Brisa tropical</i> · 🍂 Otoño: <i>Hojas al viento</i></li><li>🏜️ Desierto: <i>Tormenta de arena</i> · ❄️ Nieve: <i>Copos y cascabeles</i></li><li>🌙 Noche: <i>Farolas de medianoche</i> · 🏛️ Templo: <i>Eco de las Diosas</i></li></ul><p>El nombre de la canción aparece en el menú de pausa.</p>`},
@@ -2967,15 +2968,15 @@ const NEWS=[
     <li>🧅 <b>Racimo de rábanos</b>: se divide en 4 rábanos rapidísimos.</li><li>🦘 <b>Zanahoria saltarina</b>: da grandes saltos.</li>
     <li>👑 <b>La Reina Zanahoria</b> (ronda 22): invoca a su corte y se protege con un <b>escudo real</b> que solo atraviesan las habilidades.</li></ul>`},
   {id:'n18',date:'1 dic. 2026',ic:'rin',title:'Ajustes de equilibrio',body:`<ul><li><b>Rin</b>: sus bombas hacen menos daño (era demasiado fuerte).</li><li><b>Kiri</b>: sus vallas aguantan y dañan menos, y hay un máximo de vallas en la pista.</li><li><b>Yuki</b>: ahora cuesta 420.</li></ul>`},
-  {id:'n17',date:'1 dic. 2026',ic:'kaze',title:'¡Tutorial para quienes empiezan!',body:`<p>Ahora la primera vez que pulsas <b>JUGAR</b> se ofrece un <b>tutorial</b> paso a paso que enseña a elegir, colocar y mejorar Umas, la heroína, la velocidad y las habilidades.</p>
+  {id:'n17',date:'1 dic. 2026',ic:'kaze',title:'¡Tutorial para quienes empiezan!',body:`<p>Ahora la primera vez que pulsas <b>JUGAR</b> se ofrece un <b>tutorial</b> paso a paso que enseña a elegir, colocar y mejorar Umas, el entrenador, la velocidad y las habilidades.</p>
     <p>Puedes repetirlo cuando quieras con el botón <b>🎓</b> de la pantalla principal. ¡Completarlo da 100 quilates!</p>`},
   {id:'n16',date:'1 dic. 2026',ic:'yuki',title:'¡4 Umas nuevas!',body:`<p>La Colección ya no tiene tarjetas «???»:</p>
     <ul><li><b>Yuki Shirayuki</b> ❄️ (Área): copos que <b>congelan</b>.</li><li><b>Mame Hatake</b> 🥕 (Apoyo): granjera que <b>da monedas</b> e intereses.</li>
     <li><b>Rin Takane</b> 🎈 (Alcance): bombardea <b>donde tú elijas</b> con el botón 🎯.</li><li><b>Kiri Kazama</b> 🚧 (Velocidad): pone <b>vallas</b> que detienen a los enemigos.</li></ul><p>Teclas 5 a 8 para elegirlas. ¡Aquí tienes EXP para empezar a desbloquear sus mejoras!</p>`,gift:{exp:200}},
-  {id:'n15',date:'1 dic. 2026',ic:'kuro',title:'¡3 heroínas nuevas!',body:`<p>Por fin llegan las heroínas que decían «PRONTO»:</p>
+  {id:'n15',date:'1 dic. 2026',ic:'kuro',title:'¡3 entrenadores nuevos!',body:`<p>Por fin llegan los entrenadores que decían «PRONTO»:</p>
     <ul><li><b>Kuro Yozora</b> 🌙 La Sombra: francotiradora con <b>disparos críticos</b> que ve camuflados.</li>
     <li><b>Sora Hibari</b> 🪽 La Alondra: plumas con <b>daño extra a los aéreos</b>.</li>
-    <li><b>Hime Sakura</b> 🌸 La Princesa: pétalos que frenan y <b>te devuelven vidas</b>.</li></ul><p>Desbloquéalas con quilates en <b>Heroínas</b>. Aquí tienes un regalo para ayudarte.</p>`,gift:{coins:100}},
+    <li><b>Hime Sakura</b> 🌸 La Princesa: pétalos que frenan y <b>te devuelven vidas</b>.</li></ul><p>Desbloquéalos con quilates en <b>Entrenadores</b>. Aquí tienes un regalo para ayudarte.</p>`,gift:{coins:100}},
   {id:'n14',date:'1 dic. 2026',ic:'tetsu',title:'¡Modos especiales!',body:`<p>Después de elegir la dificultad ahora puedes elegir un <b>modo</b>:</p>
     <ul><li>💖 Una sola vida · 🚫 Sin vender · 👹 Jefes dobles</li><li>💸 Presupuesto · ⚡ Estampida</li><li>🏆 <b>Maestría</b>: ¡el reto final!</li></ul><p>Dan <b>más quilates</b> y tienen sus propias medallas ⭐ y logros.</p>`},
   {id:'n13',date:'1 dic. 2026',ic:'stella',title:'¡Juega en celular y tablet!',body:`<p>El juego ahora se adapta a <b>cualquier pantalla</b>: PC, laptop, tablet y celular, en horizontal o vertical. 📱💻</p>
@@ -2983,7 +2984,7 @@ const NEWS=[
     <li>Usa el botón <b>⛶</b> de arriba para jugar a pantalla completa.</li></ul>`},
   {id:'n12',date:'1 dic. 2026',ic:'aoi',title:'¡Modo libre!',body:`<p>Cuando ganes la ronda 25 aparecerá el botón <b>▶ MODO LIBRE</b>: sigue jugando con tus Umas contra <b>oleadas infinitas</b> cada vez más duras, con jefes cada 5 rondas.</p>
     <p>Tu récord se ve en cada pista (♾️) y en tu perfil. Hay 2 logros nuevos: llegar a la ronda 40 y a la 60.</p>`},
-  {id:'n11',date:'1 dic. 2026',ic:'luna',title:'¡Llegan los logros!',body:`<p>Pulsa el trofeo 🏆 de la pantalla principal para ver <b>26 logros</b>: ganar sin perder vidas, vencer en Difícil, conseguir todas las medallas, llevar una heroína al nivel 20…</p>
+  {id:'n11',date:'1 dic. 2026',ic:'luna',title:'¡Llegan los logros!',body:`<p>Pulsa el trofeo 🏆 de la pantalla principal para ver <b>26 logros</b>: ganar sin perder vidas, vencer en Difícil, conseguir todas las medallas, llevar un entrenador al nivel 20…</p>
     <p>Cada logro da <b>quilates</b>. ¡Muchos ya los habrás conseguido!</p>`},
   {id:'n10',date:'1 dic. 2026',ic:'hana',title:'¡Regalo diario y misiones!',body:`<p>Toca el botón 🎁 de la pantalla principal:</p>
     <ul><li><b>Recompensa diaria</b>: entra cada día y reclama tu regalo. Si no faltas ningún día, el día 7 te da un premio enorme.</li>
@@ -2991,14 +2992,14 @@ const NEWS=[
   {id:'n9',date:'1 dic. 2026',ic:'kaze',title:'Monedas de premio y herraduras',body:`<p>El dinero de la partida ahora son <b>monedas de premio</b> doradas con una cabeza de caballo, como el premio de una carrera. 🏇</p>
     <p>Y la EXP de tus Umas tiene su propio icono: una <b>herradura de entrenamiento</b> brillante.</p>`},
   {id:'n8',date:'1 dic. 2026',ic:'mochi',title:'¡Nuevos quilates!',body:`<p>Las herraduras de oro ahora son <b>quilates</b>: brillantes cristales arcoíris con forma de zanahoria. 💎🥕</p>
-    <p>No pierdes nada: tus herraduras se convirtieron en quilates. Úsalos para desbloquear heroínas.</p>`,gift:{coins:30}},
+    <p>No pierdes nada: tus herraduras se convirtieron en quilates. Úsalos para desbloquear entrenadores.</p>`,gift:{coins:30}},
   {id:'n7',date:'1 dic. 2026',ic:'stella',title:'¡Llega el Buzón!',body:`<p>Ahora tienes un <b>buzón</b> en la pantalla principal. Aquí te avisaremos cada vez que el juego se actualice. 📬</p>
     <p>Además puedes canjear <b>códigos</b> con el botón del regalo 🎁 de abajo. ¡Atenta a los que se compartan!</p>`,gift:{coins:50}},
   {id:'n6',date:'1 dic. 2026',ic:'kaze',title:'Pantalla principal y perfil nuevos',body:`<p>La pantalla de inicio ahora es una pista donde tus Umas corren sin parar.</p>
     <ul><li>Toca tu foto de arriba para ver tu <b>perfil</b>: nivel de jugador, medallas, tus Umas favoritas y estadísticas.</li><li>Puedes cambiar tu <b>nombre</b> y tu <b>avatar</b>.</li></ul>`},
   {id:'n5',date:'1 dic. 2026',ic:'luna',title:'Menú de pausa renovado',body:`<p>El menú de pausa tiene un diseño nuevo con <b>volumen de música y efectos</b>, interruptores (oleadas automáticas, temblor, partículas) y la lista de <b>atajos de teclado</b>.</p>`},
   {id:'n4',date:'1 dic. 2026',ic:'hana',title:'Colección de Umas y EXP',body:`<p>Tus Umas ganan <b>EXP</b> con el daño que hacen. Úsala en la <b>Colección</b> para desbloquear sus mejoras de nivel 3 y 4.</p>`},
-  {id:'n3',date:'1 dic. 2026',ic:'aoi',title:'¡Llegan las Heroínas!',body:`<p>Elige una heroína por partida: sube sola del nivel 1 al 20 y tiene 2 habilidades.</p>
+  {id:'n3',date:'1 dic. 2026',ic:'aoi',title:'¡Llegan los Entrenadores!',body:`<p>Elige un entrenador por partida: sube sola del nivel 1 al 20 y tiene 2 habilidades.</p>
     <ul><li><b>Aoi Raiko</b> ⚡ La Capitana (gratis)</li><li><b>Mochi Mochizuki</b> 🍡 La Glotona</li><li><b>Tetsu Hagane</b> 🛡️ La Muralla</li></ul><p>Desbloquéalas con <b>quilates</b>.</p>`},
   {id:'n2',date:'30 nov. 2026',ic:'tetsu',title:'¡8 pistas nuevas!',body:`<p>Elige entre 8 pistas en 4 niveles: Prado, Playa, Otoño, Desierto, Nieve, Noche, Doble Pista y Templo. Gana en cada dificultad para conseguir sus <b>medallas</b>.</p>`},
   {id:'n1',date:'30 nov. 2026',ic:'mochi',title:'¡Te damos la bienvenida a Derby Defense!',body:`<p>¡Gracias por jugar! Coloca a tus Umas junto a la pista y no dejes que las zanahorias lleguen a la meta. 🥕</p>
@@ -3133,8 +3134,8 @@ const ACH=[
   {id:'m1',ic:'🗺️',n:'Exploradora',d:'Juega en las 8 pistas',t:8,v:p=>p.ach.maps.length,r:120},
   {id:'m2',ic:'🏅',n:'Coleccionista de medallas',d:'Consigue 12 medallas de pista',t:12,v:()=>medalCount(),r:150},
   {id:'m3',ic:'🌟',n:'Medallista total',d:'Consigue las 24 medallas',t:24,v:()=>medalCount(),r:400},
-  {id:'h1',ic:'🦸',n:'Heroína legendaria',d:'Lleva una heroína al nivel 20',t:1,v:p=>fl(p,'hero20'),r:150},
-  {id:'h2',ic:'⭐',n:'Equipo completo',d:'Desbloquea las 6 heroínas',t:6,v:p=>p.owned.filter(h=>HERO[h]).length,r:100},
+  {id:'h1',ic:'🦸',n:'Entrenador legendario',d:'Lleva un entrenador al nivel 20',t:1,v:p=>fl(p,'hero20'),r:150},
+  {id:'h2',ic:'⭐',n:'Equipo completo',d:'Desbloquea los 6 entrenadores',t:6,v:p=>p.owned.filter(h=>HERO[h]).length,r:100},
   {id:'c1',ic:'🔓',n:'Maestra de la colección',d:'Desbloquea 12 mejoras en la Colección',t:12,v:p=>KINDS.reduce((a,k)=>a+p.unl[k].reduce((b,v)=>b+v-2,0),0),r:100},
   {id:'u4',ic:'👗',n:'Máximo poder',d:'Consigue una mejora de nivel 4 en una partida',t:1,v:p=>fl(p,'tier4'),r:60},
   {id:'l10',ic:'📈',n:'Entrenadora experta',d:'Alcanza el nivel de jugador 10',t:10,v:p=>plLevel(p.pxp).l,r:150},
@@ -3143,8 +3144,8 @@ const ACH=[
   {id:'fl60',ic:'🌌',n:'Leyenda infinita',d:'Llega a la ronda 60 en modo libre',t:60,v:p=>p.st.freeBest,r:400},
   {id:'ev1',ic:'📅',n:'Eventista',d:'Completa un evento semanal',t:1,v:p=>p.titles.length,r:150},
   {id:'ev4',ic:'🎪',n:'Leyenda de los eventos',d:'Completa 4 eventos semanales distintos',t:4,v:p=>p.titles.length,r:400},
-  {id:'fr1',ic:'🤝',n:'Buena compañía',d:'Añade a otro entrenador en Récords con entrenadores',t:1,v:()=>getFriends().length,r:100},
-  {id:'fr5',ic:'🏇',n:'Club de carreras',d:'Ten 5 entrenadores añadidos',t:5,v:()=>getFriends().length,r:200},
+  {id:'fr1',ic:'🤝',n:'Buena compañía',d:'Añade a un umamigo en Récords con umamigos',t:1,v:()=>getFriends().length,r:100},
+  {id:'fr5',ic:'🏇',n:'Club de carreras',d:'Ten 5 umamigos añadidos',t:5,v:()=>getFriends().length,r:200},
   {id:'sp1',ic:'🎭',n:'Especialista',d:'Gana un modo especial',t:1,v:()=>modeWins(),r:100},
   {id:'sp2',ic:'🎖️',n:'Maestra absoluta',d:'Gana el modo Maestría',t:1,v:()=>modeWins('master'),r:400},
   {id:'r1',ic:'💰',n:'Ahorradora',d:'Termina una oleada con 10.000 monedas',t:1,v:p=>fl(p,'rich'),r:60}
@@ -3194,10 +3195,10 @@ const TUT=[
   {t:'Mira a Kaze en acción',x:'Cada enemigo derrotado te da <b>monedas</b>. Espera a que termine la oleada (puedes pulsar ⚡ para ir más rápido).',done:()=>S.wave>=1&&!S.waveActive},
   {t:'Mejora a tu Uma',x:'Toca a <b>Kaze</b> en el mapa para abrir su panel de mejoras.',hl:()=>$('game'),done:()=>!!(S.sel&&S.sel.kind==='kaze')},
   {t:'Compra una mejora',x:'Pulsa uno de los <b>botones verdes</b> del panel. Cada Uma tiene 3 ramas de mejoras y su ropa cambia al mejorar.',hl:()=>$('upg'),done:()=>S.towers.some(t=>t.kind==='kaze'&&t.tiers.some(v=>v>0))},
-  {t:'Tu heroína',x:'La <b>casilla dorada</b> es tu heroína: solo puede haber una y sube de nivel sola en cada oleada. Colócala cuando tengas monedas.',hl:()=>document.querySelector('.shopBtn.heroT'),done:()=>S.towers.some(t=>t.hero),next:true},
+  {t:'Tu entrenador',x:'La <b>casilla dorada</b> es tu entrenador: solo puede haber uno y sube de nivel sola en cada oleada. Colócala cuando tengas monedas.',hl:()=>document.querySelector('.shopBtn.heroT'),done:()=>S.towers.some(t=>t.hero),next:true},
   {t:'Velocidad y pausa',x:'<b>⚡</b> acelera el juego (x1, x2, x3). Arriba a la derecha está <b>⏸</b>: la pausa con el volumen y las <b>oleadas automáticas</b>.',hl:()=>$('speedBtn'),next:true},
   {t:'Habilidades',x:'Cuando una Uma consigue una mejora de <b>nivel 4</b>, aparece un botón de <b>habilidad</b> abajo a la izquierda del mapa. ¡Úsalas en los momentos difíciles!',next:true},
-  {t:'¡Ya sabes jugar!',x:'Defiende el hipódromo hasta la <b>ronda 25</b>. Después explora las pistas, las heroínas, la colección, los logros y las misiones diarias. 🎁 Te regalamos <b>100 quilates</b>.',next:true,last:true}
+  {t:'¡Ya sabes jugar!',x:'Defiende el hipódromo hasta la <b>ronda 25</b>. Después explora las pistas, los entrenadores, la colección, los logros y las misiones diarias. 🎁 Te regalamos <b>100 quilates</b>.',next:true,last:true}
 ];
 let tutMark=null;
 function tutFindSpot(){for(let r=50;r<=80;r+=10)for(let x=200;x<=520;x+=20)for(let y=160;y<=300;y+=20)if(validSpot(x,y)&&distToPath(x,y)<r)return{x,y};return null;}
@@ -3254,13 +3255,13 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 /* ================= EVENTOS SEMANALES ================= */
 const EVENTS=[
   {id:'verano',ic:'🏖️',n:'Festival de verano',map:'playa',diff:'normal',mode:'std',only:['yuki','hana','stella','mame'],title:'Reina del verano',reward:250,
-    d:'Solo puedes usar a Yuki, Hana, Stella y Mame (y tu heroína).'},
+    d:'Solo puedes usar a Yuki, Hana, Stella y Mame (y tu entrenador).'},
   {id:'sombras',ic:'🌙',n:'Noche de sombras',map:'noche',diff:'normal',mode:'std',camoAll:true,title:'Cazadora nocturna',reward:250,
     d:'¡Todos los enemigos vienen camuflados! Necesitarás Umas que los vean.'},
   {id:'otono',ic:'🍂',n:'Gran Premio de Otoño',map:'otono',diff:'hard',mode:'fast',title:'Velocista de otoño',reward:300,
     d:'Dificultad Difícil y Estampida: los enemigos corren un 30% más.'},
   {id:'desierto',ic:'🏜️',n:'Desafío del desierto',map:'desierto',diff:'normal',mode:'budget',noHero:true,title:'Superviviente del desierto',reward:250,
-    d:'Sin heroína y con presupuesto: la mitad de monedas.'},
+    d:'Sin entrenador y con presupuesto: la mitad de monedas.'},
   {id:'invierno',ic:'❄️',n:'Copa de invierno',map:'nieve',diff:'normal',mode:'boss2',title:'Campeona de invierno',reward:300,
     d:'Jefes dobles en la pista helada.'},
   {id:'templo',ic:'🏛️',n:'Ritual del templo',map:'templo',diff:'normal',mode:'nosell',only:['stella','yuki','luna','rin'],title:'Sacerdotisa del templo',reward:300,
@@ -3268,7 +3269,7 @@ const EVENTS=[
   {id:'vida',ic:'💖',n:'Carrera de una vida',map:'prado',diff:'normal',mode:'life1',title:'Intocable',reward:250,
     d:'Una sola vida en el Prado. ¡Ni un enemigo puede llegar a la meta!'},
   {id:'gemelas',ic:'🛣️',n:'Doble o nada',map:'doble',diff:'normal',mode:'std',only:['kaze','luna'],title:'Gemelas veloces',reward:300,
-    d:'Doble Pista usando solo a Kaze y Luna (y tu heroína).'}
+    d:'Doble Pista usando solo a Kaze y Luna (y tu entrenador).'}
 ];
 function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);
   const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));return{y:t.getUTCFullYear(),w:Math.ceil(((t-y0)/86400000+1)/7)};}
@@ -3323,7 +3324,7 @@ $('setGuide').onclick=()=>{sfx('click');renderGuide();$('guide').style.display='
 $('setTut').onclick=()=>{sfx('click');startTutorial();};
 $('setProf').onclick=()=>{sfx('click');buildProfile();menuScreen('mProf');};
 $('setBack').onclick=()=>{sfx('click');showMenu();};
-/* ================= RÉCORDS CON ENTRENADORES (sin servidor: códigos para compartir) ================= */
+/* ================= RÉCORDS CON UMAMIGOS (sin servidor: códigos para compartir) ================= */
 function b64e(str){return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function b64d(c){c=c.replace(/-/g,'+').replace(/_/g,'/');while(c.length%4)c+='=';return decodeURIComponent(escape(atob(c)));}
 function myFid(){const p=getProf();if(!p.fid){p.fid=Math.random().toString(36).slice(2,10);setProf(p);}return p.fid;}
@@ -3377,31 +3378,31 @@ function buildFriends(msg){
     const c=FCATS.find(x=>x.id===fCat);const sorted=list.slice().sort((a,b)=>c.v(b)-c.v(a));
     h=sorted.map((o,i)=>`<div class="frow${o.me?' me':''}"><span class="fpos">${['🥇','🥈','🥉'][i]||(i+1)}</span><canvas width="44" height="44" data-k="${o.a}"></canvas>
       <div class="fnm"><b></b><small>${o.t?'🏅 ':''}</small><em>${o.me?'Tú':'Actualizado '+ago(o.d)}</em></div><span class="fval">${c.f(c.v(o))}</span>${o.me?'':`<button class="fdel" data-id="${o.id}" title="Quitar">🗑️</button>`}</div>`).join('');
-    if(list.length===1)h+='<div class="fempty">Aún no has añadido entrenadores. Comparte tu código o tu enlace y pídeles el suyo. 🤝</div>';
+    if(list.length===1)h+='<div class="fempty">Aún no has añadido umamigos. Comparte tu código o tu enlace y pídeles el suyo. 🤝</div>';
   }
   $('fList').innerHTML=h;
   if(fCat!=='maps'){const c=FCATS.find(x=>x.id===fCat);const sorted=list.slice().sort((a,b)=>c.v(b)-c.v(a));
     $('fList').querySelectorAll('.frow').forEach((row,i)=>{const o=sorted[i];row.querySelector('.fnm b').textContent=o.n;row.querySelector('.fnm small').textContent=o.t?'🏅 '+o.t:'';});}
   $('fList').querySelectorAll('canvas').forEach(cv=>drawAvatar(cv,cv.dataset.k,1.5));
-  $('fList').querySelectorAll('.fdel').forEach(b=>b.onclick=()=>{lsSet('dd_friends',getFriends().filter(x=>x.id!==b.dataset.id));sfx('sell');buildFriends('Entrenador quitado de la lista.');});
+  $('fList').querySelectorAll('.fdel').forEach(b=>b.onclick=()=>{lsSet('dd_friends',getFriends().filter(x=>x.id!==b.dataset.id));sfx('sell');buildFriends('Umamigo quitado de la lista.');});
 }
-function shareLink(){return location.origin+location.pathname+'?entrenador='+myCode();}
+function shareLink(){return location.origin+location.pathname+'?umamigo='+myCode();}
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}a.remove();return ok;}}
 $('fCopy').onclick=async()=>{sfx('click');const ok=await copyText(myCode());buildFriends(ok?'✔ Código copiado. Pégalo en WhatsApp, Discord…':'No se pudo copiar: '+myCode());};
 $('fShare').onclick=async()=>{sfx('click');const url=shareLink();
   if(navigator.share){try{await navigator.share({title:'Derby Defense',text:'¡Compara tus récords conmigo en Derby Defense!',url});buildFriends('✔ Enlace compartido.');return;}catch(e){}}
-  const ok=await copyText(url);buildFriends(ok?'✔ Enlace copiado. Cuando otro entrenador lo abra, te añadirá automáticamente.':'No se pudo copiar el enlace.');};
+  const ok=await copyText(url);buildFriends(ok?'✔ Enlace copiado. Cuando tu umamigo lo abra, te añadirá automáticamente.':'No se pudo copiar el enlace.');};
 $('fAdd').onclick=()=>{const o=readCode($('fCode').value);const r=addFriend(o);sfx(r==='new'||r==='upd'?'coins':'leak');
   if(r==='new'||r==='upd')$('fCode').value='';
-  buildFriends({bad:'❌ Ese código no es válido.',self:'⚠ Ese es tu propio código.',full:'⚠ Ya tienes 30 entrenadores.',new:'✔ ¡Has añadido a '+(o&&o.n)+'!',upd:'✔ Récords de '+(o&&o.n)+' actualizados.'}[r]);};
+  buildFriends({bad:'❌ Ese código no es válido.',self:'⚠ Ese es tu propio código.',full:'⚠ Ya tienes 30 umamigos.',new:'✔ ¡Has añadido a '+(o&&o.n)+'!',upd:'✔ Récords de '+(o&&o.n)+' actualizados.'}[r]);};
 $('fCode').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')$('fAdd').click();};
 $('friendBtn').onclick=()=>{sfx('click');buildFriends();menuScreen('mFriends');};
 $('fBack').onclick=()=>{sfx('click');showMenu();};
-// abrir el juego con ?entrenador=CÓDIGO añade a ese entrenador (también vale el antiguo ?amiga=)
-(function(){const qs=new URLSearchParams(location.search),q=qs.get('entrenador')||qs.get('amiga');if(!q)return;
+// abrir el juego con ?umamigo=CÓDIGO añade a ese umamigo (también valen ?entrenador= y ?amiga=)
+(function(){const qs=new URLSearchParams(location.search),q=qs.get('umamigo')||qs.get('entrenador')||qs.get('amiga');if(!q)return;
   const o=readCode(q.startsWith('DD1.')?q:'DD1.'+q);const r=addFriend(o);
   try{history.replaceState(null,'',location.pathname);}catch(e){}
-  if(r==='new'||r==='upd')setTimeout(()=>showToast('🤝 <b>'+(r==='new'?'¡Nuevo entrenador añadido!':'Récords actualizados:')+'</b> '+o.n.replace(/</g,'')),900);
+  if(r==='new'||r==='upd')setTimeout(()=>showToast('🤝 <b>'+(r==='new'?'¡Nuevo umamigo añadido!':'Récords actualizados:')+'</b> '+o.n.replace(/</g,'')),900);
 })();
 $('heroBack').onclick=()=>{sfx('click');showMenu();};
 // ---- colección de Umas (EXP y desbloqueos) ----
