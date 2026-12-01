@@ -487,6 +487,17 @@
     .hxp{width:110px}#hubName{font-size:15px}
     .pwrap{transform:scale(.85);transform-origin:top center}
   }
+  #modeGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;text-align:left}
+  .mdcard{display:flex;gap:8px;align-items:center;background:#fff4d6;border:4px solid #111;padding:8px;cursor:pointer;color:#3b2410;font:inherit;text-align:left;box-shadow:inset -3px -3px 0 #c9b48a}
+  .mdcard:hover{outline:3px solid #ffd54f;background:#fff9e8}
+  .mdcard.master{grid-column:1/-1;background:linear-gradient(#ffe082,#ffc107);box-shadow:inset -3px -3px 0 #c77800}
+  .mdi{font-size:28px;flex:none;width:40px;text-align:center}
+  .mdt b{display:block;font-family:'Press Start 2P',monospace;font-size:9px;color:#7a4f26;margin-bottom:4px}
+  .mdt small{display:block;font-size:12px;line-height:1.3;margin-bottom:4px}
+  .mdt em{font-style:normal;font-size:11px;color:#2e7d32;font-weight:bold}
+  .mdok{color:#c77800}
+  @media(max-width:560px){#modeGrid{grid-template-columns:1fr}}
+  button.sell:disabled{background:#777;box-shadow:none;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -585,6 +596,12 @@
     <div class="hhead"><h2>HEROÍNAS</h2><div class="coins"><i class="cn"></i> <b id="coinTxt">0</b></div></div>
     <div class="hwrap"><div id="hgrid"></div><div id="hdet"></div></div>
     <button id="heroBack" class="mb small">◀ VOLVER</button>
+  </div>
+  <div id="mMode" style="display:none">
+    <div id="modeSub" class="px" style="color:#ffd54f;font-size:10px;margin:0 0 8px;text-shadow:2px 2px 0 #111"></div>
+    <h2>ELIGE UN MODO</h2>
+    <div id="modeGrid"></div>
+    <button id="modeBack" class="mb small">◀ VOLVER</button>
   </div>
   <div id="mDiff" style="display:none">
     <div id="mapName" class="px"></div>
@@ -971,7 +988,7 @@ function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(
 function lsSet(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function saveGame(){
   if(!S||S.over||S.menu)return;
-  lsSet('dd_save',{v:1,free:!!S.free,map:S.map,heroId:S.heroId,diff:S.diff,money:Math.floor(S.money),lives:S.lives,wave:S.wave,
+  lsSet('dd_save',{v:1,mode:S.mode,free:!!S.free,map:S.map,heroId:S.heroId,diff:S.diff,money:Math.floor(S.money),lives:S.lives,wave:S.wave,
     towers:S.towers.map(t=>({kind:t.kind,x:Math.round(t.x),y:Math.round(t.y),tiers:t.tiers.slice(),mode:t.mode,spent:t.spent,cd:t.cd,hl:t.hl,xp:Math.round(t.xp||0)}))});
 }
 function loadSave(){
@@ -1000,10 +1017,10 @@ function flushXp(){
 }
 function record(won){
   const r=getRec();const m=r[S.map]=r[S.map]||{};const x=m[S.diff]||{best:0,wins:0};
-  x.best=Math.max(x.best,won?WAVES.length:S.wave-1);if(won)x.wins++;if(S.free)x.free=Math.max(x.free||0,S.wave-1);
+  x.best=Math.max(x.best,won?WAVES.length:S.wave-1);if(won)x.wins++;if(S.free)x.free=Math.max(x.free||0,S.wave-1);if(won&&S.mode!=='std'){m.modes=m.modes||{};m.modes[S.mode]=(m.modes[S.mode]||0)+1;}
   m[S.diff]=x;lsSet('dd_rec',r);lsSet('dd_save',null);
   const cleared=S.free?Math.max(0,S.wave-1-WAVES.length):(won?WAVES.length:Math.max(0,S.wave-1));
-  S.earned=Math.round((cleared*{easy:2,normal:3,hard:4}[S.diff]+(won?{easy:40,normal:60,hard:90}[S.diff]:0))*[1,1.2,1.4,1.6][MAP.tier]);
+  S.earned=Math.round((cleared*{easy:2,normal:3,hard:4}[S.diff]+(won?{easy:40,normal:60,hard:90}[S.diff]:0))*[1,1.2,1.4,1.6][MAP.tier]*S.gm.mult);
   S.pxp+=won?Math.round(300*[1,1.2,1.4,1.6][MAP.tier]):0;flushXp();const pf=getProf();pf.coins+=S.earned;
   if(won)missionTick({win:1});
   if(!S.free)pf.st.games++;else pf.st.freeBest=Math.max(pf.st.freeBest||0,S.wave-1);if(won)pf.st.wins++;pf.st.best=Math.max(pf.st.best,S.free?S.wave-1:cleared);pf.st.coinsTot+=S.earned;if(won){if(!S.lostLife)pf.ach.flags.perfect=true;if(!S.sold)pf.ach.flags.noSell=true;}setProf(pf);achCheck();
@@ -1189,15 +1206,17 @@ window.addEventListener('pointerdown',audioInit,true);
 window.addEventListener('keydown',audioInit,true);
 
 let S=null;
-function newGame(diff,save,mapId){
+function newGame(diff,save,mapId,mode){
   if(S)clearWorld();
   mapId=MAPS.some(m=>m.id===mapId)?mapId:'prado';if(!MAP||MAP.id!==mapId)loadMap(mapId);
   diff=DIFF[diff]?diff:'normal';const dm=DIFF[diff];applyCosts(dm.cost);
   S={diff,dm,map:mapId,flags:{},sold:false,lostLife:false,st:{kills:0,bosses:0,abil:0,dmg:0,waves:0},placed:{},pxp:0,loading:false,xp:{},xpTot:0,unl:getProf().unl,traps:[],heroId:(save&&HERO[save.heroId])?save.heroId:getProf().sel,spawnN:0,menu:false,paused:false,dirty:true,money:dm.money+(MAP.money||0),lives:dm.lives,wave:0,waveActive:false,queue:[],waveT:0,enemies:[],towers:[],projs:[],parts:[],texts:[],rings:[],bolts:[],
      placing:null,sel:null,speed:1,over:false,ovT:0,shake:0,nextId:1,autoT:-1,banner:null};
+  S.mode=(save&&GMODES[save.mode])?save.mode:(GMODES[mode]?mode:'std');S.gm=GMODES[S.mode];
+  if(S.gm.life1)S.lives=1;if(S.gm.budget)S.money=Math.round(S.money*0.5);
   document.getElementById('overlay').style.display='none';
   document.getElementById('spdTxt').textContent='x1';
-  document.getElementById('diffTxt').textContent='RONDA · '+dm.n;
+  document.getElementById('diffTxt').textContent='RONDA · '+dm.n+(S.mode!=='std'?' '+S.gm.ic:'');
   if(save){S.loading=true;for(const o of save.towers){const t=placeTower(o.kind,o.x,o.y);t.tiers=o.tiers.map(v=>Math.max(0,Math.min(4,v|0)));t.mode=(o.mode|0)%4;t.spent=o.spent||t.spent;if(t.hero){t.hl=Math.max(1,Math.min(20,o.hl|0||1));t.xp=o.xp||0;}computeStats(t);if(o.cd)for(const k in o.cd)if(k in t.cd)t.cd[k]=+o.cd[k]||0;}
     S.money=save.money;S.lives=save.lives;S.wave=save.wave;S.free=!!save.free;PARTS.length=0;S.loading=false;}
   renderShop();renderInfo();
@@ -1207,10 +1226,10 @@ function spawn(type,d,camo,pi){
   if(pi===undefined)pi=(S.spawnN++)%PATHS.length;
   const def=EN[type];
   const m=!def.boss?(S.wave>15?1+(S.wave-15)*0.12:1):(S.wave>25?1+(S.wave-25)*0.18:1);
-  const hp=Math.max(1,Math.round(def.hp*m*S.dm.hp));
+  const hp=Math.max(1,Math.round(def.hp*m*S.dm.hp*(def.boss&&S.gm.boss2?1.5:1)));
   const p=posAt(d,pi);
   const e={id:S.nextId++,pi,type,def,hp,maxHp:hp,d,x:p.x,y:p.y,camo:!!camo,slowT:0,slowF:1,stunT:0,
-    tA:def.spawnEvery||def.stunEvery||def.flashEvery||1,tB:1,element:0,elemT:0,shellBroken:false,dead:false,clinkT:0,wob:Math.random()*6,obj:null,sp:S.wave>30?Math.min(1.5,1+(S.wave-30)*0.012):1};
+    tA:def.spawnEvery||def.stunEvery||def.flashEvery||1,tB:1,element:0,elemT:0,shellBroken:false,dead:false,clinkT:0,wob:Math.random()*6,obj:null,sp:(S.wave>30?Math.min(1.5,1+(S.wave-30)*0.012):1)*(S.gm.fast?1.3:1)};
   if(def.boss)sfx('bossIn');
   S.enemies.push(e);return e;
 }
@@ -1226,13 +1245,24 @@ function getWave(n){
   if(n%10===0)w.push(G('spirit',1,1,14));
   return w;
 }
+/* ================= MODOS ESPECIALES ================= */
+const GMODES={
+  std:{n:'Estándar',ic:'🏁',d:'Las reglas normales de la pista.',mult:1},
+  life1:{n:'Una sola vida',ic:'💖',d:'Empiezas con 1 vida: un solo enemigo en la meta y pierdes.',mult:1.6,life1:true},
+  nosell:{n:'Sin vender',ic:'🚫',d:'No puedes vender ninguna Uma. ¡Piensa bien dónde las pones!',mult:1.3,nosell:true},
+  boss2:{n:'Jefes dobles',ic:'👹',d:'Cada jefe aparece dos veces y con un 50% más de vida.',mult:1.5,boss2:true},
+  budget:{n:'Presupuesto',ic:'💸',d:'Empiezas con la mitad de monedas y ganas la mitad por oleada.',mult:1.5,budget:true},
+  fast:{n:'Estampida',ic:'⚡',d:'Todos los enemigos corren un 30% más rápido.',mult:1.4,fast:true},
+  master:{n:'Maestría',ic:'🏆',d:'El reto final: una sola vida, sin vender y con presupuesto.',mult:3,life1:true,nosell:true,budget:true}
+};
+function modeWins(id){const r=getRec();let n=0;for(const m of MAPS){const md=r[m.id]&&r[m.id].modes;if(md)for(const k in md)if(!id||k===id)n+=md[k];}return n;}
 function startWave(){
   if(S.waveActive||S.over||S.menu||S.paused||(!S.free&&S.wave>=WAVES.length))return;
   saveGame();
   S.wave++;S.waveActive=true;S.waveT=0;S.autoT=-1;
   S.queue=[];
   const wv=getWave(S.wave);
-  for(const g of wv)for(let i=0;i<g.n;i++)S.queue.push({time:g.delay+i*g.gap,t:g.t,camo:g.camo});
+  for(const g of wv)for(let i=0;i<g.n*(S.gm.boss2&&EN[g.t].boss?2:1);i++)S.queue.push({time:g.delay+i*g.gap,t:g.t,camo:g.camo});
   S.queue.sort((a,b)=>a.time-b.time);
   const boss=wv.find(g=>EN[g.t].boss);
   sfx(boss?'siren':'gate');
@@ -1242,6 +1272,7 @@ function endWave(){
   S.waveActive=false;
   let bonus=150+S.wave*15;
   for(const t of S.towers)bonus+=t.s.income||0;
+  if(S.gm.budget)bonus=Math.round(bonus*0.5);
   for(const t of S.towers)if(t.hero){t.xp+=40+S.wave*10;heroLevelCheck(t);}else S.xp[t.kind]=(S.xp[t.kind]||0)+8+S.wave*2;
   S.st.waves++;S.pxp+=20+S.wave*2;
   S.money+=bonus;if(S.money>=10000)S.flags.rich=true;flushXp();
@@ -2266,7 +2297,7 @@ function renderInfo(){
     else{const u=p.ups[tier];h+=`<button class="up" data-p="${i}" title="${u[2]}">${u[0]}<span class="cost"><i class="mn"></i>${u[1]}</span></button>`;}
     h+='</div></div>';
   });
-  h+=`<div class="sellRow"><div class="val"><i class="mn"></i>${Math.floor(t.spent*0.7)}</div><button id="sellBtn" class="sell">VENDER</button></div>`;
+  h+=`<div class="sellRow"><div class="val"><i class="mn"></i>${Math.floor(t.spent*0.7)}</div><button id="sellBtn" class="sell"${S.gm.nosell?' disabled title="Modo sin vender"':''}>${S.gm.nosell?'🚫':'VENDER'}</button></div>`;
   upg.innerHTML=h;
   drawPortrait(document.getElementById('pcv'),t.kind,maxTier(t),3);
   document.getElementById('tgtPrev').onclick=()=>{t.mode=(t.mode+3)%4;S.dirty=true;renderInfo();};
@@ -2302,7 +2333,7 @@ document.getElementById('startBtn').onclick=startWave;
 document.getElementById('speedBtn').onclick=()=>{sfx('click');S.speed=S.speed===1?2:S.speed===2?3:1;document.getElementById('spdTxt').textContent='x'+S.speed;};
 document.getElementById('ovFree').onclick=()=>{sfx('click');S.over=false;S.free=true;S.earned=0;S.xpTot=0;S.dirty=true;document.getElementById('overlay').style.display='none';
   showBanner('¡MODO LIBRE!','Oleadas infinitas: ¿hasta dónde llegarás?',3.5);if(document.getElementById('auto').checked)S.autoT=2;};
-document.getElementById('ovBtn').onclick=()=>{sfx('click');startGame(S.diff,null,S.map);};
+document.getElementById('ovBtn').onclick=()=>{sfx('click');startGame(S.diff,null,S.map,S.mode);};
 /* ================= MENÚ DE INICIO Y PAUSA ================= */
 const $=id=>document.getElementById(id);
 function showMenu(){
@@ -2312,12 +2343,12 @@ function showMenu(){
   S.placing=null;S.sel=null;renderShop();renderInfo();
   const sv=loadSave();
   $('contBtn').style.display=sv?'':'none';
-  if(sv)$('contInfo').innerHTML=pxUp(MAPS.find(m=>m.id===sv.map).name)+' · '+DIFF[sv.diff].n+' · RONDA '+(sv.wave+1)+(sv.free?' LIBRE':'')+' · ❤'+sv.lives+' · <i class="mn"></i>'+sv.money;
+  if(sv)$('contInfo').innerHTML=pxUp(MAPS.find(m=>m.id===sv.map).name)+' · '+DIFF[sv.diff].n+' · RONDA '+(sv.wave+1)+(sv.free?' LIBRE':'')+(sv.mode&&sv.mode!=='std'&&GMODES[sv.mode]?' · '+GMODES[sv.mode].ic+' '+GMODES[sv.mode].n:'')+' · ❤'+sv.lives+' · <i class="mn"></i>'+sv.money;
   const pf=getProf();$('colInfo').textContent='EXP TOTAL: '+KINDS.reduce((a,k)=>a+pf.uxp[k],0).toLocaleString('es');$('heroInfo').textContent=HERO[pf.sel].name.toUpperCase()+' · '+pf.coins+' QUILATES';
   menuScreen('mMain');$('menu').style.display='flex';
   if(!window.__dailyShown&&dailyView(getDaily()).next){window.__dailyShown=true;buildDaily();menuScreen('mDaily');}
 }
-function menuScreen(id){for(const k of['mMain','mMap','mDiff','mHero','mCol','mUma','mProf','mMail','mDaily','mAch'])$(k).style.display=k===id?'':'none';$('menu').classList.toggle('wide',id!=='mMain'&&id!=='mDiff');
+function menuScreen(id){for(const k of['mMain','mMap','mDiff','mMode','mHero','mCol','mUma','mProf','mMail','mDaily','mAch'])$(k).style.display=k===id?'':'none';$('menu').classList.toggle('wide',id!=='mMain'&&id!=='mDiff');
   $('menu').classList.toggle('sub',id!=='mMain');$('menu').classList.toggle('prof',['mProf','mMail','mDaily','mAch'].includes(id));if(id==='mMain')refreshHub();setHub(true);}
 let selMap='prado',mapTab=0;
 const pxUp=t=>t.toUpperCase().replace(/[ÁÉÍÓÚ]/g,c=>({Á:'A',É:'E',Í:'I',Ó:'O',Ú:'U'})[c]);
@@ -2328,7 +2359,7 @@ function buildMaps(){
   const list=MAPS.filter(m=>m.tier===mapTab);
   $('mgrid').innerHTML=list.map(m=>{const r=rec[m.id]||{};let best=0,fb=0;
     const med=Object.keys(DIFF).map(k=>{const x=r[k];if(x)best=Math.max(best,x.best);if(x&&x.free)fb=Math.max(fb,x.free);return `<span class="medal${x&&x.wins?' on':''}" style="--mc:${DIFF[k].c}" title="${DIFF[k].n}${x&&x.wins?': ganada':''}">${DIFF[k].n[0]}</span>`;}).join('');
-    return `<button class="mcard" data-m="${m.id}"><b>${pxUp(m.name)}</b><canvas width="240" height="160"></canvas><div class="medals">${med}<span class="best">${best?'Mejor: ronda '+Math.min(best,WAVES.length):'Sin jugar'}${fb?' · ♾️ '+fb:''}</span></div><div class="md">${m.desc}${m.paths.length>1?' 🛣️':''}</div></button>`;}).join('');
+    return `<button class="mcard" data-m="${m.id}"><b>${pxUp(m.name)}</b><canvas width="240" height="160"></canvas><div class="medals">${med}<span class="best">${best?'Mejor: ronda '+Math.min(best,WAVES.length):'Sin jugar'}${fb?' · ♾️ '+fb:''}${(r.modes&&Object.keys(r.modes).length)?' · ⭐ '+Object.keys(r.modes).length+'/6':''}</span></div><div class="md">${m.desc}${m.paths.length>1?' 🛣️':''}</div></button>`;}).join('');
   $('mgrid').querySelectorAll('.mcard').forEach(b=>{const cv2=b.querySelector('canvas');const g=cv2.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(mapThumb(b.dataset.m),0,0,240,160);
     b.onclick=()=>{sfx('click');selMap=b.dataset.m;buildDiff();menuScreen('mDiff');};});
 }
@@ -2338,17 +2369,17 @@ function buildDiff(){
   for(const k in DIFF){const d=DIFF[k],r=rec[k];
     h+=`<button class="dcard" data-d="${k}" style="--dc:${d.c}"><b class="px">${d.n}</b><span>${d.d}</span><i>${r?'🏆 Victorias: '+r.wins+' · Mejor ronda: '+r.best:'Sin récord todavía'}</i></button>`;}
   $('dgrid').innerHTML=h;$('dwarn').style.display=hasSave?'':'none';
-  $('dgrid').querySelectorAll('.dcard').forEach(b=>b.onclick=()=>{sfx('place');startGame(b.dataset.d,null,selMap);});
+  $('dgrid').querySelectorAll('.dcard').forEach(b=>b.onclick=()=>{sfx('click');selDiff=b.dataset.d;buildModes();menuScreen('mMode');});
 }
-function startGame(diff,save,map){
+function startGame(diff,save,map,mode){
   setHub(false);
-  newGame(diff,save,map);$('menu').style.display='none';
+  newGame(diff,save,map,mode);$('menu').style.display='none';
   if(!save)saveGame();
 }
 function setPause(on){
   if(!S||S.menu||S.over)return;
   S.paused=on;$('pause').style.display=on?'flex':'none';
-  if(on){$('pTitle').textContent='PAUSA · DIFICULTAD '+S.dm.n;$('pDiff').textContent=MAP.name+' · Ronda '+S.wave+(S.free?' · Modo libre ♾️':' de '+WAVES.length);syncPause();updateSongBox();}
+  if(on){$('pTitle').textContent='PAUSA · DIFICULTAD '+S.dm.n;$('pDiff').textContent=MAP.name+(S.mode!=='std'?' · '+S.gm.ic+' '+S.gm.n:'')+' · Ronda '+S.wave+(S.free?' · Modo libre ♾️':' de '+WAVES.length);syncPause();updateSongBox();}
 }
 $('contBtn').onclick=()=>{const sv=loadSave();if(!sv)return;sfx('place');startGame(sv.diff,sv,sv.map);};
 $('newBtn').onclick=()=>{sfx('click');mapTab=(MAPS.find(m=>m.id===selMap)||MAPS[0]).tier;buildMaps();menuScreen('mMap');};
@@ -2364,7 +2395,7 @@ function renderHeroInfo(t,upg){
   x+=`<div class="hnext">${t.hl<20?'<b>Nivel '+(t.hl+1)+':</b> '+(next?next[1]:''):'<b>¡NIVEL MÁXIMO!</b>'}</div>`;
   x+=`<div class="habs">${h.abil.map((id,i)=>{const a=ABIL[id],need=i?10:3;return `<div class="${t.hl>=need?'':'lk'}" title="${a.d}">${a.ic} ${a.n}${t.hl>=need?'':' · nivel '+need}</div>`;}).join('')}</div>`;
   x+=`<div class="hhint">Sube de nivel sola al terminar cada oleada.</div>`;
-  x+=`<div class="sellRow"><div class="val"><i class="mn"></i>${Math.floor(t.spent*0.7)}</div><button id="sellBtn" class="sell">VENDER</button></div>`;
+  x+=`<div class="sellRow"><div class="val"><i class="mn"></i>${Math.floor(t.spent*0.7)}</div><button id="sellBtn" class="sell"${S.gm.nosell?' disabled title="Modo sin vender"':''}>${S.gm.nosell?'🚫':'VENDER'}</button></div>`;
   upg.innerHTML=x;
   drawPortrait(document.getElementById('pcv'),t.kind,heroVis(t),3);
   document.getElementById('tgtPrev').onclick=()=>{t.mode=(t.mode+3)%4;S.dirty=true;renderInfo();};
@@ -2450,7 +2481,7 @@ function buildProfile(){
   tops(HERO_IDS,'topHero');tops(KINDS,'topUma');
   const rows=[['Partidas jugadas',st.games],['Partidas ganadas',st.wins],['Ronda más alta',Math.min(st.best,WAVES.length)],['Ronda más alta en modo libre',st.freeBest],['Oleadas superadas',st.waves],
     ['Enemigos derrotados',st.kills],['Jefes derrotados',st.bosses],['Habilidades usadas',st.abil],['Umas colocadas',Object.values(pf.placed).reduce((a,b)=>a+(b|0),0)],
-    ['Daño total causado',Math.round(st.dmg)],['Quilates ganados',st.coinsTot],['EXP ganada por tus Umas',st.expTot],['Medallas de pista',won],['Logros desbloqueados',ACH.filter(a=>achDone(a,pf)).length]];
+    ['Daño total causado',Math.round(st.dmg)],['Quilates ganados',st.coinsTot],['EXP ganada por tus Umas',st.expTot],['Medallas de pista',won],['Modos especiales ganados',modeWins()],['Logros desbloqueados',ACH.filter(a=>achDone(a,pf)).length]];
   $('profStats').innerHTML=rows.map(([a,b])=>`<div><span>${a}</span><b>${(b||0).toLocaleString('es')}</b></div>`).join('');
 }
 $('profName').onchange=()=>{const p=getProf();p.name=($('profName').value||'').trim().slice(0,14)||'ENTRENADORA';setProf(p);$('profName').value=p.name;};
@@ -2462,6 +2493,8 @@ $('hubMus').onclick=()=>{audioToggle('music');refreshHub();};
 /* ================= BUZÓN (noticias de actualizaciones) ================= */
 // Para avisar de una actualización nueva: añade un mensaje AL PRINCIPIO de esta lista con un id nuevo.
 const NEWS=[
+  {id:'n14',date:'1 dic. 2026',ic:'tetsu',title:'¡Modos especiales!',body:`<p>Después de elegir la dificultad ahora puedes elegir un <b>modo</b>:</p>
+    <ul><li>💖 Una sola vida · 🚫 Sin vender · 👹 Jefes dobles</li><li>💸 Presupuesto · ⚡ Estampida</li><li>🏆 <b>Maestría</b>: ¡el reto final!</li></ul><p>Dan <b>más quilates</b> y tienen sus propias medallas ⭐ y logros.</p>`},
   {id:'n13',date:'1 dic. 2026',ic:'stella',title:'¡Juega en celular y tablet!',body:`<p>El juego ahora se adapta a <b>cualquier pantalla</b>: PC, laptop, tablet y celular, en horizontal o vertical. 📱💻</p>
     <ul><li>En pantalla táctil: elige una Uma, <b>toca el mapa</b> para ver dónde va (puedes arrastrarla) y <b>toca otra vez</b> para colocarla.</li>
     <li>Usa el botón <b>⛶</b> de arriba para jugar a pantalla completa.</li></ul>`},
@@ -2625,6 +2658,8 @@ const ACH=[
   {id:'s7',ic:'📅',n:'Constancia',d:'Consigue una racha diaria de 7 días',t:1,v:p=>fl(p,'streak7'),r:150},
   {id:'fl40',ic:'♾️',n:'Sin fin',d:'Llega a la ronda 40 en modo libre',t:40,v:p=>p.st.freeBest,r:150},
   {id:'fl60',ic:'🌌',n:'Leyenda infinita',d:'Llega a la ronda 60 en modo libre',t:60,v:p=>p.st.freeBest,r:400},
+  {id:'sp1',ic:'🎭',n:'Especialista',d:'Gana un modo especial',t:1,v:()=>modeWins(),r:100},
+  {id:'sp2',ic:'🎖️',n:'Maestra absoluta',d:'Gana el modo Maestría',t:1,v:()=>modeWins('master'),r:400},
   {id:'r1',ic:'💰',n:'Ahorradora',d:'Termina una oleada con 10.000 monedas',t:1,v:p=>fl(p,'rich'),r:60}
 ];
 function achDone(a,p){return a.v(p)>=a.t;}
@@ -2653,6 +2688,16 @@ function buildAch(){
 }
 $('hubAch').onclick=()=>{sfx('click');buildAch();menuScreen('mAch');};
 $('achBack').onclick=()=>{sfx('click');showMenu();};
+let selDiff='normal';
+function buildModes(){
+  const r=getRec()[selMap]||{},md=r.modes||{};
+  $('modeSub').textContent=pxUp(MAPS.find(m=>m.id===selMap).name)+' · '+DIFF[selDiff].n;
+  $('modeGrid').innerHTML=Object.keys(GMODES).map(k=>{const g=GMODES[k];const won=k==='std'?(r[selDiff]&&r[selDiff].wins):md[k];
+    return `<button class="mdcard${k==='master'?' master':''}" data-k="${k}"><span class="mdi">${g.ic}</span><span class="mdt"><b>${g.n}</b><small>${g.d}</small>
+      <em>${g.mult>1?'💎 Premio x'+g.mult:'Premio normal'}${won?' · <span class="mdok">✔ Ganado</span>':''}</em></span></button>`;}).join('');
+  $('modeGrid').querySelectorAll('.mdcard').forEach(b=>b.onclick=()=>{sfx('place');startGame(selDiff,null,selMap,b.dataset.k);});
+}
+$('modeBack').onclick=()=>{sfx('click');buildDiff();menuScreen('mDiff');};
 $('heroBack').onclick=()=>{sfx('click');showMenu();};
 // ---- colección de Umas (EXP y desbloqueos) ----
 const UCAT={kaze:['🏃','VELOCIDAD'],luna:['🎯','ALCANCE'],hana:['💥','AREA'],stella:['🎤','APOYO']};
@@ -2742,7 +2787,7 @@ $('fsBtn').onclick=()=>{sfx('click');const d=document.documentElement;
 window.addEventListener('orientationchange',()=>setTimeout(resize,250));
 $('pauseBtn').onclick=()=>{sfx('click');setPause(!S.paused);};
 $('resumeBtn').onclick=()=>{sfx('click');setPause(false);};
-$('restartBtn').onclick=()=>{sfx('click');$('pause').style.display='none';startGame(S.diff,null,S.map);};
+$('restartBtn').onclick=()=>{sfx('click');$('pause').style.display='none';startGame(S.diff,null,S.map,S.mode);};
 $('menuBtn').onclick=()=>{sfx('click');showMenu();};
 $('ovMenu').onclick=()=>{sfx('click');showMenu();};
 
