@@ -849,7 +849,7 @@ const TOWERS={
 };
 // ---- 4 Umas nuevas ----
 Object.assign(TOWERS,{
-  yuki:{name:'Yuki Shirayuki',role:'Mid-runner (hielo)',desc:'Copos de nieve que congelan a los enemigos en área',cost:380,
+  yuki:{name:'Yuki Shirayuki',role:'Mid-runner (hielo)',desc:'Copos de nieve que congelan a los enemigos en área',cost:420,
     hair:'#e3f2fd',eye:'#29b6f6',acc:'#81d4fa',accType:'flake',race:['#0277bd','#e1f5fe','#b3e5fc'],
     base:{range:130,rate:1.25,dmg:1,pierce:5,type:'phys',proj:'snow',pspeed:450,multi:1,splash:30,stun:0.5},
     paths:[
@@ -891,7 +891,7 @@ Object.assign(TOWERS,{
     ]},
   rin:{name:'Rin Takane',role:'Stayer (globo)',desc:'Desde su globo bombardea al primer enemigo, o el punto del mapa que tú elijas',cost:520,
     hair:'#e57373',eye:'#5d4037',acc:'#ffeb3b',accType:'goggles',race:['#c62828','#fff3e0','#ffeb3b'],
-    base:{range:9999,rate:1.7,dmg:2,pierce:99,type:'phys',proj:'mortar',multi:1,splash:50,spread:34},
+    base:{range:9999,rate:2.0,dmg:1,pierce:99,type:'phys',proj:'mortar',multi:1,splash:45,spread:34},
     paths:[
       {name:'Bombas',ups:[
         ['Bombas grandes',250,'Explosiones más grandes.',s=>{s.splash=70}],
@@ -911,23 +911,23 @@ Object.assign(TOWERS,{
     ]},
   kiri:{name:'Kiri Kazama',role:'Sprinter (entrenadora)',desc:'Pone vallas de entrenamiento en la pista que detienen y dañan a los enemigos',cost:450,
     hair:'#43a047',eye:'#ff7043',acc:'#ff7043',accType:'band',race:['#2e7d32','#f1f8e9','#ff7043'],
-    base:{range:120,rate:1,dmg:0,pierce:0,type:'phys',proj:'none',multi:1,barEvery:5,barHp:4,barDmg:1,barN:1},
+    base:{range:120,rate:1,dmg:0,pierce:0,type:'phys',proj:'none',multi:1,barEvery:5,barHp:4,barDmg:1,barN:1,barMax:4},
     paths:[
       {name:'Vallas fuertes',ups:[
-        ['Vallas reforzadas',200,'Aguantan 4 s más.',s=>{s.barHp+=4}],
-        ['Vallas de acero',450,'Aguantan 6 s más.',s=>{s.barHp+=6}],
-        ['Muralla',1200,'Aguantan 12 s más.',s=>{s.barHp+=12}],
-        ['Fortaleza',3500,'Aguantan muchísimo y frenan también a los jefes.',s=>{s.barHp+=20;s.bossHold=true}]]},
+        ['Vallas reforzadas',200,'Aguantan 2 s más.',s=>{s.barHp+=2}],
+        ['Vallas de acero',450,'Aguantan 3 s más.',s=>{s.barHp+=3}],
+        ['Muralla',1200,'Aguantan 6 s más.',s=>{s.barHp+=6}],
+        ['Fortaleza',3500,'Aguantan 10 s más y frenan también a los jefes.',s=>{s.barHp+=10;s.bossHold=true}]]},
       {name:'Ritmo',ups:[
         ['Entreno diario',220,'Pone vallas más seguido.',s=>{s.barEvery=3.5}],
-        ['Doble valla',500,'Pone 2 vallas a la vez.',s=>{s.barN=2}],
+        ['Doble valla',500,'Pone 2 vallas a la vez (hasta 6 en la pista).',s=>{s.barN=2;s.barMax=6}],
         ['Ritmo de campeona',1300,'Pone vallas muy seguido.',s=>{s.barEvery=2.5}],
-        ['Entrenamiento intensivo',3600,'Pone 3 vallas cada 1.5 s.',s=>{s.barEvery=1.5;s.barN=3}]]},
+        ['Entrenamiento intensivo',3600,'Pone 3 vallas cada 1.5 s (hasta 8).',s=>{s.barEvery=1.5;s.barN=3;s.barMax=8}]]},
       {name:'Púas',ups:[
-        ['Púas',250,'Las vallas hacen +2 daño por segundo.',s=>{s.barDmg+=2}],
-        ['Valla eléctrica',600,'+4 daño por segundo.',s=>{s.barDmg+=4}],
+        ['Púas',250,'Las vallas hacen +1 daño por segundo.',s=>{s.barDmg+=1}],
+        ['Valla eléctrica',600,'+2 daño por segundo.',s=>{s.barDmg+=2}],
         ['Valla explosiva',1400,'Explotan al romperse.',s=>{s.barBoom=12}],
-        ['Trampa maestra',4000,'+10 daño por segundo y explosiones enormes.',s=>{s.barDmg+=10;s.barBoom=40}]]}
+        ['Trampa maestra',4000,'+5 daño por segundo y explosiones enormes.',s=>{s.barDmg+=5;s.barBoom=40}]]}
     ]}
 });
 const KINDS=Object.keys(TOWERS);
@@ -1048,6 +1048,7 @@ function mortarShot(t,s,src,cd){
   sfx('mortar');t.cool=cd;t.anim=0.25;return true;
 }
 function dropBar(t,hp,dmg,big){
+  if(!big&&S.bars.filter(b=>b.t===t&&!b.big).length>=(t.s.barMax||4))return false;
   for(let k=0;k<25;k++){const pi=Math.floor(Math.random()*PATHS.length),P=PATHS[pi];const d=Math.random()*P.len;const p=posAt(d,pi);
     if(dist(p.x,p.y,t.x,t.y)>t.s.range+30||p.x<10||p.x>W-10||p.y<10||p.y>H-10)continue;
     if(S.bars.length>=30)S.bars.shift();
@@ -2768,6 +2769,7 @@ $('hubMus').onclick=()=>{audioToggle('music');refreshHub();};
 /* ================= BUZÓN (noticias de actualizaciones) ================= */
 // Para avisar de una actualización nueva: añade un mensaje AL PRINCIPIO de esta lista con un id nuevo.
 const NEWS=[
+  {id:'n18',date:'1 dic. 2026',ic:'rin',title:'Ajustes de equilibrio',body:`<ul><li><b>Rin</b>: sus bombas hacen menos daño (era demasiado fuerte).</li><li><b>Kiri</b>: sus vallas aguantan y dañan menos, y hay un máximo de vallas en la pista.</li><li><b>Yuki</b>: ahora cuesta 420.</li></ul>`},
   {id:'n17',date:'1 dic. 2026',ic:'kaze',title:'¡Tutorial para nuevas jugadoras!',body:`<p>Ahora la primera vez que pulsas <b>JUGAR</b> se ofrece un <b>tutorial</b> paso a paso que enseña a elegir, colocar y mejorar Umas, la heroína, la velocidad y las habilidades.</p>
     <p>Puedes repetirlo cuando quieras con el botón <b>🎓</b> de la pantalla principal. ¡Completarlo da 100 quilates!</p>`},
   {id:'n16',date:'1 dic. 2026',ic:'yuki',title:'¡4 Umas nuevas!',body:`<p>La Colección ya no tiene tarjetas «???»:</p>
