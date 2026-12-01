@@ -1286,6 +1286,16 @@ const EN={
   spirit:{name:'El Espíritu del Hipódromo',hp:1500,speed:16,reward:500,r:46,leak:9999,boss:true,elemental:true,
     tip:'Cambia de elemento: Césped (inmune a físico), Tierra (inmune a magia), Barro (se cura).'}
 };
+// ---- enemigos nuevos ----
+Object.assign(EN,{
+  sprout:{name:'Brote regenerador',hp:5,speed:60,reward:3,r:12,leak:4,regen:1.2,children:[['carrot',2]],tip:'Se cura solo poco a poco: ¡derrótalo rápido!'},
+  armor:{name:'Zanahoria acorazada',hp:6,speed:48,reward:5,r:13,leak:8,magicOnly:true,children:[['cone',1]],tip:'Su coraza solo cede ante la magia: lo físico apenas le hace daño.'},
+  splitter:{name:'Racimo de rábanos',hp:4,speed:70,reward:3,r:13,leak:6,children:[['radish',4]],tip:'Al romperse se divide en 4 rábanos muy rápidos.'},
+  radish:{name:'Rábano',hp:1,speed:120,reward:1,r:9,leak:1},
+  jumper:{name:'Zanahoria saltarina',hp:3,speed:65,reward:3,r:11,leak:5,hopEvery:2.6,hop:75,children:[['gold',1]],tip:'Da grandes saltos hacia delante cada pocos segundos.'},
+  queen:{name:'La Reina Zanahoria',hp:800,speed:16,reward:500,r:44,leak:150,boss:true,spawner:true,spawnEvery:3,spawnTypes:['sprout','splitter'],shieldEvery:12,children:[['armor',4],['splitter',4]],
+    tip:'Invoca a su corte y cada pocos segundos se protege con un escudo real (solo las habilidades lo atraviesan).'}
+});
 const ELEMS=[{n:'Césped',c:'#66bb6a'},{n:'Tierra',c:'#a1887f'},{n:'Barro',c:'#7e57c2'}];
 
 const G=(t,n,gap,delay=0,camo=false)=>({t,n,gap,delay,camo});
@@ -1297,23 +1307,23 @@ const WAVES=[
   [G('burger',3,2.5),G('carrot',25,0.35,1)],
   [G('horseshoe',8,1),G('gold',20,0.4,3)],
   [G('gloom',5,2),G('burger',6,1.5,1)],
-  [G('cone',5,1.6),G('carrot',30,0.3,2)],
+  [G('cone',5,1.6),G('carrot',30,0.3,2),G('sprout',6,1.2,6)],
   [G('carrot',15,0.5,0,true),G('horseshoe',14,0.6,3)],
   [G('carrot',30,0.3),G('gate',1,1,6)],
-  [G('burger',14,0.8),G('cone',8,1,2)],
+  [G('burger',14,0.8),G('cone',8,1,2),G('splitter',8,0.9,4)],
   [G('gloom',12,0.9),G('horseshoe',24,0.35,2)],
   [G('fence',4,2.2),G('gold',20,0.4,1,true)],
-  [G('burger',22,0.5),G('cone',14,0.7,2),G('gloom',8,1,4)],
+  [G('burger',22,0.5),G('cone',14,0.7,2),G('gloom',8,1,4),G('armor',6,1.2,5)],
   [G('gold',30,0.3),G('truck',1,1,4)],
-  [G('fence',10,1.2),G('horseshoe',40,0.2,1)],
+  [G('fence',10,1.2),G('horseshoe',40,0.2,1),G('jumper',10,0.6,4)],
   [G('burger',10,0.8,0,true),G('horseshoe',20,0.4,2,true)],
   [G('gate',2,6),G('gloom',18,0.6,1)],
-  [G('fence',18,0.7),G('burger',30,0.3,2)],
+  [G('fence',18,0.7),G('burger',30,0.3,2),G('armor',10,0.8,6),G('sprout',12,0.6,2)],
   [G('robot',1,1),G('cone',20,0.5,3)],
-  [G('truck',2,8),G('fence',14,0.8,2)],
-  [G('gloom',24,0.5,0,true),G('cone',30,0.35,2)],
+  [G('truck',2,8),G('fence',14,0.8,2),G('splitter',16,0.5,5)],
+  [G('gloom',24,0.5,0,true),G('cone',30,0.35,2),G('queen',1,1,8)],
   [G('horseshoe',40,0.2),G('heli',1,1,3)],
-  [G('fence',14,0.6),G('robot',1,1,2),G('heli',1,1,10)],
+  [G('fence',14,0.6),G('robot',1,1,2),G('heli',1,1,10),G('jumper',20,0.3,6)],
   [G('gate',2,5),G('fence',20,0.6,3),G('spirit',1,1,12)]
 ];
 
@@ -1451,7 +1461,7 @@ function newGame(diff,save,mapId,mode){
   if(S)clearWorld();
   mapId=MAPS.some(m=>m.id===mapId)?mapId:'prado';if(!MAP||MAP.id!==mapId)loadMap(mapId);
   diff=DIFF[diff]?diff:'normal';const dm=DIFF[diff];applyCosts(dm.cost);
-  S={diff,dm,map:mapId,bars:[],aiming:null,flags:{},sold:false,lostLife:false,st:{kills:0,bosses:0,abil:0,dmg:0,waves:0},placed:{},pxp:0,loading:false,xp:{},xpTot:0,unl:getProf().unl,traps:[],heroId:(save&&HERO[save.heroId])?save.heroId:getProf().sel,spawnN:0,menu:false,paused:false,dirty:true,money:dm.money+(MAP.money||0),lives:dm.lives,wave:0,waveActive:false,queue:[],waveT:0,enemies:[],towers:[],projs:[],parts:[],texts:[],rings:[],bolts:[],
+  S={diff,dm,map:mapId,seenNew:{},bars:[],aiming:null,flags:{},sold:false,lostLife:false,st:{kills:0,bosses:0,abil:0,dmg:0,waves:0},placed:{},pxp:0,loading:false,xp:{},xpTot:0,unl:getProf().unl,traps:[],heroId:(save&&HERO[save.heroId])?save.heroId:getProf().sel,spawnN:0,menu:false,paused:false,dirty:true,money:dm.money+(MAP.money||0),lives:dm.lives,wave:0,waveActive:false,queue:[],waveT:0,enemies:[],towers:[],projs:[],parts:[],texts:[],rings:[],bolts:[],
      placing:null,sel:null,speed:1,over:false,ovT:0,shake:0,nextId:1,autoT:-1,banner:null};
   S.mode=(save&&GMODES[save.mode])?save.mode:(GMODES[mode]?mode:'std');S.gm=GMODES[S.mode];
   if(S.gm.life1)S.lives=1;if(S.gm.budget)S.money=Math.round(S.money*0.5);
@@ -1470,19 +1480,21 @@ function spawn(type,d,camo,pi){
   const hp=Math.max(1,Math.round(def.hp*m*S.dm.hp*(def.boss&&S.gm.boss2?1.5:1)));
   const p=posAt(d,pi);
   const e={id:S.nextId++,pi,type,def,hp,maxHp:hp,d,x:p.x,y:p.y,camo:!!camo,slowT:0,slowF:1,stunT:0,
-    tA:def.spawnEvery||def.stunEvery||def.flashEvery||1,tB:1,element:0,elemT:0,shellBroken:false,dead:false,clinkT:0,wob:Math.random()*6,obj:null,sp:(S.wave>30?Math.min(1.5,1+(S.wave-30)*0.012):1)*(S.gm.fast?1.3:1)};
+    tA:def.spawnEvery||def.stunEvery||def.flashEvery||def.hopEvery||1,tB:1,element:0,elemT:0,shellBroken:false,dead:false,clinkT:0,wob:Math.random()*6,obj:null,sp:(S.wave>30?Math.min(1.5,1+(S.wave-30)*0.012):1)*(S.gm.fast?1.3:1)};
   if(def.boss)sfx('bossIn');
+  if(def.tip&&!def.boss&&!S.seenNew[type]&&!S.loading){S.seenNew[type]=true;addText(480,150,'🆕 '+def.name,'#7cfc6a',20,4.5,4);addText(480,182,def.tip,'#ffffff',13,4.5,4);}
   S.enemies.push(e);return e;
 }
 function spawnList(list,e){for(const[t,n]of list)for(let i=0;i<n;i++)spawn(t,Math.max(0,e.d-i*9-rnd(0,6)),e.camo,e.pi);}
 
 // ---- modo libre: oleadas infinitas después de la 25 ----
-const BOSS_CYCLE=['gate','truck','robot','heli','spirit'];
+const BOSS_CYCLE=['gate','truck','robot','heli','queen','spirit'];
 function getWave(n){
   if(n<=WAVES.length)return WAVES[n-1];
   const k=n-WAVES.length,c=k%4===0;
   const w=[G('fence',6+k,0.55),G('burger',12+k*2,0.32,1,c),G('horseshoe',18+k*2,0.22,2,k%3===0),G('cone',12+k,0.36,3),G('gloom',4+Math.floor(k/2),0.7,4,k%5===0),G('gold',20+k*2,0.2,5,c)];
-  if(n%5===0){const nb=1+Math.floor(k/15);for(let i=0;i<nb;i++)w.push(G(BOSS_CYCLE[(n/5+i)%5],1,1,6+i*6));}
+  w.push(G('armor',4+k,0.6,6),G('splitter',6+k,0.4,7),G('jumper',8+k,0.3,8),G('sprout',6+k,0.5,3));
+  if(n%5===0){const nb=1+Math.floor(k/15);for(let i=0;i<nb;i++)w.push(G(BOSS_CYCLE[(n/5+i)%BOSS_CYCLE.length],1,1,6+i*6));}
   if(n%10===0)w.push(G('spirit',1,1,14));
   return w;
 }
@@ -1655,6 +1667,8 @@ function hurt(e,amt,src){
   if(e.def.elemental){
     if((e.element===0&&src.type==='phys')||(e.element===1&&src.type==='magic')){if(e.clinkT<=0){sfx('clank');addText(e.x,e.y,'INMUNE','#ccc',13,1,4.5);e.clinkT=0.6;}return;}
   }
+  if(e.shieldT>0&&src.type!=='ability'){if(e.clinkT<=0){sfx('clank');addText(e.x,e.y,'¡ESCUDO!','#ffd54f',13,1,5);e.clinkT=0.5;}return;}
+  if(e.def.magicOnly&&src.type==='phys'){amt*=0.2;if(e.clinkT<=0){sfx('clank');addText(e.x,e.y,'¡clank!','#b0bec5',12,1,1.6);e.clinkT=0.6;}}
   if(e.def.shell&&!e.shellBroken&&src.type==='phys'&&!src.ap){
     amt*=0.25;if(e.clinkT<=0){sfx('clank');addText(e.x,e.y,'¡clank!','#cfd8dc',13,1,3.8);e.clinkT=0.5;}
   }
@@ -1675,7 +1689,7 @@ function kill(e){
   if(e.def.children)spawnList(e.def.children,e);
 }
 function stunE(e,d){if(!e.dead)e.stunT=Math.max(e.stunT,e.def.boss?d*0.25:d);}
-function enemyColor(e){return{carrot:'#ff8a3d',gold:'#ffca28',burger:'#a1662f',horseshoe:'#b0bec5',cone:'#ff7043',fence:'#eeeeee',gloom:'#9c4fd1'}[e.type]||'#ffd54f';}
+function enemyColor(e){return{carrot:'#ff8a3d',gold:'#ffca28',burger:'#a1662f',horseshoe:'#b0bec5',cone:'#ff7043',fence:'#eeeeee',gloom:'#9c4fd1',sprout:'#9ccc65',armor:'#90a4ae',splitter:'#ec407a',radish:'#f06292',jumper:'#ba68c8',queen:'#ff8a3d'}[e.type]||'#ffd54f';}
 
 function updateEnemy(e,dt){
   const def=e.def;
@@ -1710,6 +1724,10 @@ function updateEnemy(e,dt){
     e.elemT+=dt;if(e.elemT>=6){e.elemT=0;e.element=(e.element+1)%3;sfx('morph');addText(e.x,e.y,ELEMS[e.element].n,ELEMS[e.element].c,20,1.4,5);}
     if(e.element===2)e.hp=Math.min(e.maxHp,e.hp+e.maxHp*0.004*dt);
   }
+  if(def.regen&&e.hp<e.maxHp){e.hp=Math.min(e.maxHp,e.hp+def.regen*dt);if(Math.random()<dt*3)burst(e.x,e.y,'#69f0ae',1,0.8);}
+  if(e.hopT>0)e.hopT-=dt;
+  if(def.hopEvery){e.tA-=dt;if(e.tA<=0){e.tA=def.hopEvery;if(e.stunT<=0){burst(e.x,e.y,'#ce93d8',6,0.4);e.d+=def.hop;e.hopT=0.35;}}}
+  if(def.shieldEvery){e.tC=(e.tC||0)+dt;if(e.shieldT>0)e.shieldT-=dt;if(e.tC>=def.shieldEvery){e.tC=0;e.shieldT=2.5;sfx('morph');addText(e.x,e.y,'¡Escudo real!','#ffd54f',18,1.4,5);}}
 }
 
 function updateProj(p,dt){
@@ -2111,6 +2129,22 @@ const SHOE=(function(){const g=fromStr(['.SS.....SS.','SSS.....SSS','SSk.....kSS
 document.documentElement.style.setProperty('--coin','url('+COIN.toDataURL()+')');
 document.documentElement.style.setProperty('--shoe','url('+SHOE.toDataURL()+')');
 const ENEMY_SPR={
+  sprout:()=>spr('sprout',()=>{const g=carrotGrid(false);for(const[x,y]of[[2,0],[11,0],[1,1],[12,1]])gset(g,x,y,'g');return renderGrid(g,Object.assign({},CAR_PAL,{o:'#9ccc65',g:'#2e7d32'}));}),
+  armor:()=>spr('armorE',()=>{const g=carrotGrid(true);for(let x=3;x<11;x++){gset(g,x,4,'s');gset(g,x,5,'s');gset(g,x,11,'s');}gset(g,2,5,'s');gset(g,11,5,'s');
+    return renderGrid(g,Object.assign({},CAR_PAL,{s:'#90a4ae'}));}),
+  splitter:()=>spr('splitter',()=>{const g=G_(16,15);gell(g,5,9,4,4,'p');gell(g,11,9,4,4,'p');gell(g,8,6,4,4,'p');
+    for(const[x,y]of[[7,0],[8,0],[9,1],[6,1],[8,1]])gset(g,x,y,'g');for(const[x,y]of[[4,9],[6,9],[10,9],[12,9],[7,6],[9,6]])gset(g,x,y,'k');
+    return renderGrid(g,{p:'#ec407a',g:'#66bb6a',k:'=#111111'});}),
+  radish:()=>spr('radish',()=>{const g=G_(9,11);gell(g,4,6,3.6,3.6,'p');for(const[x,y]of[[3,1],[4,0],[5,1],[4,2]])gset(g,x,y,'g');gset(g,4,10,'p');gset(g,3,6,'k');gset(g,5,6,'k');
+    return renderGrid(g,{p:'#f06292',g:'#66bb6a',k:'=#111111'});}),
+  jumper:()=>spr('jumper',()=>renderGrid(carrotGrid(true),Object.assign({},CAR_PAL,{o:'#ba68c8'}))),
+  queen:()=>spr('queen',()=>{const g=G_(34,46);
+    gell(g,17,27,12,15,'o');gtri(g,8,36,26,36,17,45,'o');
+    for(let y=22;y<42;y+=5)for(let x=8;x<27;x++)if(g[y][x]==='o'&&(x+y)%3===0)gset(g,x,y,'d');
+    gell(g,11,9,4,7,'l');gell(g,23,9,4,7,'l');gell(g,17,7,4,8,'l');
+    gstamp(g,10,0,['Z...Z...Z...Z','ZZ.ZZZ.ZZZ.ZZ','ZZZZZZZZZZZZZ','ZGZZZGZZZGZZZ','ZZZZZZZZZZZZZ']);
+    gstamp(g,11,21,['kk......kk','kw......kw','kk......kk']);gstamp(g,14,28,['m....m','.mmmm.']);gset(g,9,25,'r');gset(g,24,25,'r');
+    return renderGrid(g,{o:'#ff8a3d',d:'=#e8681f',l:'#4caf50',Z:'#ffd54f',G:'=#e53935',k:'=#111111',w:'=#ffffff',m:'=#6b2a2a',r:'=#ff6f6f'});}),
   carrot:()=>spr('carrot',()=>renderGrid(carrotGrid(false),CAR_PAL)),
   gold:()=>spr('gold',()=>renderGrid(carrotGrid(true),Object.assign({},CAR_PAL,{o:'#ffca28'}))),
   burger:()=>spr('burger',()=>{const g=fromStr(BURGER.concat(CARROT.slice(4)));const off=BURGER.length-4;gset(g,3,6+off,'k');gset(g,4,6+off,'k');gset(g,9,6+off,'k');gset(g,10,6+off,'k');
@@ -2310,7 +2344,7 @@ function clearWorld(){PARTS.length=0;banner=null;}
 
 // =================== DIBUJO ===================
 const PATH_COLS=['#ff7043','#42a5f5','#66bb6a'];
-const ENEMY_GEOM={carrot:[6,2],gold:[6,2],burger:[7,2],horseshoe:[6,2],cone:[7,2],fence:[11,2],gloom:[8,2],gate:[23,4],truck:[22,3],robot:[18,3],heli:[15,3],spirit:[17,3]};
+const ENEMY_GEOM={sprout:[6,2],armor:[7,2],splitter:[8,2],radish:[5,2],jumper:[6,2],queen:[18,4],carrot:[6,2],gold:[6,2],burger:[7,2],horseshoe:[6,2],cone:[7,2],fence:[11,2],gloom:[8,2],gate:[23,4],truck:[22,3],robot:[18,3],heli:[15,3],spirit:[17,3]};
 function enemySprite(e,T){
   switch(e.type){
     case 'horseshoe':return ENEMY_SPR.horseshoe(e.stunT>0?0:Math.floor(e.d/6)%4);
@@ -2325,12 +2359,13 @@ function enemySprite(e,T){
 function drawEnemy(c,e,T,bossLabels){
   const x=e.x/2,y=e.y/2,s=enemySprite(e,T),[rx,ry]=ENEMY_GEOM[e.type];
   const mv=e.stunT<=0;let lift=0;
-  if(e.type==='carrot'||e.type==='gold'||e.type==='burger')lift=mv?Math.round(Math.abs(Math.sin(T*9+e.wob))*4):0;
+  if(['carrot','gold','burger','sprout','armor','jumper','radish','splitter'].includes(e.type))lift=mv?Math.round(Math.abs(Math.sin(T*9+e.wob))*4):0;
   else if(e.type==='cone'||e.type==='fence')lift=mv?Math.round(Math.abs(Math.sin(T*10+e.wob))*2):0;
   else if(e.type==='gloom')lift=8+Math.round(Math.sin(T*3+e.wob)*2);
   else if(e.type==='heli')lift=20+Math.round(Math.sin(T*2)*2);
   else if(e.type==='spirit')lift=10+Math.round(Math.sin(T*2)*2);
   else if(e.type==='robot')lift=mv?Math.round(Math.abs(Math.sin(T*4))*1):0;
+  if(e.hopT>0)lift+=Math.round(Math.sin((1-e.hopT/0.35)*Math.PI)*12);
   if(e.def.gloom)pcircle(c,x,y,50,'rgba(156,79,209,0.5)',true);
   if(e.slowT>0&&!e.def.boss)pcircle(c,x,y+1,rx+2,'#ff80dc');
   drawShadow(c,x,y+1,lift>6?Math.max(4,rx-2):rx,ry);
@@ -2344,6 +2379,8 @@ function drawEnemy(c,e,T,bossLabels){
   if(e.type==='gold'&&Math.floor(T*4+e.wob)%2)pstar(c,x+5,y-14-lift,'#ffffff');
   c.globalAlpha=1;
   if(e.camo)pcircle(c,x,y,rx+3,'#78ff78',true);
+  if(e.shieldT>0){pcircle(c,x,y-16,rx+8,'#ffd54f',true);pcircle(c,x,y-16,rx+10,'rgba(255,213,79,0.5)',true);}
+  if(e.def.magicOnly)pstar(c,x+6,y-16,'#b0bec5');
   const top=y+2-s.height-lift;
   if(e.stunT>0)for(let i=0;i<3;i++){const a=T*6+i*2.1;pstar(c,x+Math.cos(a)*7,top-2+Math.sin(a)*2,'#fff176');}
   if(e.def.boss){
@@ -2769,6 +2806,9 @@ $('hubMus').onclick=()=>{audioToggle('music');refreshHub();};
 /* ================= BUZÓN (noticias de actualizaciones) ================= */
 // Para avisar de una actualización nueva: añade un mensaje AL PRINCIPIO de esta lista con un id nuevo.
 const NEWS=[
+  {id:'n19',date:'1 dic. 2026',ic:'luna',title:'¡Enemigos nuevos!',body:`<ul><li>🌱 <b>Brote regenerador</b>: se cura solo.</li><li>🛡️ <b>Zanahoria acorazada</b>: solo la <b>magia</b> le hace daño de verdad.</li>
+    <li>🧅 <b>Racimo de rábanos</b>: se divide en 4 rábanos rapidísimos.</li><li>🦘 <b>Zanahoria saltarina</b>: da grandes saltos.</li>
+    <li>👑 <b>La Reina Zanahoria</b> (ronda 22): invoca a su corte y se protege con un <b>escudo real</b> que solo atraviesan las habilidades.</li></ul>`},
   {id:'n18',date:'1 dic. 2026',ic:'rin',title:'Ajustes de equilibrio',body:`<ul><li><b>Rin</b>: sus bombas hacen menos daño (era demasiado fuerte).</li><li><b>Kiri</b>: sus vallas aguantan y dañan menos, y hay un máximo de vallas en la pista.</li><li><b>Yuki</b>: ahora cuesta 420.</li></ul>`},
   {id:'n17',date:'1 dic. 2026',ic:'kaze',title:'¡Tutorial para nuevas jugadoras!',body:`<p>Ahora la primera vez que pulsas <b>JUGAR</b> se ofrece un <b>tutorial</b> paso a paso que enseña a elegir, colocar y mejorar Umas, la heroína, la velocidad y las habilidades.</p>
     <p>Puedes repetirlo cuando quieras con el botón <b>🎓</b> de la pantalla principal. ¡Completarlo da 100 quilates!</p>`},
