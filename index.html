@@ -1360,6 +1360,36 @@ const THEMES={
               D6 - - - B5 - G5 - B5 - D6 - G6 - F6 -  E6 - - - G#5 - B5 - E6 - - - - - - -`),
     bass:bassLine([[33,3],[29,4],[31,4],[28,4]],'drive')}
 };
+// ---- música propia de cada pista (carrera; la calma se genera a partir de ella) ----
+Object.assign(THEMES,{
+  race_beach:{bpm:132,leadT:'triangle',leadV:.08,bassT:'triangle',bassV:.12,drum:'k--hk-h-k--hk-hs',
+    lead:seq(`E5 - G5 - - E5 G5 - C6 - - A5 G5 - E5 -  F5 - A5 - - F5 A5 - C6 - - A5 G5 - F5 -
+              D5 - G5 - - D5 G5 - B5 - - A5 G5 - D5 -  E5 - D5 - C5 - - - G4 - C5 - E5 - - -`),
+    bass:bassLine([[36,4],[29,4],[31,4],[36,4]],'oct')},
+  race_autumn:{bpm:120,leadT:'square',leadV:.04,bassT:'triangle',bassV:.12,drum:'k-h-s-h-k-h-s-hh',
+    lead:seq(`A4 - C5 - E5 - A5 - G5 - E5 - C5 - - -  F4 - A4 - C5 - F5 - E5 - C5 - A4 - - -
+              G4 - B4 - D5 - G5 - F5 - D5 - B4 - - -  E5 - - - G#4 - B4 - E5 - D5 - C5 - B4 -`),
+    bass:bassLine([[45,3],[41,4],[43,4],[40,4]],'arp')},
+  race_desert:{bpm:140,leadT:'sawtooth',leadV:.03,bassT:'triangle',bassV:.13,drum:'k-hhs-hkk-hhs-hk',
+    lead:seq(`E5 - F5 - G#5 - - - F5 - E5 - D5 - E5 -  E5 - F5 - G#5 - A5 - G#5 - F5 - E5 - - -
+              D5 - F5 - A5 - - - G#5 - F5 - E5 - D5 -  E5 - - - B4 - - - C5 - B4 - G#4 - E4 -`),
+    bass:bassLine([[40,4],[40,4],[38,3],[40,4]],'oct')},
+  race_snow:{bpm:112,leadT:'sine',leadV:.1,bassT:'triangle',bassV:.1,drum:'k---h-h-k---h-hh',
+    lead:seq(`F#5 - A5 - D6 - A5 - F#5 - - - E5 - - -  D5 - G5 - B5 - G5 - D5 - - - E5 - - -
+              F#5 - B5 - D6 - B5 - A5 - G5 - F#5 - - -  E5 - A5 - C#6 - A5 - E5 - - - - - - -`),
+    bass:bassLine([[38,4],[43,4],[47,3],[45,4]],'arp')},
+  race_night:{bpm:104,leadT:'triangle',leadV:.09,bassT:'triangle',bassV:.13,drum:'k---s-h-k-k-s-h-',
+    lead:seq(`D5 - F5 - A5 - C6 - - - A5 - F5 - - -  B4 - D5 - F5 - A5 - - - F5 - D5 - - -
+              E5 - G5 - B5 - - - A5 - G5 - E5 - - -  C#5 - E5 - G5 - - - E5 - C#5 - A4 - - -`),
+    bass:bassLine([[38,3],[43,4],[36,4],[45,4]],'oct')},
+  race_temple:{bpm:96,leadT:'sine',leadV:.1,bassT:'triangle',bassV:.11,drum:'k-------k---h---',
+    lead:seq(`A4 - - - C5 - D5 - E5 - - - G5 - E5 -  D5 - - - C5 - A4 - G4 - - - A4 - - -
+              C5 - - - D5 - E5 - G5 - - - A5 - G5 -  E5 - - - D5 - C5 - A4 - - - - - - -`),
+    bass:bassLine([[45,3],[45,3],[41,4],[43,4]],'arp')}
+});
+for(const k of Object.keys(THEMES))if(k.startsWith('race_')){const t=THEMES[k];
+  THEMES['calm_'+k.slice(5)]=Object.assign({},t,{bpm:Math.round(t.bpm*0.72),drum:'k-------h-------',leadT:'triangle',leadV:Math.min(.1,t.leadV*1.6),bassT:'triangle',bassV:.1});}
+function musicKey(base){if(!MAP||(base!=='race'&&base!=='calm'))return base;const k=base+'_'+MAP.theme;return THEMES[k]?k:base;}
 function audioInit(){
   if(AU.ctx){if(AU.ctx.state==='suspended')AU.ctx.resume();return;}
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
@@ -2812,6 +2842,8 @@ $('hubMus').onclick=()=>{audioToggle('music');refreshHub();};
 /* ================= BUZÓN (noticias de actualizaciones) ================= */
 // Para avisar de una actualización nueva: añade un mensaje AL PRINCIPIO de esta lista con un id nuevo.
 const NEWS=[
+  {id:'n21',date:'1 dic. 2026',ic:'stella',title:'¡Música para cada pista!',body:`<p>Cada pista tiene ahora <b>su propia canción</b>, en versión tranquila entre rondas y con ritmo durante las carreras:</p>
+    <ul><li>🏖️ Playa: <i>Brisa tropical</i> · 🍂 Otoño: <i>Hojas al viento</i></li><li>🏜️ Desierto: <i>Tormenta de arena</i> · ❄️ Nieve: <i>Copos y cascabeles</i></li><li>🌙 Noche: <i>Farolas de medianoche</i> · 🏛️ Templo: <i>Eco de las Diosas</i></li></ul><p>El nombre de la canción aparece en el menú de pausa.</p>`},
   {id:'n20',date:'1 dic. 2026',ic:'aoi',title:'Aviso de actualizaciones',body:`<p>A partir de ahora, si el juego se actualiza mientras juegas, arriba aparecerá un cartel morado: <b>«¡Hay una actualización!»</b>.</p>
     <p>Tu partida no se interrumpe: pulsa <b>RECARGAR</b> cuando termines la ronda para tener la versión nueva. Tu progreso no se pierde.</p>`},
   {id:'n19',date:'1 dic. 2026',ic:'luna',title:'¡Enemigos nuevos!',body:`<ul><li>🌱 <b>Brote regenerador</b>: se cura solo.</li><li>🛡️ <b>Zanahoria acorazada</b>: solo la <b>magia</b> le hace daño de verdad.</li>
@@ -3149,7 +3181,9 @@ $('backBtn').onclick=()=>{sfx('click');buildMaps();menuScreen('mMap');};
 /* ---- opciones del juego y volumen ---- */
 const OPTS=Object.assign({shake:true,parts:true,multi:false},lsGet('dd_opts')||{});
 const VOL=Object.assign({mus:70,fx:80,master:80},lsGet('dd_vol')||{});
-const SONG={calm:'Calma en el establo',race:'Galope veloz',boss:'¡Duelo final!'};
+const SONG={calm:'Calma en el establo',race:'Galope veloz',boss:'¡Duelo final!',
+  race_beach:'Brisa tropical',race_autumn:'Hojas al viento',race_desert:'Tormenta de arena',race_snow:'Copos y cascabeles',race_night:'Farolas de medianoche',race_temple:'Eco de las Diosas'};
+for(const k of Object.keys(SONG))if(k.startsWith('race_'))SONG['calm_'+k.slice(5)]=SONG[k]+' (calma)';
 function applyVolumes(){
   if(!AU.ctx)return;const t=AU.ctx.currentTime;
   AU.master.gain.setTargetAtTime(0.7*VOL.master/100,t,.03);
@@ -3213,7 +3247,7 @@ function loop(now){
   if(S.paused)updateSongBox();
   tutTick();
   if(S.dirty&&!S.waveActive&&!S.menu&&!S.over){S.dirty=false;saveGame();}
-  AU.want=S.menu?'calm':S.over?null:S.enemies.some(e=>!e.dead&&e.def.boss)?'boss':S.waveActive?'race':'calm';
+  AU.want=S.menu?'calm':S.over?null:S.enemies.some(e=>!e.dead&&e.def.boss)?'boss':musicKey(S.waveActive?'race':'calm');
   render(raw);
   updateHud();
   requestAnimationFrame(loop);
