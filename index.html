@@ -333,7 +333,7 @@
   @media(max-width:640px){.pcols{grid-template-columns:1fr}.pmed{grid-template-columns:repeat(2,1fr)}}
   /* --- buzón --- */
   #hubMail{position:relative;padding:0}
-  #mailBadge{position:absolute;right:-10px;top:-10px;min-width:22px;height:22px;border-radius:50%;background:#e53935;border:2px solid #fff;color:#fff;font:14px/20px 'Lilita One',sans-serif;font-style:normal;animation:mbP 1s ease-in-out infinite}
+  #mailBadge,#dailyBadge{position:absolute;right:-10px;top:-10px;min-width:22px;height:22px;border-radius:50%;background:#e53935;border:2px solid #fff;color:#fff;font:14px/20px 'Lilita One',sans-serif;font-style:normal;animation:mbP 1s ease-in-out infinite}
   @keyframes mbP{50%{transform:scale(1.18)}}
   #menu.prof .mail{width:min(720px,94vw)}
   .mtitle{text-align:center;margin:0 0 10px}
@@ -368,6 +368,38 @@
   .xi{background-image:var(--shoe)}
   .shopBtn .cost .mn{width:11px;height:11px;vertical-align:-1px}
   #hudL .mn{width:14px;height:14px;vertical-align:-2px;margin-right:3px}
+  /* --- diario --- */
+  #hubDaily{position:relative;padding:0}
+  #menu.prof .daily,#menu.prof .mail{width:auto}
+  .prof{box-sizing:border-box;max-width:100%}
+  .dsec{background:#4a7fb0;border-radius:12px;box-shadow:inset 0 3px 0 #3a6a96;padding:8px 10px;margin-bottom:10px}
+  .dhead{font-size:20px;text-shadow:2px 2px 0 #1a4f7a;margin-bottom:6px}
+  .dhead small{font:13px 'Segoe UI',sans-serif;font-weight:bold;color:#b9f6ca;margin-left:8px}
+  .dcal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .dday{position:relative;background:#2c547a;border:3px solid #1a3a5a;border-radius:10px;padding:6px 4px;text-align:center;min-height:96px;display:flex;flex-direction:column;align-items:center;gap:4px;box-sizing:border-box}
+  .dday b{font-size:14px;font-weight:normal}
+  .drw{display:flex;flex-direction:column;gap:2px;font-size:15px;align-items:center}
+  .drw span,.dmr span{display:inline-flex;align-items:center;gap:3px}
+  .dday.ok{background:#3d8b3d;border-color:#1f5e1f;opacity:.85}
+  .dchk{position:absolute;right:4px;top:2px;font-style:normal;font-size:18px;color:#b9f6ca}
+  .dday.now{background:linear-gradient(#ffe082,#ffb300);border-color:#fff;box-shadow:0 0 0 3px #a65c00,0 0 14px #ffd54f;color:#5a3100;text-shadow:none;animation:dnow 1.2s ease-in-out infinite}
+  @keyframes dnow{50%{transform:translateY(-3px)}}
+  .dday.off{opacity:.6}
+  .dday.big{background:#5b3f8c;border-color:#2e1d4d}
+  .dday.big.now{background:linear-gradient(#ffe082,#ffb300)}
+  .dday .mclaim{display:block;padding:4px 6px;font-size:12px;margin:auto 0 0}
+  .dmis{display:grid;grid-template-columns:1fr auto 120px;gap:10px;align-items:center;background:#36435f;border:3px solid #1d2638;border-radius:10px;padding:8px 10px;margin-bottom:6px}
+  .dmis.got{opacity:.65}
+  .dmis.bonus{background:#5b3f8c;border-color:#2e1d4d}
+  .dmt span{font:16px 'Segoe UI',sans-serif;font-weight:600;display:block;margin-bottom:5px}
+  .dbar{position:relative;height:16px;background:#1d2638;border-radius:8px;overflow:hidden}
+  .dbar div{height:100%;background:linear-gradient(#8be04e,#3fae1a)}
+  .dbar em{position:absolute;inset:0;text-align:center;font:12px/16px 'Lilita One',sans-serif;font-style:normal}
+  .dmr{display:flex;gap:8px;font-size:17px}
+  .dok{text-align:center;font-size:24px;color:#b9f6ca}
+  .dwait{text-align:center;font-size:15px;color:#b3c7e6}
+  .dmis .mclaim{display:block;padding:6px 8px;font-size:14px;margin:0}
+  @media(max-width:640px){.dcal{grid-template-columns:repeat(4,1fr)}.dmis{grid-template-columns:1fr auto}}
 </style>
 </head>
 <body>
@@ -400,7 +432,7 @@
   <div id="hubProf" title="Ver tu perfil"><canvas id="hubAv" width="64" height="64"></canvas>
     <div class="hpi"><div class="hlrow"><div class="hstar"><b id="hubLvl">1</b></div><div class="hxp"><div id="hubXpF"></div><span id="hubXpT"></span></div></div><div id="hubName"></div></div></div>
   <div id="hubTR"><div class="pill"><i class="cn"></i><b id="hubCoinTxt">0</b></div><div class="pill exp"><i class="xi"></i> EXP <b id="hubExpTxt">0</b></div></div>
-  <div id="hubL"><button class="rb" id="hubMail" title="Buzón">✉️<i id="mailBadge"></i></button><button class="rb" id="hubMed" title="Medallas y perfil">🏅</button><button class="rb" id="hubGuide" title="Guía de Umas">📖</button><button class="rb" id="hubMus" title="Música sí / no">🎵</button></div>
+  <div id="hubL"><button class="rb" id="hubDaily" title="Diario: regalo y misiones">🎁<i id="dailyBadge"></i></button><button class="rb" id="hubMail" title="Buzón">✉️<i id="mailBadge"></i></button><button class="rb" id="hubMed" title="Medallas y perfil">🏅</button><button class="rb" id="hubGuide" title="Guía de Umas">📖</button><button class="rb" id="hubMus" title="Música sí / no">🎵</button></div>
   <div id="hubBot">
     <button class="hb" id="colBtn"><span class="ci"><canvas id="hbUma" width="92" height="92"></canvas></span><b>UMAS</b><small id="colInfo" hidden></small></button>
     <button class="hb" id="heroBtn"><span class="ci"><canvas id="hbHero" width="92" height="92"></canvas></span><b>HEROÍNAS</b><small id="heroInfo" hidden></small></button>
@@ -411,6 +443,12 @@
   <h1 class="logo px">DERBY<br>DEFENSE</h1>
   <p class="sub">¡Defiende el hipódromo con tus Umas!</p>
   <div id="mMain"></div>
+  <div id="mDaily" style="display:none"><div class="prof daily">
+    <div class="mtitle"><span>DIARIO</span></div>
+    <div class="dsec"><div class="dhead">🎁 Recompensa diaria <small id="dStreak"></small></div><div id="dCal" class="dcal"></div></div>
+    <div class="dsec"><div class="dhead">📋 Misiones de hoy <small id="dReset"></small></div><div id="dMis"></div><div id="dBonus"></div></div>
+    <button id="dailyBack" class="bbk">◀ VOLVER</button>
+  </div></div>
   <div id="mMail" style="display:none"><div class="prof mail">
     <div class="mtitle"><span>BUZÓN</span></div>
     <div class="mwell"><div id="mailList" class="mlist"></div><div id="mailView" class="mview" style="display:none"></div></div>
@@ -855,6 +893,7 @@ function getRec(){
   return r;
 }
 function flushXp(){
+  missionTick({kills:S.st.kills,waves:S.st.waves,abil:S.st.abil,bosses:S.st.bosses,dmg:S.st.dmg,placed:S.placed});
   const pf=getProf();let any=false;
   for(const k of KINDS){const g=Math.round(S.xp[k]||0);if(g>0){pf.uxp[k]+=g;S.xpTot+=g;pf.st.expTot+=g;any=true;}}
   for(const k in S.st)if(k!=='waves'||true){pf.st[k]=(pf.st[k]||0)+S.st[k];if(S.st[k])any=true;S.st[k]=0;}
@@ -869,6 +908,7 @@ function record(won){
   const cleared=won?WAVES.length:Math.max(0,S.wave-1);
   S.earned=Math.round((cleared*{easy:2,normal:3,hard:4}[S.diff]+(won?{easy:40,normal:60,hard:90}[S.diff]:0))*[1,1.2,1.4,1.6][MAP.tier]);
   S.pxp+=won?Math.round(300*[1,1.2,1.4,1.6][MAP.tier]):0;flushXp();const pf=getProf();pf.coins+=S.earned;
+  if(won)missionTick({win:1});
   pf.st.games++;if(won)pf.st.wins++;pf.st.best=Math.max(pf.st.best,cleared);pf.st.coinsTot+=S.earned;setProf(pf);
 }
 const MODES=['Primero','Último','Fuerte','Cerca'];
@@ -2144,9 +2184,10 @@ function showMenu(){
   if(sv)$('contInfo').innerHTML=pxUp(MAPS.find(m=>m.id===sv.map).name)+' · '+DIFF[sv.diff].n+' · RONDA '+(sv.wave+1)+' · ❤'+sv.lives+' · <i class="mn"></i>'+sv.money;
   const pf=getProf();$('colInfo').textContent='EXP TOTAL: '+KINDS.reduce((a,k)=>a+pf.uxp[k],0).toLocaleString('es');$('heroInfo').textContent=HERO[pf.sel].name.toUpperCase()+' · '+pf.coins+' QUILATES';
   menuScreen('mMain');$('menu').style.display='flex';
+  if(!window.__dailyShown&&dailyView(getDaily()).next){window.__dailyShown=true;buildDaily();menuScreen('mDaily');}
 }
-function menuScreen(id){for(const k of['mMain','mMap','mDiff','mHero','mCol','mUma','mProf','mMail'])$(k).style.display=k===id?'':'none';$('menu').classList.toggle('wide',id!=='mMain'&&id!=='mDiff');
-  $('menu').classList.toggle('sub',id!=='mMain');$('menu').classList.toggle('prof',id==='mProf'||id==='mMail');if(id==='mMain')refreshHub();setHub(true);}
+function menuScreen(id){for(const k of['mMain','mMap','mDiff','mHero','mCol','mUma','mProf','mMail','mDaily'])$(k).style.display=k===id?'':'none';$('menu').classList.toggle('wide',id!=='mMain'&&id!=='mDiff');
+  $('menu').classList.toggle('sub',id!=='mMain');$('menu').classList.toggle('prof',id==='mProf'||id==='mMail'||id==='mDaily');if(id==='mMain')refreshHub();setHub(true);}
 let selMap='prado',mapTab=0;
 const pxUp=t=>t.toUpperCase().replace(/[ÁÉÍÓÚ]/g,c=>({Á:'A',É:'E',Í:'I',Ó:'O',Ú:'U'})[c]);
 function buildMaps(){
@@ -2242,7 +2283,7 @@ function refreshHub(){
   $('hubCoinTxt').textContent=pf.coins.toLocaleString('es');$('hubExpTxt').textContent=KINDS.reduce((a,k)=>a+pf.uxp[k],0).toLocaleString('es');
   drawAvatar($('hbUma'),'kaze',4);drawAvatar($('hbHero'),pf.sel,4);
   $('hubMus').classList.toggle('off',!AU.music);
-  updateMailBadge();
+  updateMailBadge();updateDailyBadge();
 }
 // escena animada: las Umas corren por la pista del último mapa
 const hubBuf=document.createElement('canvas');hubBuf.width=BW;hubBuf.height=BH;
@@ -2290,6 +2331,9 @@ $('hubMus').onclick=()=>{audioToggle('music');refreshHub();};
 /* ================= BUZÓN (noticias de actualizaciones) ================= */
 // Para avisar de una actualización nueva: añade un mensaje AL PRINCIPIO de esta lista con un id nuevo.
 const NEWS=[
+  {id:'n10',date:'1 dic. 2026',ic:'hana',title:'¡Regalo diario y misiones!',body:`<p>Toca el botón 🎁 de la pantalla principal:</p>
+    <ul><li><b>Recompensa diaria</b>: entra cada día y reclama tu regalo. Si no faltas ningún día, el día 7 te da un premio enorme.</li>
+    <li><b>3 misiones nuevas cada día</b> que dan quilates, y un bonus si las completas todas.</li></ul>`},
   {id:'n9',date:'1 dic. 2026',ic:'kaze',title:'Monedas de premio y herraduras',body:`<p>El dinero de la partida ahora son <b>monedas de premio</b> doradas con una cabeza de caballo, como el premio de una carrera. 🏇</p>
     <p>Y la EXP de tus Umas tiene su propio icono: una <b>herradura de entrenamiento</b> brillante.</p>`},
   {id:'n8',date:'1 dic. 2026',ic:'mochi',title:'¡Nuevos quilates!',body:`<p>Las herraduras de oro ahora son <b>quilates</b>: brillantes cristales arcoíris con forma de zanahoria. 💎🥕</p>
@@ -2344,6 +2388,73 @@ $('codeIn').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')$('codeOk').cli
 $('mailDel').onclick=()=>{const m=mailState();for(const n of NEWS)if(m.read.includes(n.id)&&(!n.gift||m.claimed.includes(n.id))&&!m.hidden.includes(n.id))m.hidden.push(n.id);lsSet('dd_mail',m);sfx('sell');buildMail();};
 $('hubMail').onclick=()=>{sfx('click');buildMail();menuScreen('mMail');};
 $('mailBack').onclick=()=>{sfx('click');showMenu();};
+/* ================= DIARIO: recompensa diaria y misiones ================= */
+const dKey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const todayK=()=>dKey(new Date());
+const yesterdayK=()=>{const d=new Date();d.setDate(d.getDate()-1);return dKey(d);};
+const DAY_R=[{coins:20},{coins:30},{coins:40,exp:50},{coins:50},{coins:60},{coins:80,exp:100},{coins:150,exp:300}];
+const MPOOL=[
+  {t:'kills',a:150,b:400,s:50,r:30,txt:n=>`Derrota ${n} enemigos`},
+  {t:'waves',a:8,b:20,s:2,r:30,txt:n=>`Supera ${n} oleadas`},
+  {t:'abil',a:3,b:8,s:1,r:35,txt:n=>`Usa ${n} habilidades`},
+  {t:'bosses',a:2,b:4,s:1,r:40,txt:n=>`Derrota ${n} jefes`},
+  {t:'place',a:10,b:20,s:5,r:25,txt:n=>`Coloca ${n} Umas`},
+  {t:'placeK',a:3,b:5,s:1,r:30,txt:(n,k)=>`Coloca ${n} veces a ${TOWERS[k].name}`},
+  {t:'dmg',a:3000,b:8000,s:1000,r:30,txt:n=>`Causa ${n.toLocaleString('es')} de daño`},
+  {t:'win',a:1,b:1,s:1,r:60,txt:()=>`Gana una partida (cualquier pista)`}
+];
+const MBONUS={coins:50,exp:100};
+function genMissions(key){
+  let h=2166136261;for(const ch of key)h=Math.imul(h^ch.charCodeAt(0),16777619);
+  const rnd2=()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return((h^=h>>>16)>>>0)/4294967296;};
+  const idx=MPOOL.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(rnd2()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]];}
+  return idx.slice(0,3).map(i=>{const p=MPOOL[i];const steps=Math.round((p.b-p.a)/p.s);const n=p.a+Math.floor(rnd2()*(steps+1))*p.s;
+    return{t:p.t,n,k:p.t==='placeK'?KINDS[Math.floor(rnd2()*KINDS.length)]:null,r:p.r,prog:0,done:false,claimed:false};});
+}
+function getDaily(){
+  const d=lsGet('dd_daily')||{};const t=todayK();
+  if(d.day!==t||!Array.isArray(d.list)){d.day=t;d.list=genMissions(t);d.bonus=false;}
+  d.streak=d.streak|0;return d;
+}
+function setDaily(d){lsSet('dd_daily',d);}
+function dailyView(d){const t=todayK(),y=yesterdayK();
+  if(d.lastClaim===t)return{claimed:d.streak,next:null};
+  if(d.lastClaim===y){const n=d.streak%7+1;return{claimed:n===1?0:d.streak,next:n};}
+  return{claimed:0,next:1};}
+const mTxt=m=>MPOOL.find(p=>p.t===m.t).txt(m.n,m.k);
+// suma progreso a las misiones (se llama al guardar la EXP de cada oleada y al ganar)
+function missionTick(dl){
+  const d=getDaily();let ch=false;
+  for(const m of d.list){if(m.done)continue;
+    let add=0;
+    if(m.t==='place')add=Object.keys(dl.placed||{}).filter(k=>KINDS.includes(k)).reduce((a,k)=>a+dl.placed[k],0);
+    else if(m.t==='placeK')add=(dl.placed||{})[m.k]||0;
+    else add=dl[m.t]||0;
+    if(add>0){m.prog=Math.min(m.n,m.prog+add);ch=true;
+      if(m.prog>=m.n){m.done=true;if(S&&!S.menu){addText(480,250,'¡Misión completada! '+mTxt(m),'#7cfc6a',18,3,5);sfx('clear');}}}}
+  if(ch)setDaily(d);
+}
+function dailyClaimable(){const d=getDaily();return (dailyView(d).next?1:0)+d.list.filter(m=>m.done&&!m.claimed).length+(d.list.every(m=>m.claimed)&&!d.bonus?1:0);}
+function updateDailyBadge(){const n=dailyClaimable();const b=$('dailyBadge');b.textContent=n;b.style.display=n?'':'none';}
+const rwHtml=g=>(g.coins?`<span><i class="cn"></i>${g.coins}</span>`:'')+(g.exp?`<span><i class="xi"></i>${g.exp}</span>`:'');
+function buildDaily(){
+  const d=getDaily();const v=dailyView(d);
+  $('dStreak').textContent=v.claimed?'Racha: '+v.claimed+(v.claimed===1?' día':' días'):'';
+  $('dCal').innerHTML=DAY_R.map((r,i)=>{const n=i+1;const st=n<=v.claimed?'ok':(n===v.next?'now':'off');
+    return `<div class="dday ${st}${n===7?' big':''}"><b>DÍA ${n}</b><div class="drw">${rwHtml(r)}</div>${st==='ok'?'<i class="dchk">✔</i>':''}${st==='now'?'<button class="mclaim" id="dClaim">RECLAMAR</button>':''}</div>`;}).join('');
+  if($('dClaim'))$('dClaim').onclick=()=>{const dd=getDaily(),vv=dailyView(dd);if(!vv.next)return;giveReward(DAY_R[vv.next-1]);dd.streak=vv.next;dd.lastClaim=todayK();setDaily(dd);sfx('coins');buildDaily();refreshHub();};
+  $('dMis').innerHTML=d.list.map((m,i)=>`<div class="dmis${m.claimed?' got':''}"><div class="dmt"><span>${mTxt(m)}</span><div class="dbar"><div style="width:${m.prog/m.n*100}%"></div><em>${Math.floor(m.prog).toLocaleString('es')} / ${m.n.toLocaleString('es')}</em></div></div>
+    <div class="dmr">${rwHtml({coins:m.r})}</div>${m.claimed?'<div class="dok">✔</div>':m.done?`<button class="mclaim dmc" data-i="${i}">RECLAMAR</button>`:'<div class="dwait">En curso</div>'}</div>`).join('');
+  $('dMis').querySelectorAll('.dmc').forEach(b=>b.onclick=()=>{const dd=getDaily(),m=dd.list[+b.dataset.i];if(!m.done||m.claimed)return;m.claimed=true;setDaily(dd);giveReward({coins:m.r});sfx('coins');buildDaily();refreshHub();});
+  const all=d.list.every(m=>m.claimed);
+  $('dBonus').innerHTML=`<div class="dmis bonus${d.bonus?' got':''}"><div class="dmt"><span>⭐ Bonus: completa y reclama las 3 misiones</span></div><div class="dmr">${rwHtml(MBONUS)}</div>${d.bonus?'<div class="dok">✔</div>':all?'<button class="mclaim" id="dBon">RECLAMAR</button>':'<div class="dwait">'+d.list.filter(m=>m.claimed).length+'/3</div>'}</div>`;
+  if($('dBon'))$('dBon').onclick=()=>{const dd=getDaily();if(dd.bonus||!dd.list.every(m=>m.claimed))return;dd.bonus=true;setDaily(dd);giveReward(MBONUS);sfx('win');buildDaily();refreshHub();};
+  const now=new Date(),mid=new Date(now);mid.setHours(24,0,0,0);const mins=Math.max(0,Math.floor((mid-now)/60000));
+  $('dReset').textContent='Nuevas en '+Math.floor(mins/60)+' h '+(mins%60)+' min';
+  updateDailyBadge();
+}
+$('hubDaily').onclick=()=>{sfx('click');buildDaily();menuScreen('mDaily');};
+$('dailyBack').onclick=()=>{sfx('click');showMenu();};
 $('heroBack').onclick=()=>{sfx('click');showMenu();};
 // ---- colección de Umas (EXP y desbloqueos) ----
 const UCAT={kaze:['🏃','VELOCIDAD'],luna:['🎯','ALCANCE'],hana:['💥','AREA'],stella:['🎤','APOYO']};
