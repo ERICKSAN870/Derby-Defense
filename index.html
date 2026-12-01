@@ -562,6 +562,24 @@
   .ptl{font:14px 'Lilita One',sans-serif;color:#fff59d;cursor:pointer;text-shadow:1px 1px 0 #1a4f7a}
   #hubTitle{font:12px 'Lilita One',sans-serif;color:#fff59d;text-shadow:1px 1px 0 #3b2410,-1px -1px 0 #3b2410}
   @media(max-width:640px){.evbody{grid-template-columns:1fr}#evMap{width:100%;height:auto}}
+  /* --- isla ordenada --- */
+  .rb{position:relative;padding:0}
+  .trbtns{display:flex;gap:8px}
+  .rb.sm{width:44px;height:44px;font-size:20px;border-width:3px}
+  #menu.prof .setw{width:auto}
+  .setbox{margin-bottom:8px}
+  .setbox.tgrid{grid-template-columns:1fr 1fr}
+  .setbox .slr{margin-bottom:6px}
+  .setbox .slr b{min-width:46px}
+  .helpbox{display:flex;flex-direction:column;gap:8px}
+  .hbtn{display:flex;align-items:center;gap:12px;background:#36435f;border:3px solid #1d2638;border-radius:12px;padding:10px 14px;cursor:pointer;color:#fff;text-align:left;font:inherit}
+  .hbtn:hover{background:#45567a}
+  .hbtn span{font-size:30px}
+  .hbtn b{font:20px 'Lilita One',sans-serif;font-weight:normal}
+  .hbtn small{display:block;font:12px 'Segoe UI',sans-serif;color:#c5d3ea;margin-left:auto}
+  @media(max-height:560px){.rb.sm{width:36px;height:36px;font-size:16px}#hubL{display:flex!important;flex-direction:column}}
+  @media(max-width:560px){#hubProf .hxp{width:84px}#hubTR{transform:scale(.85);transform-origin:top right}#hubName{font-size:14px}}
+  @media(max-width:560px){.setbox.tgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -593,8 +611,8 @@
   <div class="hublogo"><h1 class="logo px">DERBY<br>DEFENSE</h1><p class="sub">¡Defiende el hipódromo con tus Umas!</p></div>
   <div id="hubProf" title="Ver tu perfil"><canvas id="hubAv" width="64" height="64"></canvas>
     <div class="hpi"><div class="hlrow"><div class="hstar"><b id="hubLvl">1</b></div><div class="hxp"><div id="hubXpF"></div><span id="hubXpT"></span></div></div><div id="hubName"></div><div id="hubTitle"></div></div></div>
-  <div id="hubTR"><div class="pill"><i class="cn"></i><b id="hubCoinTxt">0</b></div><div class="pill exp"><i class="xi"></i> EXP <b id="hubExpTxt">0</b></div></div>
-  <div id="hubL"><button class="rb" id="hubEvent" title="Evento semanal">📅<i id="eventBadge"></i></button><button class="rb" id="hubDaily" title="Diario: regalo y misiones">🎁<i id="dailyBadge"></i></button><button class="rb" id="hubAch" title="Logros">🏆<i id="achBadge"></i></button><button class="rb" id="hubMail" title="Buzón">✉️<i id="mailBadge"></i></button><button class="rb" id="hubMed" title="Medallas y perfil">🏅</button><button class="rb" id="hubGuide" title="Guía de Umas">📖</button><button class="rb" id="hubTut" title="Tutorial">🎓</button><button class="rb" id="hubMus" title="Música sí / no">🎵</button></div>
+  <div id="hubTR"><div class="pill"><i class="cn"></i><b id="hubCoinTxt">0</b></div><div class="pill exp"><i class="xi"></i> EXP <b id="hubExpTxt">0</b></div><div class="trbtns"><button class="rb sm" id="hubMail" title="Buzón">✉️<i id="mailBadge"></i></button><button class="rb sm" id="hubHelp" title="Ayuda: guía y tutorial">❓</button><button class="rb sm" id="hubSet" title="Ajustes">⚙️</button></div></div>
+  <div id="hubL"><button class="rb" id="hubEvent" title="Evento semanal">📅<i id="eventBadge"></i></button><button class="rb" id="hubDaily" title="Diario: regalo y misiones">🎁<i id="dailyBadge"></i></button><button class="rb" id="hubAch" title="Logros">🏆<i id="achBadge"></i></button></div>
   <div id="hubBot">
     <button class="hb" id="colBtn"><span class="ci"><canvas id="hbUma" width="92" height="92"></canvas></span><b>UMAS</b><small id="colInfo" hidden></small></button>
     <button class="hb" id="heroBtn"><span class="ci"><canvas id="hbHero" width="92" height="92"></canvas></span><b>HEROÍNAS</b><small id="heroInfo" hidden></small></button>
@@ -620,6 +638,30 @@
     </div>
     <div class="evnote">Cada lunes llega un evento nuevo. ¡Gánalo para conseguir su <b>título exclusivo</b>! (Se ve en tu perfil)</div>
     <button id="evBack" class="bbk">◀ VOLVER</button>
+  </div></div>
+  <div id="mSet" style="display:none"><div class="prof setw">
+    <div class="mtitle"><span id="setTitle">AJUSTES</span></div>
+    <div id="setMain">
+      <div class="pbox setbox">
+        <div class="slr"><span class="sic">🎵</span><input type="range" min="0" max="100" data-sv="mus"><b id="svMus">0%</b></div>
+        <div class="slr"><span class="sic">🔊</span><input type="range" min="0" max="100" data-sv="fx"><b id="svFx">0%</b></div>
+        <div class="slr"><span class="sic">🎚️</span><input type="range" min="0" max="100" data-sv="master"><b id="svMaster">0%</b></div>
+      </div>
+      <div class="pbox setbox tgrid">
+        <div class="trow"><span>Música</span><button class="tg" data-so="music"><i></i></button></div>
+        <div class="trow"><span>Efectos de sonido</span><button class="tg" data-so="sfx"><i></i></button></div>
+        <div class="trow"><span>Temblor de pantalla</span><button class="tg" data-so="shake"><i></i></button></div>
+        <div class="trow"><span>Partículas</span><button class="tg" data-so="parts"><i></i></button></div>
+        <div class="trow"><span>Colocar varias seguidas</span><button class="tg" data-so="multi"><i></i></button></div>
+        <div class="trow"><span>Pantalla completa</span><button class="tg" data-so="fs"><i></i></button></div>
+      </div>
+    </div>
+    <div id="setHelp" class="pbox setbox helpbox" style="display:none">
+      <button class="hbtn" id="setGuide"><span>📖</span><b>Guía de Umas</b><small>Todas las Umas, sus ramas y mejoras</small></button>
+      <button class="hbtn" id="setTut"><span>🎓</span><b>Tutorial</b><small>Aprende a jugar paso a paso</small></button>
+      <button class="hbtn" id="setProf"><span>🏅</span><b>Mi perfil y medallas</b><small>Estadísticas, títulos y medallas de pista</small></button>
+    </div>
+    <button id="setBack" class="bbk" style="margin-top:10px">◀ VOLVER</button>
   </div></div>
   <div id="mAch" style="display:none"><div class="prof achw">
     <div class="mtitle"><span>LOGROS</span></div>
@@ -2730,8 +2772,8 @@ function showMenu(){
   menuScreen('mMain');$('menu').style.display='flex';
   if(!window.__dailyShown&&dailyView(getDaily()).next){window.__dailyShown=true;buildDaily();menuScreen('mDaily');}
 }
-function menuScreen(id){for(const k of['mMain','mEvent','mTutAsk','mMap','mDiff','mMode','mHero','mCol','mUma','mProf','mMail','mDaily','mAch'])$(k).style.display=k===id?'':'none';$('menu').classList.toggle('wide',id!=='mMain'&&id!=='mDiff');
-  $('menu').classList.toggle('sub',id!=='mMain');$('menu').classList.toggle('prof',['mProf','mMail','mDaily','mAch','mEvent'].includes(id));if(id==='mMain')refreshHub();setHub(true);}
+function menuScreen(id){for(const k of['mMain','mSet','mEvent','mTutAsk','mMap','mDiff','mMode','mHero','mCol','mUma','mProf','mMail','mDaily','mAch'])$(k).style.display=k===id?'':'none';$('menu').classList.toggle('wide',id!=='mMain'&&id!=='mDiff');
+  $('menu').classList.toggle('sub',id!=='mMain');$('menu').classList.toggle('prof',['mProf','mMail','mDaily','mAch','mEvent','mSet'].includes(id));if(id==='mMain')refreshHub();setHub(true);}
 let selMap='prado',mapTab=0;
 const pxUp=t=>t.toUpperCase().replace(/[ÁÉÍÓÚ]/g,c=>({Á:'A',É:'E',Í:'I',Ó:'O',Ú:'U'})[c]);
 function buildMaps(){
@@ -2826,7 +2868,6 @@ function refreshHub(){
   drawAvatar($('hubAv'),pf.av,3);$('hubName').textContent=pf.name;fillLevel(pf,'hubLvl','hubXpF','hubXpT');
   $('hubCoinTxt').textContent=pf.coins.toLocaleString('es');$('hubExpTxt').textContent=KINDS.reduce((a,k)=>a+pf.uxp[k],0).toLocaleString('es');
   drawAvatar($('hbUma'),'kaze',4);drawAvatar($('hbHero'),pf.sel,4);
-  $('hubMus').classList.toggle('off',!AU.music);
   achCheck();updateMailBadge();updateDailyBadge();updateAchBadge();updateEventBadge();$('hubTitle').textContent=pf.title?'🏅 '+pf.title:'';
 }
 // escena animada: las Umas corren por la pista del último mapa
@@ -2869,9 +2910,7 @@ function buildProfile(){
 $('profName').onchange=()=>{const p=getProf();p.name=($('profName').value||'').trim().slice(0,14)||'ENTRENADORA';setProf(p);$('profName').value=p.name;};
 $('profAv').onclick=()=>{const p=getProf(),l=avatarList();p.av=l[(l.indexOf(p.av)+1)%l.length];setProf(p);sfx('click');drawAvatar($('profAv'),p.av,3);};
 $('profBack').onclick=()=>{sfx('click');showMenu();};
-for(const id of['hubProf','hubMed'])$(id).onclick=()=>{sfx('click');buildProfile();menuScreen('mProf');};
-$('hubGuide').onclick=()=>{sfx('click');renderGuide();$('guide').style.display='flex';};
-$('hubMus').onclick=()=>{audioToggle('music');refreshHub();};
+for(const id of['hubProf'])$(id).onclick=()=>{sfx('click');buildProfile();menuScreen('mProf');};
 /* ================= BUZÓN (noticias de actualizaciones) ================= */
 // Para avisar de una actualización nueva: añade un mensaje AL PRINCIPIO de esta lista con un id nuevo.
 const NEWS=[
@@ -3144,7 +3183,6 @@ $('tutNext').onclick=()=>tutNext();
 $('tutSkip').onclick=()=>{sfx('click');tutEnd(false);};
 $('tutYes').onclick=()=>{sfx('place');startTutorial();};
 $('tutNo').onclick=()=>{sfx('click');const p=getProf();p.tutDone=true;setProf(p);mapTab=0;buildMaps();menuScreen('mMap');};
-$('hubTut').onclick=()=>{sfx('click');startTutorial();};
 /* ================= AVISO DE ACTUALIZACIÓN ================= */
 // Compara la página publicada con la que se cargó; si cambió, avisa sin interrumpir la partida.
 const UPD={base:null,shown:false,armed:false};
@@ -3217,6 +3255,29 @@ $('hubEvent').onclick=()=>{sfx('click');buildEvent();menuScreen('mEvent');};
 $('evGo').onclick=()=>{sfx('place');startEvent();};
 $('evBack').onclick=()=>{sfx('click');showMenu();};
 $('profTitle').onclick=()=>{const p=getProf();if(!p.titles.length)return;const l=[''].concat(p.titles);p.title=l[(l.indexOf(p.title)+1)%l.length];setProf(p);sfx('click');buildProfile();};
+/* ---- ajustes desde el menú principal ---- */
+function syncSet(){
+  document.querySelectorAll('#mSet .slr input').forEach(r=>{r.value=VOL[r.dataset.sv];});
+  $('svMus').textContent=VOL.mus+'%';$('svFx').textContent=VOL.fx+'%';$('svMaster').textContent=VOL.master+'%';
+  document.querySelectorAll('#mSet .tg').forEach(b=>{const o=b.dataset.so;
+    b.classList.toggle('on',o==='music'?AU.music:o==='sfx'?AU.sfx:o==='fs'?!!(document.fullscreenElement||document.webkitFullscreenElement):!!OPTS[o]);});
+}
+function openSet(help){$('setTitle').textContent=help?'AYUDA':'AJUSTES';$('setMain').style.display=help?'none':'';$('setHelp').style.display=help?'':'none';syncSet();menuScreen('mSet');}
+document.querySelectorAll('#mSet .slr input').forEach(r=>r.oninput=()=>{VOL[r.dataset.sv]=+r.value;
+  if(r.dataset.sv==='mus'&&VOL.mus>0&&!AU.music){AU.music=true;try{localStorage.setItem('dd_music','1');}catch(e){}}
+  if(r.dataset.sv==='fx'&&VOL.fx>0&&!AU.sfx){AU.sfx=true;try{localStorage.setItem('dd_sfx','1');}catch(e){}}
+  lsSet('dd_vol',VOL);applyVolumes();renderAudioBtns();syncSet();});
+document.querySelectorAll('#mSet .tg').forEach(b=>b.onclick=()=>{const o=b.dataset.so;
+  if(o==='music'||o==='sfx'){audioToggle(o);}
+  else if(o==='fs'){$('fsBtn').onclick();setTimeout(syncSet,300);}
+  else{OPTS[o]=!OPTS[o];lsSet('dd_opts',OPTS);sfx('click');}
+  syncSet();});
+$('hubSet').onclick=()=>{sfx('click');openSet(false);};
+$('hubHelp').onclick=()=>{sfx('click');openSet(true);};
+$('setGuide').onclick=()=>{sfx('click');renderGuide();$('guide').style.display='flex';};
+$('setTut').onclick=()=>{sfx('click');startTutorial();};
+$('setProf').onclick=()=>{sfx('click');buildProfile();menuScreen('mProf');};
+$('setBack').onclick=()=>{sfx('click');showMenu();};
 $('heroBack').onclick=()=>{sfx('click');showMenu();};
 // ---- colección de Umas (EXP y desbloqueos) ----
 const UCAT={kaze:['🏃','VELOCIDAD'],luna:['🎯','ALCANCE'],hana:['💥','AREA'],stella:['🎤','APOYO'],yuki:['💥','AREA'],mame:['🎤','APOYO'],rin:['🎯','ALCANCE'],kiri:['🏃','VELOCIDAD']};
