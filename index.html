@@ -362,6 +362,8 @@
   .cok{padding:7px 14px;font-size:16px}
   #codeMsg{flex:1;font:14px 'Segoe UI',sans-serif;font-weight:bold;text-shadow:1px 1px 0 #1a4f7a}
   .trash{margin-left:auto;width:46px;height:46px;border-radius:10px;background:linear-gradient(#ff7043,#e53935);border:3px solid #fff;box-shadow:0 0 0 3px #8e1b1b;font-size:22px;cursor:pointer}
+  .cn{display:inline-block;width:13px;height:18px;background:var(--gem) center/contain no-repeat;border:none!important;border-radius:0!important;vertical-align:-3px;image-rendering:pixelated;font-style:normal}
+  .pill .cn{width:17px;height:23px}
 </style>
 </head>
 <body>
@@ -697,7 +699,7 @@ function heroLevelCheck(t,quiet){
   if(up){computeStats(t);if(!quiet){addText(t.x,t.y-10,'¡Nivel '+t.hl+'!','#ffd54f',16,1.8,5);burst(t.x,t.y,'#ffd54f',24,1.8);sfx('upgrade');}
     if(S.sel===t)renderInfo();}
 }
-// ---- perfil: herraduras de oro y heroínas desbloqueadas ----
+// ---- perfil: quilates y heroínas desbloqueadas ----
 const UNL_BASE=[0,0,0,500,2000];
 function unlockCost(k,tier){return Math.round(UNL_BASE[tier]*TOWERS[k].baseCost/300/50)*50;}
 function getProf(){const p=lsGet('dd_prof')||{};p.coins=p.coins|0;p.name=typeof p.name==='string'&&p.name?p.name.slice(0,14):'ENTRENADORA';p.av=TOWERS[p.av]?p.av:'kaze';p.pxp=Math.max(0,p.pxp|0);
@@ -1098,7 +1100,7 @@ function endWave(){
 }
 function gameOver(){if(S.over)return;S.over=true;sfx('lose');record(false);showOverlay('¡Derrota!','Las zanahorias llegaron a la meta en la oleada '+S.wave+'.');}
 function win(){S.over=true;sfx('win');record(true);showOverlay('¡Victoria! 🏆','¡Tus Umas defendieron el hipódromo con '+S.lives+' vidas!');}
-function showOverlay(t,p){document.getElementById('ovTitle').textContent=t;document.getElementById('ovText').textContent=p+(S&&S.earned?'   ★ +'+S.earned+' herraduras de oro':'')+(S&&S.xpTot?'   ✨ +'+S.xpTot.toLocaleString('es')+' EXP para tus Umas':'');document.getElementById('overlay').style.display='flex';}
+function showOverlay(t,p){document.getElementById('ovTitle').textContent=t;document.getElementById('ovText').textContent=p+(S&&S.earned?'   💎 +'+S.earned+' quilates':'')+(S&&S.xpTot?'   ✨ +'+S.xpTot.toLocaleString('es')+' EXP para tus Umas':'');document.getElementById('overlay').style.display='flex';}
 
 function computeStats(t){
   const s=Object.assign({},TOWERS[t.kind].base);
@@ -1621,6 +1623,22 @@ function treeGrid(){const g=G_(24,30);
 function bushGrid(){const g=G_(16,11);gell(g,8,6,7.5,4.6,'L');gell(g,4,6,4,4,'L');gell(g,12,6,4,4,'L');
   for(const[x,y]of[[4,4],[9,3],[12,6],[6,7]])gset(g,x,y,'f');return g;}
 
+/* ---- icono de quilates: cristal arcoíris con forma de zanahoria ---- */
+(function makeGem(){
+  const g=G_(14,20);
+  // hojas
+  gstamp(g,3,0,['..L....L..','.LlL..LlL.','..LlLLlL..','...LLLL...']);
+  // cuerpo de cristal (se estrecha hacia la punta)
+  const rows=[[2,11],[1,12],[1,12],[1,12],[1,12],[2,11],[2,11],[3,10],[3,10],[4,9],[4,9],[5,8],[5,8],[6,7],[6,7],[6,7]];
+  const band='ROYGCBP';
+  rows.forEach(([a,b],j)=>{const y=j+4;for(let x=a;x<=b;x++)gset(g,x,y,band[Math.floor((x+y*1.3)/2.2)%7]);});
+  // facetas y brillos
+  for(let y=5;y<17;y++){gset(g,Math.round(4+(y-5)*0.18),y,'w');}
+  for(const[x,y]of[[9,5],[10,6],[9,6],[3,6],[7,9],[8,10],[6,13]])gset(g,x,y,'W');
+  const pal={L:'=#2e9e3e',l:'=#7fe36c',R:'=#ff6b8b',O:'=#ffa94d',Y:'=#ffe066',G:'=#8ce99a',C:'=#66d9e8',B:'=#74a9ff',P:'=#c58cff',W:'=#ffffff',w:'=#fff4fb'};
+  const cv=renderGrid(g,pal);
+  document.documentElement.style.setProperty('--gem','url('+cv.toDataURL()+')');
+})();
 const ENEMY_SPR={
   carrot:()=>spr('carrot',()=>renderGrid(carrotGrid(false),CAR_PAL)),
   gold:()=>spr('gold',()=>renderGrid(carrotGrid(true),Object.assign({},CAR_PAL,{o:'#ffca28'}))),
@@ -2111,7 +2129,7 @@ function showMenu(){
   const sv=loadSave();
   $('contBtn').style.display=sv?'':'none';
   if(sv)$('contInfo').textContent=pxUp(MAPS.find(m=>m.id===sv.map).name)+' · '+DIFF[sv.diff].n+' · RONDA '+(sv.wave+1)+' · ❤'+sv.lives+' · $'+sv.money;
-  const pf=getProf();$('colInfo').textContent='EXP TOTAL: '+KINDS.reduce((a,k)=>a+pf.uxp[k],0).toLocaleString('es');$('heroInfo').textContent=HERO[pf.sel].name.toUpperCase()+' · '+pf.coins+' HERRADURAS';
+  const pf=getProf();$('colInfo').textContent='EXP TOTAL: '+KINDS.reduce((a,k)=>a+pf.uxp[k],0).toLocaleString('es');$('heroInfo').textContent=HERO[pf.sel].name.toUpperCase()+' · '+pf.coins+' QUILATES';
   menuScreen('mMain');$('menu').style.display='flex';
 }
 function menuScreen(id){for(const k of['mMain','mMap','mDiff','mHero','mCol','mUma','mProf','mMail'])$(k).style.display=k===id?'':'none';$('menu').classList.toggle('wide',id!=='mMain'&&id!=='mDiff');
@@ -2190,7 +2208,7 @@ function buildHeroes(){
   const h=HERO[heroView],own=pf.owned.includes(heroView),sel=pf.sel===heroView;
   let d=`<div class="hban"><b class="px">${pxUp(h.name)}</b><span>${h.ic} ${h.title}</span></div><div class="hbig"><canvas id="hcv" width="128" height="140"></canvas></div>`;
   d+=sel?'<div class="hstate px">✔ SELECCIONADA</div>':own?'<button id="hSel" class="mb green">SELECCIONAR</button>':`<button id="hBuy" class="mb gold"${pf.coins<h.price?' disabled':''}>DESBLOQUEAR · <i class="cn"></i> ${h.price}</button>`;
-  if(!own&&pf.coins<h.price)d+=`<div class="hcost">Te faltan <i class="cn"></i> ${h.price-pf.coins}. Ganas herraduras de oro al terminar partidas.</div>`;
+  if(!own&&pf.coins<h.price)d+=`<div class="hcost">Te faltan <i class="cn"></i> ${h.price-pf.coins}. Ganas quilates al terminar partidas.</div>`;
   d+=`<div class="hcost">Coste en la partida: <b>$${h.cost}</b> (solo una heroína por partida)</div><div class="hdesc">${h.desc}</div>`;
   d+=`<div class="hlist">${h.lv.map(([l,txt])=>`<div><span class="lvb px">${l}</span><span>${txt}</span></div>`).join('')}</div>`;
   $('hdet').innerHTML=d;
@@ -2247,7 +2265,7 @@ function buildProfile(){
   tops(HERO_IDS,'topHero');tops(KINDS,'topUma');
   const rows=[['Partidas jugadas',st.games],['Partidas ganadas',st.wins],['Ronda más alta',st.best],['Oleadas superadas',st.waves],
     ['Enemigos derrotados',st.kills],['Jefes derrotados',st.bosses],['Habilidades usadas',st.abil],['Umas colocadas',Object.values(pf.placed).reduce((a,b)=>a+(b|0),0)],
-    ['Daño total causado',Math.round(st.dmg)],['Herraduras ganadas',st.coinsTot],['EXP ganada por tus Umas',st.expTot],['Medallas de pista',won]];
+    ['Daño total causado',Math.round(st.dmg)],['Quilates ganados',st.coinsTot],['EXP ganada por tus Umas',st.expTot],['Medallas de pista',won]];
   $('profStats').innerHTML=rows.map(([a,b])=>`<div><span>${a}</span><b>${(b||0).toLocaleString('es')}</b></div>`).join('');
 }
 $('profName').onchange=()=>{const p=getProf();p.name=($('profName').value||'').trim().slice(0,14)||'ENTRENADORA';setProf(p);$('profName').value=p.name;};
@@ -2259,6 +2277,8 @@ $('hubMus').onclick=()=>{audioToggle('music');refreshHub();};
 /* ================= BUZÓN (noticias de actualizaciones) ================= */
 // Para avisar de una actualización nueva: añade un mensaje AL PRINCIPIO de esta lista con un id nuevo.
 const NEWS=[
+  {id:'n8',date:'1 dic. 2026',ic:'mochi',title:'¡Nuevos quilates!',body:`<p>Las herraduras de oro ahora son <b>quilates</b>: brillantes cristales arcoíris con forma de zanahoria. 💎🥕</p>
+    <p>No pierdes nada: tus herraduras se convirtieron en quilates. Úsalos para desbloquear heroínas.</p>`,gift:{coins:30}},
   {id:'n7',date:'1 dic. 2026',ic:'stella',title:'¡Llega el Buzón!',body:`<p>Ahora tienes un <b>buzón</b> en la pantalla principal. Aquí te avisaremos cada vez que el juego se actualice. 📬</p>
     <p>Además puedes canjear <b>códigos</b> con el botón del regalo 🎁 de abajo. ¡Atenta a los que se compartan!</p>`,gift:{coins:50}},
   {id:'n6',date:'1 dic. 2026',ic:'kaze',title:'Pantalla principal y perfil nuevos',body:`<p>La pantalla de inicio ahora es una pista donde tus Umas corren sin parar.</p>
@@ -2266,12 +2286,12 @@ const NEWS=[
   {id:'n5',date:'1 dic. 2026',ic:'luna',title:'Menú de pausa renovado',body:`<p>El menú de pausa tiene un diseño nuevo con <b>volumen de música y efectos</b>, interruptores (oleadas automáticas, temblor, partículas) y la lista de <b>atajos de teclado</b>.</p>`},
   {id:'n4',date:'1 dic. 2026',ic:'hana',title:'Colección de Umas y EXP',body:`<p>Tus Umas ganan <b>EXP</b> con el daño que hacen. Úsala en la <b>Colección</b> para desbloquear sus mejoras de nivel 3 y 4.</p>`},
   {id:'n3',date:'1 dic. 2026',ic:'aoi',title:'¡Llegan las Heroínas!',body:`<p>Elige una heroína por partida: sube sola del nivel 1 al 20 y tiene 2 habilidades.</p>
-    <ul><li><b>Aoi Raiko</b> ⚡ La Capitana (gratis)</li><li><b>Mochi Mochizuki</b> 🍡 La Glotona</li><li><b>Tetsu Hagane</b> 🛡️ La Muralla</li></ul><p>Desbloquéalas con <b>herraduras de oro</b>.</p>`},
+    <ul><li><b>Aoi Raiko</b> ⚡ La Capitana (gratis)</li><li><b>Mochi Mochizuki</b> 🍡 La Glotona</li><li><b>Tetsu Hagane</b> 🛡️ La Muralla</li></ul><p>Desbloquéalas con <b>quilates</b>.</p>`},
   {id:'n2',date:'30 nov. 2026',ic:'tetsu',title:'¡8 pistas nuevas!',body:`<p>Elige entre 8 pistas en 4 niveles: Prado, Playa, Otoño, Desierto, Nieve, Noche, Doble Pista y Templo. Gana en cada dificultad para conseguir sus <b>medallas</b>.</p>`},
   {id:'n1',date:'30 nov. 2026',ic:'mochi',title:'¡Bienvenida a Derby Defense!',body:`<p>¡Gracias por jugar! Coloca a tus Umas junto a la pista y no dejes que las zanahorias lleguen a la meta. 🥕</p>
     <p>Aquí tienes un regalo de bienvenida para empezar.</p>`,gift:{coins:100}}
 ];
-const CODES={DERBY2026:{coins:100,txt:'100 herraduras de oro'},CARRERA:{exp:300,txt:'300 EXP para cada Uma'},GALOPE:{coins:250,txt:'250 herraduras de oro'}};
+const CODES={DERBY2026:{coins:100,txt:'100 quilates'},CARRERA:{exp:300,txt:'300 EXP para cada Uma'},GALOPE:{coins:250,txt:'250 quilates'}};
 function mailState(){const m=lsGet('dd_mail')||{};m.read=m.read||[];m.claimed=m.claimed||[];m.hidden=m.hidden||[];m.codes=m.codes||[];return m;}
 function mailUnread(){const m=mailState();return NEWS.filter(n=>!m.hidden.includes(n.id)&&(!m.read.includes(n.id)||(n.gift&&!m.claimed.includes(n.id)))).length;}
 function updateMailBadge(){const n=mailUnread();const b=$('mailBadge');b.textContent=n>9?'9+':n;b.style.display=n?'':'none';}
@@ -2290,7 +2310,7 @@ function openMail(id){
   const n=NEWS.find(x=>x.id===id);const m=mailState();if(!m.read.includes(id)){m.read.push(id);lsSet('dd_mail',m);}
   const can=n.gift&&!m.claimed.includes(id);
   let h=`<div class="mvh"><canvas width="56" height="56" id="mvIc"></canvas><div><small>${n.date}</small><b>${n.title}</b></div></div><div class="mvb">${n.body}</div>`;
-  if(n.gift)h+=can?`<button class="mclaim" id="mClaim">🎁 RECLAMAR ${n.gift.coins?n.gift.coins+' HERRADURAS':''}${n.gift.exp?n.gift.exp+' EXP':''}</button>`:'<div class="mdone">✔ Regalo reclamado</div>';
+  if(n.gift)h+=can?`<button class="mclaim" id="mClaim">🎁 RECLAMAR ${n.gift.coins?n.gift.coins+' QUILATES':''}${n.gift.exp?n.gift.exp+' EXP':''}</button>`:'<div class="mdone">✔ Regalo reclamado</div>';
   h+='<button class="bbk" id="mvBack">◀ MENSAJES</button>';
   $('mailView').innerHTML=h;$('mailList').style.display='none';$('mailView').style.display='';
   drawAvatar($('mvIc'),n.ic,1.8);
