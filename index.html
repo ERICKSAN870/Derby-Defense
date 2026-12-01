@@ -331,6 +331,37 @@
   .pstats b{color:#6fe0ff;font:16px 'Lilita One',sans-serif}
   .bbk{background:linear-gradient(#5fd3ff,#1e9be0);border:3px solid #fff;border-radius:12px;box-shadow:0 0 0 3px #0b4f7a,0 4px 0 3px #0b4f7a;color:#fff;font:18px 'Lilita One',sans-serif;padding:6px 22px;cursor:pointer;text-shadow:2px 2px 0 #0b4f7a}
   @media(max-width:640px){.pcols{grid-template-columns:1fr}.pmed{grid-template-columns:repeat(2,1fr)}}
+  /* --- buzón --- */
+  #hubMail{position:relative;padding:0}
+  #mailBadge{position:absolute;right:-10px;top:-10px;min-width:22px;height:22px;border-radius:50%;background:#e53935;border:2px solid #fff;color:#fff;font:14px/20px 'Lilita One',sans-serif;font-style:normal;animation:mbP 1s ease-in-out infinite}
+  @keyframes mbP{50%{transform:scale(1.18)}}
+  #menu.prof .mail{width:min(720px,94vw)}
+  .mtitle{text-align:center;margin:0 0 10px}
+  .mtitle span{display:inline-block;background:linear-gradient(#a0703c,#7a4f26);border:4px solid #3b2410;border-radius:12px;padding:6px 60px;font-size:24px;color:#fff;text-shadow:2px 2px 0 #3b2410;box-shadow:inset 0 3px 0 #c08a52}
+  .mwell{background:#4a7fb0;border-radius:12px;box-shadow:inset 0 3px 0 #3a6a96;padding:8px;max-height:56vh;overflow:auto}
+  .mrow{position:relative;display:flex;align-items:center;gap:10px;background:#36435f;border:3px solid #1d2638;border-radius:10px;padding:16px 12px 8px;margin-bottom:6px}
+  .mrow.new{background:#c8955a;border-color:#7a4f26}
+  .mrow small{position:absolute;left:12px;top:2px;font:11px 'Segoe UI',sans-serif;font-weight:bold;color:#fff}
+  .mrow canvas{width:44px;height:44px;border-radius:50%;background:radial-gradient(#fff3cf,#d79a3a);border:3px solid #7a4f26;image-rendering:pixelated;flex:none}
+  .mrow span{flex:1;font:20px 'Segoe UI',sans-serif;font-weight:600;color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,.4)}
+  .nw{font:12px 'Lilita One',sans-serif;font-style:normal;background:#e53935;border-radius:6px;padding:1px 6px;vertical-align:middle}
+  .mopen,.mclaim,.cok{background:linear-gradient(#8be04e,#3fae1a);border:3px solid #fff;border-radius:8px;box-shadow:0 0 0 3px #1f6b0c;color:#fff;font:18px 'Lilita One',sans-serif;padding:8px 26px;cursor:pointer;text-shadow:2px 2px 0 #1f6b0c}
+  .mopen:hover,.mclaim:hover,.cok:hover{filter:brightness(1.1)}
+  .mempty{text-align:center;padding:30px;font-size:20px}
+  .mview{background:#36435f;border-radius:10px;padding:12px;color:#fff;font:15px/1.5 'Segoe UI',sans-serif}
+  .mvh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .mvh canvas{width:56px;height:56px;border-radius:50%;background:radial-gradient(#fff3cf,#d79a3a);border:3px solid #7a4f26;image-rendering:pixelated}
+  .mvh small{display:block;font-size:12px;color:#b3c7e6}.mvh b{font:24px 'Lilita One',sans-serif}
+  .mvb{background:#2a3550;border-radius:8px;padding:6px 12px;margin-bottom:10px}
+  .mvb p{margin:6px 0}.mvb ul{margin:6px 0;padding-left:22px}
+  .mclaim{display:block;margin:0 auto 10px;background:linear-gradient(#ffd54f,#ff8f00);box-shadow:0 0 0 3px #a65c00;text-shadow:2px 2px 0 #a65c00}
+  .mdone{text-align:center;color:#b9f6ca;font:17px 'Lilita One',sans-serif;margin-bottom:10px}
+  .mfoot{display:flex;align-items:center;gap:8px;margin:10px 0;flex-wrap:wrap}
+  .gift{width:46px;height:46px;border-radius:10px;background:linear-gradient(#8be04e,#3fae1a);border:3px solid #fff;box-shadow:0 0 0 3px #1f6b0c;display:flex;align-items:center;justify-content:center;font-size:24px}
+  #codeIn{background:#1d2638;border:3px solid #0d1320;border-radius:8px;color:#fff;font:16px 'Lilita One',sans-serif;padding:8px 10px;width:180px;outline:none;text-transform:uppercase}
+  .cok{padding:7px 14px;font-size:16px}
+  #codeMsg{flex:1;font:14px 'Segoe UI',sans-serif;font-weight:bold;text-shadow:1px 1px 0 #1a4f7a}
+  .trash{margin-left:auto;width:46px;height:46px;border-radius:10px;background:linear-gradient(#ff7043,#e53935);border:3px solid #fff;box-shadow:0 0 0 3px #8e1b1b;font-size:22px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -363,7 +394,7 @@
   <div id="hubProf" title="Ver tu perfil"><canvas id="hubAv" width="64" height="64"></canvas>
     <div class="hpi"><div class="hlrow"><div class="hstar"><b id="hubLvl">1</b></div><div class="hxp"><div id="hubXpF"></div><span id="hubXpT"></span></div></div><div id="hubName"></div></div></div>
   <div id="hubTR"><div class="pill"><i class="cn"></i><b id="hubCoinTxt">0</b></div><div class="pill exp">✨ EXP <b id="hubExpTxt">0</b></div></div>
-  <div id="hubL"><button class="rb" id="hubMed" title="Medallas y perfil">🏅</button><button class="rb" id="hubGuide" title="Guía de Umas">📖</button><button class="rb" id="hubMus" title="Música sí / no">🎵</button></div>
+  <div id="hubL"><button class="rb" id="hubMail" title="Buzón">✉️<i id="mailBadge"></i></button><button class="rb" id="hubMed" title="Medallas y perfil">🏅</button><button class="rb" id="hubGuide" title="Guía de Umas">📖</button><button class="rb" id="hubMus" title="Música sí / no">🎵</button></div>
   <div id="hubBot">
     <button class="hb" id="colBtn"><span class="ci"><canvas id="hbUma" width="92" height="92"></canvas></span><b>UMAS</b><small id="colInfo" hidden></small></button>
     <button class="hb" id="heroBtn"><span class="ci"><canvas id="hbHero" width="92" height="92"></canvas></span><b>HEROÍNAS</b><small id="heroInfo" hidden></small></button>
@@ -374,6 +405,13 @@
   <h1 class="logo px">DERBY<br>DEFENSE</h1>
   <p class="sub">¡Defiende el hipódromo con tus Umas!</p>
   <div id="mMain"></div>
+  <div id="mMail" style="display:none"><div class="prof mail">
+    <div class="mtitle"><span>BUZÓN</span></div>
+    <div class="mwell"><div id="mailList" class="mlist"></div><div id="mailView" class="mview" style="display:none"></div></div>
+    <div class="mfoot"><span class="gift">🎁</span><input id="codeIn" placeholder="CÓDIGO DE CANJE" maxlength="16" spellcheck="false"><button id="codeOk" class="cok">CANJEAR</button><span id="codeMsg"></span>
+      <button id="mailDel" class="trash" title="Borrar los mensajes ya leídos">🗑️</button></div>
+    <button id="mailBack" class="bbk">◀ VOLVER</button>
+  </div></div>
   <div id="mProf" style="display:none"><div class="prof">
     <div class="phead"><canvas id="profAv" width="84" height="84" title="Toca para cambiar de avatar"></canvas>
       <div class="pnm"><input id="profName" maxlength="14" title="Escribe tu nombre" spellcheck="false"><div class="hlrow"><div class="hstar"><b id="profLvl">1</b></div><div class="hxp wide"><div id="profXpF"></div><span id="profXpT"></span></div></div></div>
@@ -2076,8 +2114,8 @@ function showMenu(){
   const pf=getProf();$('colInfo').textContent='EXP TOTAL: '+KINDS.reduce((a,k)=>a+pf.uxp[k],0).toLocaleString('es');$('heroInfo').textContent=HERO[pf.sel].name.toUpperCase()+' · '+pf.coins+' HERRADURAS';
   menuScreen('mMain');$('menu').style.display='flex';
 }
-function menuScreen(id){for(const k of['mMain','mMap','mDiff','mHero','mCol','mUma','mProf'])$(k).style.display=k===id?'':'none';$('menu').classList.toggle('wide',id!=='mMain'&&id!=='mDiff');
-  $('menu').classList.toggle('sub',id!=='mMain');$('menu').classList.toggle('prof',id==='mProf');if(id==='mMain')refreshHub();setHub(true);}
+function menuScreen(id){for(const k of['mMain','mMap','mDiff','mHero','mCol','mUma','mProf','mMail'])$(k).style.display=k===id?'':'none';$('menu').classList.toggle('wide',id!=='mMain'&&id!=='mDiff');
+  $('menu').classList.toggle('sub',id!=='mMain');$('menu').classList.toggle('prof',id==='mProf'||id==='mMail');if(id==='mMain')refreshHub();setHub(true);}
 let selMap='prado',mapTab=0;
 const pxUp=t=>t.toUpperCase().replace(/[ÁÉÍÓÚ]/g,c=>({Á:'A',É:'E',Í:'I',Ó:'O',Ú:'U'})[c]);
 function buildMaps(){
@@ -2173,6 +2211,7 @@ function refreshHub(){
   $('hubCoinTxt').textContent=pf.coins.toLocaleString('es');$('hubExpTxt').textContent=KINDS.reduce((a,k)=>a+pf.uxp[k],0).toLocaleString('es');
   drawAvatar($('hbUma'),'kaze',4);drawAvatar($('hbHero'),pf.sel,4);
   $('hubMus').classList.toggle('off',!AU.music);
+  updateMailBadge();
 }
 // escena animada: las Umas corren por la pista del último mapa
 const hubBuf=document.createElement('canvas');hubBuf.width=BW;hubBuf.height=BH;
@@ -2217,6 +2256,59 @@ $('profBack').onclick=()=>{sfx('click');showMenu();};
 for(const id of['hubProf','hubMed'])$(id).onclick=()=>{sfx('click');buildProfile();menuScreen('mProf');};
 $('hubGuide').onclick=()=>{sfx('click');renderGuide();$('guide').style.display='flex';};
 $('hubMus').onclick=()=>{audioToggle('music');refreshHub();};
+/* ================= BUZÓN (noticias de actualizaciones) ================= */
+// Para avisar de una actualización nueva: añade un mensaje AL PRINCIPIO de esta lista con un id nuevo.
+const NEWS=[
+  {id:'n7',date:'1 dic. 2026',ic:'stella',title:'¡Llega el Buzón!',body:`<p>Ahora tienes un <b>buzón</b> en la pantalla principal. Aquí te avisaremos cada vez que el juego se actualice. 📬</p>
+    <p>Además puedes canjear <b>códigos</b> con el botón del regalo 🎁 de abajo. ¡Atenta a los que se compartan!</p>`,gift:{coins:50}},
+  {id:'n6',date:'1 dic. 2026',ic:'kaze',title:'Pantalla principal y perfil nuevos',body:`<p>La pantalla de inicio ahora es una pista donde tus Umas corren sin parar.</p>
+    <ul><li>Toca tu foto de arriba para ver tu <b>perfil</b>: nivel de jugador, medallas, tus Umas favoritas y estadísticas.</li><li>Puedes cambiar tu <b>nombre</b> y tu <b>avatar</b>.</li></ul>`},
+  {id:'n5',date:'1 dic. 2026',ic:'luna',title:'Menú de pausa renovado',body:`<p>El menú de pausa tiene un diseño nuevo con <b>volumen de música y efectos</b>, interruptores (oleadas automáticas, temblor, partículas) y la lista de <b>atajos de teclado</b>.</p>`},
+  {id:'n4',date:'1 dic. 2026',ic:'hana',title:'Colección de Umas y EXP',body:`<p>Tus Umas ganan <b>EXP</b> con el daño que hacen. Úsala en la <b>Colección</b> para desbloquear sus mejoras de nivel 3 y 4.</p>`},
+  {id:'n3',date:'1 dic. 2026',ic:'aoi',title:'¡Llegan las Heroínas!',body:`<p>Elige una heroína por partida: sube sola del nivel 1 al 20 y tiene 2 habilidades.</p>
+    <ul><li><b>Aoi Raiko</b> ⚡ La Capitana (gratis)</li><li><b>Mochi Mochizuki</b> 🍡 La Glotona</li><li><b>Tetsu Hagane</b> 🛡️ La Muralla</li></ul><p>Desbloquéalas con <b>herraduras de oro</b>.</p>`},
+  {id:'n2',date:'30 nov. 2026',ic:'tetsu',title:'¡8 pistas nuevas!',body:`<p>Elige entre 8 pistas en 4 niveles: Prado, Playa, Otoño, Desierto, Nieve, Noche, Doble Pista y Templo. Gana en cada dificultad para conseguir sus <b>medallas</b>.</p>`},
+  {id:'n1',date:'30 nov. 2026',ic:'mochi',title:'¡Bienvenida a Derby Defense!',body:`<p>¡Gracias por jugar! Coloca a tus Umas junto a la pista y no dejes que las zanahorias lleguen a la meta. 🥕</p>
+    <p>Aquí tienes un regalo de bienvenida para empezar.</p>`,gift:{coins:100}}
+];
+const CODES={DERBY2026:{coins:100,txt:'100 herraduras de oro'},CARRERA:{exp:300,txt:'300 EXP para cada Uma'},GALOPE:{coins:250,txt:'250 herraduras de oro'}};
+function mailState(){const m=lsGet('dd_mail')||{};m.read=m.read||[];m.claimed=m.claimed||[];m.hidden=m.hidden||[];m.codes=m.codes||[];return m;}
+function mailUnread(){const m=mailState();return NEWS.filter(n=>!m.hidden.includes(n.id)&&(!m.read.includes(n.id)||(n.gift&&!m.claimed.includes(n.id)))).length;}
+function updateMailBadge(){const n=mailUnread();const b=$('mailBadge');b.textContent=n>9?'9+':n;b.style.display=n?'':'none';}
+function giveReward(g){const p=getProf();if(g.coins)p.coins+=g.coins;if(g.exp)for(const k of KINDS)p.uxp[k]+=g.exp;setProf(p);}
+function buildMail(){
+  const m=mailState();const list=NEWS.filter(n=>!m.hidden.includes(n.id));
+  $('mailView').style.display='none';$('mailList').style.display='';
+  $('mailList').innerHTML=list.length?list.map(n=>{const un=!m.read.includes(n.id);
+    return `<div class="mrow${un?' new':''}"><small>${n.date}</small><canvas width="44" height="44" data-k="${n.ic}"></canvas><span>${n.title}${un?' <i class="nw">NUEVO</i>':''}${n.gift&&!m.claimed.includes(n.id)?' 🎁':''}</span><button class="mopen" data-id="${n.id}">ABRIR</button></div>`;}).join('')
+    :'<div class="mempty">No tienes mensajes. 📭</div>';
+  $('mailList').querySelectorAll('canvas').forEach(c=>drawAvatar(c,c.dataset.k,1.5));
+  $('mailList').querySelectorAll('.mopen').forEach(b=>b.onclick=()=>{sfx('click');openMail(b.dataset.id);});
+  $('codeMsg').textContent='';updateMailBadge();
+}
+function openMail(id){
+  const n=NEWS.find(x=>x.id===id);const m=mailState();if(!m.read.includes(id)){m.read.push(id);lsSet('dd_mail',m);}
+  const can=n.gift&&!m.claimed.includes(id);
+  let h=`<div class="mvh"><canvas width="56" height="56" id="mvIc"></canvas><div><small>${n.date}</small><b>${n.title}</b></div></div><div class="mvb">${n.body}</div>`;
+  if(n.gift)h+=can?`<button class="mclaim" id="mClaim">🎁 RECLAMAR ${n.gift.coins?n.gift.coins+' HERRADURAS':''}${n.gift.exp?n.gift.exp+' EXP':''}</button>`:'<div class="mdone">✔ Regalo reclamado</div>';
+  h+='<button class="bbk" id="mvBack">◀ MENSAJES</button>';
+  $('mailView').innerHTML=h;$('mailList').style.display='none';$('mailView').style.display='';
+  drawAvatar($('mvIc'),n.ic,1.8);
+  if($('mClaim'))$('mClaim').onclick=()=>{const s=mailState();if(s.claimed.includes(id))return;s.claimed.push(id);lsSet('dd_mail',s);giveReward(n.gift);sfx('coins');openMail(id);refreshHub();};
+  $('mvBack').onclick=()=>{sfx('click');buildMail();};
+  updateMailBadge();
+}
+$('codeOk').onclick=()=>{
+  const c=($('codeIn').value||'').trim().toUpperCase().replace(/\s+/g,'');const m=mailState();const r=CODES[c];
+  if(!c)return;
+  if(!r){$('codeMsg').textContent='❌ Ese código no existe';sfx('leak');return;}
+  if(m.codes.includes(c)){$('codeMsg').textContent='⚠ Ya canjeaste este código';return;}
+  m.codes.push(c);lsSet('dd_mail',m);giveReward(r);sfx('coins');$('codeIn').value='';$('codeMsg').textContent='✔ ¡Recibiste '+r.txt+'!';refreshHub();
+};
+$('codeIn').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')$('codeOk').click();};
+$('mailDel').onclick=()=>{const m=mailState();for(const n of NEWS)if(m.read.includes(n.id)&&(!n.gift||m.claimed.includes(n.id))&&!m.hidden.includes(n.id))m.hidden.push(n.id);lsSet('dd_mail',m);sfx('sell');buildMail();};
+$('hubMail').onclick=()=>{sfx('click');buildMail();menuScreen('mMail');};
+$('mailBack').onclick=()=>{sfx('click');showMenu();};
 $('heroBack').onclick=()=>{sfx('click');showMenu();};
 // ---- colección de Umas (EXP y desbloqueos) ----
 const UCAT={kaze:['🏃','VELOCIDAD'],luna:['🎯','ALCANCE'],hana:['💥','AREA'],stella:['🎤','APOYO']};
