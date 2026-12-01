@@ -862,8 +862,41 @@ const HERO={
       [14,'Pone trampas aún más seguido',s=>{s.trapEvery=4}],[15,'Sus pisotones alcanzan aéreos',s=>{s.antiAir=true}],[16,'Trampas: +1 daño',s=>{s.trapDmg+=1}],
       [17,'+2 daño',s=>{s.dmg+=2}],[18,'Pisa un 20% más rápido',s=>{s.rate*=0.8}],[19,'Trampas: +8 usos',s=>{s.trapHits+=8}],[20,'Trampas +2 daño y +2 daño',s=>{s.trapDmg+=2;s.dmg+=2}]]}
 };
+Object.assign(HERO,{
+  kuro:{name:'Kuro Yozora',title:'La Sombra',ic:'🌙',price:400,cost:650,
+    desc:'Francotiradora nocturna de alcance enorme. Ve a los camuflados desde el principio y sus disparos pueden ser críticos.',
+    hair:'#2b2b3a',eye:'#ffd54f',acc:'#ffd54f',race:['#311b92','#ede7f6','#ffd54f'],
+    base:{range:290,rate:1.3,dmg:4,pierce:2,type:'phys',proj:'shadow',pspeed:1400,multi:1,camo:true,antiAir:true},
+    abil:['kuro1','kuro2'],
+    lv:[[1,'Ve camuflados y alcanza aéreos',null],[2,'+1 daño',s=>{s.dmg+=1}],[3,'🌑 Habilidad: Eclipse',null],[4,'Dispara un 15% más rápido',s=>{s.rate*=0.85}],
+      [5,'Críticos: 15% de hacer el triple de daño',s=>{s.crit=0.15}],[6,'Balas de sombra: dañan conos y vallas',s=>{s.armorPierce=true}],[7,'+40 de alcance',s=>{s.range+=40}],
+      [8,'+2 daño',s=>{s.dmg+=2}],[9,'Críticos más seguidos (25%)',s=>{s.crit=0.25}],[10,'🌕 Habilidad: Luna llena',null],
+      [11,'Dispara un 20% más rápido',s=>{s.rate*=0.8}],[12,'+3 daño',s=>{s.dmg+=3}],[13,'Atraviesa a 2 enemigos más',s=>{s.pierce+=2}],
+      [14,'Críticos de x4 daño',s=>{s.critMul=4}],[15,'Dispara un 20% más rápido',s=>{s.rate*=0.8}],[16,'+5 daño',s=>{s.dmg+=5}],
+      [17,'Doble daño a jefes',s=>{s.bossMult=2}],[18,'Críticos muy seguidos (35%)',s=>{s.crit=0.35}],[19,'+8 daño',s=>{s.dmg+=8}],[20,'Mucho más rápida y críticos de x5',s=>{s.rate*=0.7;s.critMul=5}]]},
+  sora:{name:'Sora Hibari',title:'La Alondra',ic:'🪽',price:450,cost:580,
+    desc:'Vuela por encima de la pista lanzando plumas. Especialista contra enemigos aéreos: el helicóptero le tiene miedo.',
+    hair:'#81d4fa',eye:'#1565c0',acc:'#ffffff',race:['#0288d1','#ffffff','#ffe082'],
+    base:{range:170,rate:0.7,dmg:1,pierce:2,type:'phys',proj:'feather',pspeed:820,multi:2,antiAir:true,airMult:3},
+    abil:['sora1','sora2'],
+    lv:[[1,'Lanza 2 plumas; triple daño a los aéreos',null],[2,'+1 perforación',s=>{s.pierce+=1}],[3,'🦅 Habilidad: Picada',null],[4,'Lanza un 15% más rápido',s=>{s.rate*=0.85}],
+      [5,'Lanza 3 plumas',s=>{s.multi=3}],[6,'+1 daño',s=>{s.dmg+=1}],[7,'Ve enemigos camuflados',s=>{s.camo=true}],[8,'+30 de alcance',s=>{s.range+=30}],
+      [9,'Plumas de acero: dañan conos y vallas',s=>{s.armorPierce=true}],[10,'🌬️ Habilidad: Viento a favor',null],[11,'Lanza 4 plumas',s=>{s.multi=4}],
+      [12,'+1 daño',s=>{s.dmg+=1}],[13,'x5 daño a los aéreos',s=>{s.airMult=5}],[14,'Lanza un 20% más rápido',s=>{s.rate*=0.8}],[15,'+3 perforación',s=>{s.pierce+=3}],
+      [16,'+2 daño',s=>{s.dmg+=2}],[17,'Lanza 6 plumas',s=>{s.multi=6}],[18,'Lanza un 20% más rápido',s=>{s.rate*=0.8}],[19,'+3 daño',s=>{s.dmg+=3}],[20,'x8 a los aéreos y +3 daño',s=>{s.airMult=8;s.dmg+=3}]]},
+  hime:{name:'Hime Sakura',title:'La Princesa',ic:'🌸',price:500,cost:620,
+    desc:'Su magia de pétalos daña y frena a todos los enemigos a su alrededor, y te devuelve vidas al terminar cada oleada.',
+    hair:'#e1bee7',eye:'#ad1457',acc:'#f48fb1',race:['#c2185b','#fce4ec','#ffd54f'],
+    base:{range:140,rate:1.3,dmg:1,pierce:99,type:'magic',proj:'petals',multi:1,slow:0.75},
+    abil:['hime1','hime2'],
+    lv:[[1,'Pétalos mágicos en área que frenan',null],[2,'+1 daño',s=>{s.dmg+=1}],[3,'🌸 Habilidad: Lluvia de sakura',null],[4,'Pétalos un 15% más rápidos',s=>{s.rate*=0.85}],
+      [5,'Recupera 2 vidas por oleada',s=>{s.heal=2}],[6,'+20 de alcance',s=>{s.range+=20}],[7,'Frena más (40%)',s=>{s.slow=0.6}],[8,'Ve enemigos camuflados',s=>{s.camo=true}],
+      [9,'+1 daño',s=>{s.dmg+=1}],[10,'💮 Habilidad: Floración',null],[11,'Alcanza enemigos aéreos',s=>{s.antiAir=true}],[12,'Recupera 4 vidas por oleada',s=>{s.heal=4}],
+      [13,'+2 daño',s=>{s.dmg+=2}],[14,'Pétalos un 20% más rápidos',s=>{s.rate*=0.8}],[15,'+25 de alcance',s=>{s.range+=25}],[16,'Frena muchísimo (50%)',s=>{s.slow=0.5}],
+      [17,'+3 daño',s=>{s.dmg+=3}],[18,'Recupera 6 vidas por oleada',s=>{s.heal=6}],[19,'Pétalos un 20% más rápidos',s=>{s.rate*=0.8}],[20,'+5 daño y 10 vidas por oleada',s=>{s.dmg+=5;s.heal=10}]]}
+});
 const HERO_IDS=Object.keys(HERO);
-const HERO_SOON=[{name:'Kuro Yozora',title:'La Sombra'},{name:'Sora Hibari',title:'La Alondra'},{name:'Hime Sakura',title:'La Princesa'}];
+const HERO_SOON=[];
 for(const id of HERO_IDS){const h=HERO[id];
   TOWERS[id]={hero:true,name:h.name,role:'Heroína · '+h.title,desc:h.desc,cost:h.cost,hair:h.hair,eye:h.eye,acc:h.acc,accType:'hero',race:h.race,base:h.base,paths:[]};}
 function heroStats(id,l){const h=HERO[id];const s=Object.assign({},h.base);for(const[lv,,fn]of h.lv)if(lv<=l&&fn)fn(s);return s;}
@@ -972,6 +1005,25 @@ Object.assign(ABIL,{
   tetsu2:{n:'Pisotón de hierro',ic:'💢',cd:50,d:'gran daño y aturde a los enemigos cercanos',run:t=>{
     const r=220;let n=0;for(const e of alive())if(dist(e.x,e.y,t.x,t.y)<=r){hurt(e,40+t.hl*4,ABSRC);stunE(e,2);n++;}
     addRing(t.x,t.y,r,0.6,'#8d6e63',0);addRing(t.x,t.y,r*0.6,0.45,'#bcaaa4',0);burst(t.x,t.y,'#8d6e63',30,0.6);S.shake=0.5;sfx('quake');return n>0;}}
+});
+Object.assign(ABIL,{
+  kuro1:{n:'Eclipse',ic:'🌑',cd:45,d:'oscurece el cielo: todos los enemigos van a la mitad de velocidad 5 s',run:t=>{
+    const l=alive();if(!l.length)return false;for(const e of l){e.slowT=5;e.slowF=0.5;}
+    addRing(t.x,t.y,1000,1,'#311b92',0.5);for(let i=0;i<10;i++)addText(rnd(60,W-60),rnd(60,H-60),'☾','#b39ddb',20,1.4,3);S.shake=0.3;sfx('morph');return true;}},
+  kuro2:{n:'Luna llena',ic:'🌕',cd:60,d:'un disparo enorme al enemigo más fuerte del mapa',run:t=>smite(t,500+t.hl*60,'#ffd54f')},
+  sora1:{n:'Picada',ic:'🦅',cd:40,d:'cae en picada sobre el enemigo más fuerte con daño en área (x3 a aéreos)',run:t=>{
+    let best=null,bv=-1;for(const e of alive()){const v=(e.def.boss?1e6:0)+e.hp;if(v>bv){bv=v;best=e;}}if(!best)return false;
+    const dm=80+t.hl*8;for(const e of alive())if(dist(e.x,e.y,best.x,best.y)<=90+e.def.r)hurt(e,e.def.air?dm*3:dm,ABSRC);
+    addBolt(t.x,t.y,2,best.x,best.y,1);addRing(best.x,best.y,90,0.5,'#81d4fa',0.6);burst(best.x,best.y,'#ffffff',30,2);sfx('wind');return true;}},
+  sora2:{n:'Viento a favor',ic:'🌬️',cd:60,d:'todas tus Umas atacan mucho más rápido durante 10 s',run:t=>{
+    for(const o of S.towers){o.frenzyT=10;o.frenzyF=Math.min(o.frenzyT>0&&o.frenzyF?o.frenzyF:1,0.6);burst(o.x,o.y,'#e1f5fe',8,1.6);}
+    addText(480,300,'¡VIENTO A FAVOR!','#81d4fa',24,1.6,3);sfx('wind');return true;}},
+  hime1:{n:'Lluvia de sakura',ic:'🌸',cd:45,d:'pétalos por todo el mapa: dañan y frenan a todos los enemigos',run:t=>{
+    const l=alive();if(!l.length)return false;const dm=20+t.hl*3;for(const e of l){hurt(e,dm,ABSRC);if(!e.dead){e.slowT=4;e.slowF=0.5;}}
+    for(let i=0;i<16;i++)addText(rnd(40,W-40),rnd(50,H-40),'✿','#f48fb1',20,1.5,3);addRing(t.x,t.y,900,0.9,'#f8bbd0',0.6);sfx('concert');return true;}},
+  hime2:{n:'Floración',ic:'💮',cd:70,d:'recupera vidas y despierta a todas tus Umas aturdidas o cegadas',run:t=>{
+    const h=15+t.hl;S.lives+=h;for(const o of S.towers){o.stunT=0;o.blindT=0;burst(o.x,o.y,'#f8bbd0',6,1.5);}
+    addText(t.x,t.y,'+'+h+' ❤','#ff80ab',22,1.8,5);sfx('upgrade');return true;}}
 });
 
 function useAbility(id){
@@ -1177,7 +1229,7 @@ function musicStep(th,i,t){
 }
 function sfx(k){
   const c=AU.ctx;if(!c||!AU.sfx||c.state!=='running')return;
-  const now=c.currentTime,gap={pop:.035,dart:.07,bullet:.07,shoe:.08,pulse:.1,clank:.08,bolt:.07,dango:.08,stomp:.1}[k]||.05;
+  const now=c.currentTime,gap={pop:.035,dart:.07,bullet:.07,shoe:.08,pulse:.1,clank:.08,bolt:.07,dango:.08,stomp:.1,shadow:.07,feather:.08,petals:.1}[k]||.05;
   if(now-(AU.last[k]||-9)<gap)return;AU.last[k]=now;const T=now;
   switch(k){
     case 'dart':tone(1400,.05,'square',.04,T,700);break;
@@ -1205,6 +1257,9 @@ function sfx(k){
     case 'coins':for(let j=0;j<6;j++)tone(1568+j*120,.08,'square',.04,T+j*.06);break;
     case 'bolt':tone(2200,.07,'sawtooth',.025,T,500);noise(.04,.05,T,'highpass',4000);break;
     case 'dango':tone(500,.07,'sine',.08,T,900);break;
+    case 'shadow':tone(420,.12,'sawtooth',.04,T,140);tone(1600,.05,'sine',.03,T);break;
+    case 'feather':tone(1800,.05,'triangle',.04,T,2600);noise(.05,.03,T,'highpass',5000);break;
+    case 'petals':[1047,1319,1568].forEach((f,j)=>tone(f,.2,'triangle',.04,T+j*.05));break;
     case 'stomp':tone(110,.18,'sine',.25,T,40);noise(.12,.12,T,'lowpass',500);break;
     case 'click':tone(880,.04,'square',.03,T);break;
     case 'gate':[0,.35].forEach(d=>tone(880,.18,'square',.06,T+d));tone(1760,.45,'square',.07,T+.7);break;
@@ -1296,6 +1351,7 @@ function endWave(){
   let bonus=150+S.wave*15;
   for(const t of S.towers)bonus+=t.s.income||0;
   if(S.gm.budget)bonus=Math.round(bonus*0.5);
+  if(!S.gm.life1)for(const t of S.towers)if(t.s.heal){S.lives+=t.s.heal;addText(t.x,t.y,'+'+t.s.heal+' ❤','#ff80ab',14,1.4,4);}
   for(const t of S.towers)if(t.hero){t.xp+=40+S.wave*10;heroLevelCheck(t);}else S.xp[t.kind]=(S.xp[t.kind]||0)+8+S.wave*2;
   S.st.waves++;S.pxp+=20+S.wave*2;
   S.money+=bonus;if(S.money>=10000)S.flags.rich=true;flushXp();
@@ -1395,8 +1451,8 @@ function updateTower(t,dt){
   const range=t.hawkT>0?2000:s.range*(t.blindT>0&&!t.cleansed?0.55:1);
   const canCamo=s.camo||t.camoGift;
   const cd=s.rate*t.rateMul*(t.gloomed?1.6:1)*(t.frenzyT>0?t.frenzyF:1)*(S.ovT>0?0.5:1);
-  const src={type:s.type,ap:s.armorPierce,bossMult:s.bossMult||1,k:t.kind,t};
-  if(s.proj==='pulse'||s.proj==='stomp'){
+  const src={type:s.type,ap:s.armorPierce,bossMult:s.bossMult||1,airMult:s.airMult||1,k:t.kind,t};
+  if(s.proj==='pulse'||s.proj==='stomp'||s.proj==='petals'){
     const hits=S.enemies.filter(e=>canHit(t,e,range,canCamo));
     if(!hits.length)return;
     for(const e of hits){
@@ -1406,6 +1462,7 @@ function updateTower(t,dt){
       if(s.stun&&!e.dead)stunE(e,s.stun);
     }
     if(s.proj==='stomp'){addRing(t.x,t.y,range,0.35,'#a1887f',0);burst(t.x,t.y,'#bcaaa4',8,0.3);sfx('stomp');}
+    else if(s.proj==='petals'){addRing(t.x,t.y,range,0.5,'#f8bbd0',0.8);burst(t.x,t.y,'#f48fb1',6,1.4);addText(t.x+rnd(-16,16),t.y,'✿','#f48fb1',16,0.9,2.6);sfx('petals');}
     else{addRing(t.x,t.y,range,0.5,0xff80dc,0.9);sfx('pulse');
     for(let i=0;i<2;i++)addText(t.x+rnd(-14,14),t.y,'♪','#ff80c0',18,0.9,2.6);}
     t.cool=cd;t.anim=0.25;return;
@@ -1417,9 +1474,10 @@ function updateTower(t,dt){
   const pp=posAt(tg.d+mv,tg.pi);
   const ang=Math.atan2(pp.y-t.y,pp.x-t.x);
   t.ang=ang;
+  let cdm=s.dmg+t.dmgAdd;if(s.crit&&Math.random()<s.crit){cdm*=s.critMul||3;addText(t.x,t.y-24,'¡CRÍTICO!','#ffd54f',13,0.8,5);}
   for(let k=0;k<s.multi;k++){
     const a=ang+(k-(s.multi-1)/2)*0.14;
-    S.projs.push({x:t.x,y:t.y,vx:Math.cos(a)*s.pspeed,vy:Math.sin(a)*s.pspeed,dmg:s.dmg+t.dmgAdd,pierce:s.pierce,src,
+    S.projs.push({x:t.x,y:t.y,vx:Math.cos(a)*s.pspeed,vy:Math.sin(a)*s.pspeed,dmg:cdm,pierce:s.pierce,src,
       splash:s.splash||0,stun:s.stun||0,air:!!s.antiAir,kind:s.proj,bounce:!!s.bounce,hit:new Set(),life:1.6,r:s.big?9:(s.proj==='shoe'?8:5),big:!!s.big,dead:false,obj:null,h:1.25});
   }
   burst(t.x,t.y,TOWERS[t.kind].race[0],3,1.3);sfx(s.proj);t.cool=cd;t.anim=0.2;
@@ -1435,6 +1493,7 @@ function hurt(e,amt,src){
   }
   if(e.def.armored&&src.type==='phys'&&!src.ap){if(e.clinkT<=0){sfx('clank');addText(e.x,e.y,'¡clank!','#cfd8dc',12,1,1.6);e.clinkT=0.5;}return;}
   if(e.def.boss)amt*=src.bossMult||1;
+  if(e.def.air&&src.airMult)amt*=src.airMult;
   if(src.k){const real=Math.min(amt,Math.max(0,e.hp));S.st.dmg+=real;S.xp[src.k]=(S.xp[src.k]||0)+real;if(src.t)src.t.dd=(src.t.dd||0)+real;}
   e.hp-=amt;
   if(e.def.shell&&!e.shellBroken&&e.hp<=e.maxHp*0.75){
@@ -1672,6 +1731,8 @@ function umaGrid(kind,lvl,atk){
   if(kind==='hana'){gell(g,22,13,3,5,'H');gell(g,23.4,19,2,4,'H');}
   if(kind==='mochi'){gell(g,3,10,3,3,'H');gell(g,23,10,3,3,'H');}
   if(kind==='tetsu'){grect(g,4,11,3,16,'H');grect(g,20,11,3,16,'H');}
+  if(kind==='kuro'){grect(g,4,11,3,18,'H');grect(g,20,11,3,18,'H');grect(g,7,22,13,3,'H');}
+  if(kind==='hime'){gell(g,3.5,17,3,9,'H');gell(g,22.5,17,3,9,'H');gell(g,4,25,2.5,3,'H');gell(g,22,25,2.5,3,'H');}
   if(o.kind===3)grect(g,9,20,9,9,'C');                       // capa
   grect(g,10,26,2,4,'S');grect(g,15,26,2,4,'S');              // piernas
   grect(g,10,28,2,2,'W');grect(g,15,28,2,2,'W');              // calcetines
@@ -1699,6 +1760,8 @@ function umaGrid(kind,lvl,atk){
   if(kind==='kaze'){gtri(g,3,10,6,10,4,17,'H');gtri(g,20,10,23,10,22,17,'H');gtri(g,12,4,15,4,15,1,'H');}
   if(kind==='stella'){grect(g,2,9,2,1,'Q');grect(g,23,9,2,1,'Q');}
   if(kind==='hana'){grect(g,21,9,2,2,'Q');}
+  if(kind==='sora'){gtri(g,3,10,6,10,5,15,'H');gtri(g,20,10,23,10,21,15,'H');gtri(g,13,4,16,4,17,0,'H');gtri(g,9,4,12,4,8,1,'H');}
+  if(kind==='kuro'){grect(g,5,9,3,4,'H');grect(g,18,9,3,4,'H');}
   if(kind==='aoi'){gtri(g,3,10,6,10,4,16,'H');gtri(g,20,10,23,10,22,16,'H');gtri(g,10,4,13,4,13,0,'H');}
   // cara
   for(const ex of[9,16]){gset(g,ex,12,'k');gset(g,ex+1,12,'k');gset(g,ex,13,'w');gset(g,ex+1,13,'E');gset(g,ex,14,'E');gset(g,ex+1,14,'E');}
@@ -1712,6 +1775,9 @@ function umaGrid(kind,lvl,atk){
     if(kind==='stella')gstamp(g,7,5,['.Y.','YYY','.Y.']);
     if(kind==='aoi')gstamp(g,17,3,['..Y','.YY','YY.','Y..']);
     if(kind==='mochi')gstamp(g,6,3,['F','V','F']);
+    if(kind==='kuro')gstamp(g,17,3,['.YY','Y..','Y..','.YY']);
+    if(kind==='sora'){gstamp(g,3,6,['Y.','YY','YY','.Y']);gstamp(g,21,6,['.Y','YY','YY','Y.']);}
+    if(kind==='hime')gstamp(g,9,1,['.F.F.F.','FFVFVFF','.FFFFF.']);
     if(kind==='tetsu')grect(g,6,7,15,1,'Y');
   }
   if(lvl>=4)gstamp(g,10,0,['Z..Z..Z','ZZZZZZZ','ZGZZZGZ']);
@@ -1892,6 +1958,8 @@ const bulletSpr=()=>spr('bullet',()=>renderGrid(fromStr(['LLLW']),{L:'=#90caf9',
 const boltSpr=()=>spr('bolt',()=>renderGrid(fromStr(['..YW','.YY.','YYYY','.YY.','WY..']),{Y:'=#fff176',W:'=#ffffff'}));
 const dangoSpr=()=>spr('dango',()=>renderGrid(fromStr(['PPWWGGS','PPWWGG.']),{P:'#f48fb1',W:'#fff8e1',G:'#aed581',S:'=#8d6e63'}));
 const trapSpr=b=>spr('trap'+b,()=>renderGrid(fromStr(b?['.m...m...m.','mMm.mMm.mMm','MMMmMMMmMMM']:['.m...m.','mMm.mMm','MMMmMMM']),{M:'#90a4ae',m:'=#eceff1'}));
+const shadowBulSpr=()=>spr('shadowb',()=>renderGrid(fromStr(['.PP.','PPPY','.PP.']),{P:'=#7e57c2',Y:'=#ffd54f'}));
+const featherSpr=()=>spr('feather',()=>renderGrid(fromStr(['...WW','..WWb','.WWb.','WWb..','b....']),{W:'=#ffffff',b:'=#4fc3f7'}));
 const shoeSpr=f=>spr('shoe'+f,()=>{let g=fromStr(['o...o','o...o','oo.oo','.ooo.']);for(let i=0;i<f;i++)g=rot90(g);return renderGrid(g,{o:'=#ffb74d'});});
 
 // =================== ESCENARIO ===================
@@ -2141,7 +2209,7 @@ function drawProp(c,p){
 }
 function drawProj(c,p,T){
   const x=p.x/2,y=p.y/2-6;
-  let s;if(p.kind==='dart')s=dartSpr(p.big);else if(p.kind==='bullet')s=bulletSpr();else if(p.kind==='bolt')s=boltSpr();else if(p.kind==='dango')s=dangoSpr();else s=shoeSpr(Math.floor(T*12)%4);
+  let s;if(p.kind==='dart')s=dartSpr(p.big);else if(p.kind==='bullet')s=bulletSpr();else if(p.kind==='bolt')s=boltSpr();else if(p.kind==='dango')s=dangoSpr();else if(p.kind==='shadow')s=shadowBulSpr();else if(p.kind==='feather')s=featherSpr();else s=shoeSpr(Math.floor(T*12)%4);
   c.save();c.translate(Math.round(x),Math.round(y));
   if(p.kind!=='shoe')c.rotate(Math.round(Math.atan2(p.vy,p.vx)/(Math.PI/4))*(Math.PI/4));
   c.drawImage(s,-Math.floor(s.width/2),-Math.floor(s.height/2));c.restore();
@@ -2516,6 +2584,10 @@ $('hubMus').onclick=()=>{audioToggle('music');refreshHub();};
 /* ================= BUZÓN (noticias de actualizaciones) ================= */
 // Para avisar de una actualización nueva: añade un mensaje AL PRINCIPIO de esta lista con un id nuevo.
 const NEWS=[
+  {id:'n15',date:'1 dic. 2026',ic:'kuro',title:'¡3 heroínas nuevas!',body:`<p>Por fin llegan las heroínas que decían «PRONTO»:</p>
+    <ul><li><b>Kuro Yozora</b> 🌙 La Sombra: francotiradora con <b>disparos críticos</b> que ve camuflados.</li>
+    <li><b>Sora Hibari</b> 🪽 La Alondra: plumas con <b>daño extra a los aéreos</b>.</li>
+    <li><b>Hime Sakura</b> 🌸 La Princesa: pétalos que frenan y <b>te devuelven vidas</b>.</li></ul><p>Desbloquéalas con quilates en <b>Heroínas</b>. Aquí tienes un regalo para ayudarte.</p>`,gift:{coins:100}},
   {id:'n14',date:'1 dic. 2026',ic:'tetsu',title:'¡Modos especiales!',body:`<p>Después de elegir la dificultad ahora puedes elegir un <b>modo</b>:</p>
     <ul><li>💖 Una sola vida · 🚫 Sin vender · 👹 Jefes dobles</li><li>💸 Presupuesto · ⚡ Estampida</li><li>🏆 <b>Maestría</b>: ¡el reto final!</li></ul><p>Dan <b>más quilates</b> y tienen sus propias medallas ⭐ y logros.</p>`},
   {id:'n13',date:'1 dic. 2026',ic:'stella',title:'¡Juega en celular y tablet!',body:`<p>El juego ahora se adapta a <b>cualquier pantalla</b>: PC, laptop, tablet y celular, en horizontal o vertical. 📱💻</p>
@@ -2674,7 +2746,7 @@ const ACH=[
   {id:'m2',ic:'🏅',n:'Coleccionista de medallas',d:'Consigue 12 medallas de pista',t:12,v:()=>medalCount(),r:150},
   {id:'m3',ic:'🌟',n:'Medallista total',d:'Consigue las 24 medallas',t:24,v:()=>medalCount(),r:400},
   {id:'h1',ic:'🦸',n:'Heroína legendaria',d:'Lleva una heroína al nivel 20',t:1,v:p=>fl(p,'hero20'),r:150},
-  {id:'h2',ic:'⭐',n:'Equipo completo',d:'Desbloquea las 3 heroínas',t:3,v:p=>p.owned.filter(h=>HERO[h]).length,r:100},
+  {id:'h2',ic:'⭐',n:'Equipo completo',d:'Desbloquea las 6 heroínas',t:6,v:p=>p.owned.filter(h=>HERO[h]).length,r:100},
   {id:'c1',ic:'🔓',n:'Maestra de la colección',d:'Desbloquea 12 mejoras en la Colección',t:12,v:p=>KINDS.reduce((a,k)=>a+p.unl[k].reduce((b,v)=>b+v-2,0),0),r:100},
   {id:'u4',ic:'👗',n:'Máximo poder',d:'Consigue una mejora de nivel 4 en una partida',t:1,v:p=>fl(p,'tier4'),r:60},
   {id:'l10',ic:'📈',n:'Entrenadora experta',d:'Alcanza el nivel de jugador 10',t:10,v:p=>plLevel(p.pxp).l,r:150},
