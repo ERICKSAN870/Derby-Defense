@@ -580,6 +580,34 @@
   @media(max-height:560px){.rb.sm{width:36px;height:36px;font-size:16px}#hubL{display:flex!important;flex-direction:column}}
   @media(max-width:560px){#hubProf .hxp{width:84px}#hubTR{transform:scale(.85);transform-origin:top right}#hubName{font-size:14px}}
   @media(max-width:560px){.setbox.tgrid{grid-template-columns:1fr}}
+  /* --- récords con amigas --- */
+  #menu.prof .frw{width:auto}
+  .fshare{display:flex;gap:8px;margin-bottom:8px}
+  .fshare .mclaim{display:block;flex:1;margin:0;font-size:16px;padding:9px 6px}
+  .fshare .fsh{background:linear-gradient(#ce93d8,#8e24aa);box-shadow:0 0 0 3px #4a148c;text-shadow:2px 2px 0 #4a148c}
+  .fadd{display:flex;gap:8px;margin-bottom:6px}
+  #fCode{flex:1;min-width:0;background:#1d2638;border:3px solid #0d1320;border-radius:8px;color:#fff;font:14px 'Segoe UI',sans-serif;padding:8px 10px;outline:none}
+  .fmsg{min-height:18px;font:13px 'Segoe UI',sans-serif;font-weight:bold;margin-bottom:6px;text-shadow:1px 1px 0 #1a4f7a;word-break:break-all}
+  .ftabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .ftab{display:flex;align-items:center;gap:4px;background:#2c547a;border:3px solid #1a3a5a;border-radius:10px;color:#fff;cursor:pointer;padding:4px 9px;font:13px 'Lilita One',sans-serif}
+  .ftab.on{background:linear-gradient(#ffe082,#ffb300);border-color:#fff;color:#5a3100;box-shadow:0 0 0 2px #a65c00}
+  .ftab span{font-size:16px}.ftab b{font-weight:normal}
+  .flist{background:#4a7fb0;border-radius:12px;box-shadow:inset 0 3px 0 #3a6a96;padding:8px;max-height:46vh;overflow:auto;margin-bottom:8px}
+  .frow{display:flex;align-items:center;gap:10px;background:#36435f;border:3px solid #1d2638;border-radius:10px;padding:6px 10px;margin-bottom:6px}
+  .frow.me{background:#4b5a2d;border-color:#ffd54f}
+  .fpos{width:30px;text-align:center;font:20px 'Lilita One',sans-serif}
+  .frow canvas{width:44px;height:44px;border-radius:50%;background:radial-gradient(#fff3cf,#d79a3a);border:3px solid #7a4f26;image-rendering:pixelated;flex:none}
+  .fnm{flex:1;min-width:0}.fnm b{display:block;font:18px 'Lilita One',sans-serif;font-weight:normal}
+  .fnm small{display:block;font:12px 'Lilita One',sans-serif;color:#fff59d}.fnm em{font:11px 'Segoe UI',sans-serif;color:#b3c7e6}
+  .fval{font:18px 'Lilita One',sans-serif;color:#6fe0ff;white-space:nowrap}
+  .fdel{background:none;border:none;cursor:pointer;font-size:16px;opacity:.7}
+  .fempty{text-align:center;padding:16px;font:14px 'Segoe UI',sans-serif;font-weight:600}
+  .fmap{overflow:auto}.fmap table{width:100%;border-collapse:collapse;font:13px 'Segoe UI',sans-serif}
+  .fmap th{font:14px 'Lilita One',sans-serif;font-weight:normal;padding:4px 6px;color:#fff59d}
+  .fmap td{background:#36435f;border:2px solid #1d2638;padding:4px 6px;text-align:center;white-space:nowrap}
+  .fmap td.fmn{text-align:left;font-weight:bold}.fmap td.ftop{background:#4b5a2d;color:#b9f6ca}
+  .fmap small{display:block;font-size:10px;color:#ffd54f}
+  @media(max-width:560px){.fshare{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -616,6 +644,7 @@
   <div id="hubBot">
     <button class="hb" id="colBtn"><span class="ci"><canvas id="hbUma" width="92" height="92"></canvas></span><b>UMAS</b><small id="colInfo" hidden></small></button>
     <button class="hb" id="heroBtn"><span class="ci"><canvas id="hbHero" width="92" height="92"></canvas></span><b>HEROÍNAS</b><small id="heroInfo" hidden></small></button>
+    <button class="hb" id="friendBtn"><span class="ci">👭</span><b>AMIGAS</b></button>
     <button class="hb play" id="newBtn"><span class="ci">▶</span><b>JUGAR</b></button>
     <button class="hb cont" id="contBtn"><span class="ci">⏩</span><b>CONTINUAR</b><small id="contInfo"></small></button>
   </div>
@@ -662,6 +691,16 @@
       <button class="hbtn" id="setProf"><span>🏅</span><b>Mi perfil y medallas</b><small>Estadísticas, títulos y medallas de pista</small></button>
     </div>
     <button id="setBack" class="bbk" style="margin-top:10px">◀ VOLVER</button>
+  </div></div>
+  <div id="mFriends" style="display:none"><div class="prof frw">
+    <div class="mtitle"><span>RÉCORDS CON AMIGAS</span></div>
+    <div class="fshare"><button id="fCopy" class="mclaim">📋 COPIAR MI CÓDIGO</button><button id="fShare" class="mclaim fsh">📤 COMPARTIR ENLACE</button></div>
+    <div class="fadd"><input id="fCode" placeholder="Pega aquí el código de tu amiga (DD1…)" spellcheck="false" autocomplete="off"><button id="fAdd" class="cok">AÑADIR</button></div>
+    <div id="fMsg" class="fmsg"></div>
+    <div id="fTabs" class="ftabs"></div>
+    <div id="fList" class="flist"></div>
+    <div class="evnote">Los récords no se actualizan solos: cuando tu amiga mejore, pídele que te mande su código o enlace otra vez.</div>
+    <button id="fBack" class="bbk">◀ VOLVER</button>
   </div></div>
   <div id="mAch" style="display:none"><div class="prof achw">
     <div class="mtitle"><span>LOGROS</span></div>
@@ -2772,8 +2811,8 @@ function showMenu(){
   menuScreen('mMain');$('menu').style.display='flex';
   if(!window.__dailyShown&&dailyView(getDaily()).next){window.__dailyShown=true;buildDaily();menuScreen('mDaily');}
 }
-function menuScreen(id){for(const k of['mMain','mSet','mEvent','mTutAsk','mMap','mDiff','mMode','mHero','mCol','mUma','mProf','mMail','mDaily','mAch'])$(k).style.display=k===id?'':'none';$('menu').classList.toggle('wide',id!=='mMain'&&id!=='mDiff');
-  $('menu').classList.toggle('sub',id!=='mMain');$('menu').classList.toggle('prof',['mProf','mMail','mDaily','mAch','mEvent','mSet'].includes(id));if(id==='mMain')refreshHub();setHub(true);}
+function menuScreen(id){for(const k of['mMain','mFriends','mSet','mEvent','mTutAsk','mMap','mDiff','mMode','mHero','mCol','mUma','mProf','mMail','mDaily','mAch'])$(k).style.display=k===id?'':'none';$('menu').classList.toggle('wide',id!=='mMain'&&id!=='mDiff');
+  $('menu').classList.toggle('sub',id!=='mMain');$('menu').classList.toggle('prof',['mProf','mMail','mDaily','mAch','mEvent','mSet','mFriends'].includes(id));if(id==='mMain')refreshHub();setHub(true);}
 let selMap='prado',mapTab=0;
 const pxUp=t=>t.toUpperCase().replace(/[ÁÉÍÓÚ]/g,c=>({Á:'A',É:'E',Í:'I',Ó:'O',Ú:'U'})[c]);
 function buildMaps(){
@@ -2914,6 +2953,10 @@ for(const id of['hubProf'])$(id).onclick=()=>{sfx('click');buildProfile();menuSc
 /* ================= BUZÓN (noticias de actualizaciones) ================= */
 // Para avisar de una actualización nueva: añade un mensaje AL PRINCIPIO de esta lista con un id nuevo.
 const NEWS=[
+  {id:'n23',date:'1 dic. 2026',ic:'kaze',title:'¡Récords con amigas!',body:`<p>Nuevo botón <b>👭 AMIGAS</b> en la pantalla principal:</p>
+    <ul><li>Pulsa <b>📤 COMPARTIR ENLACE</b> y mándaselo a tus amigas. Cuando lo abran, te añadirán automáticamente.</li>
+    <li>O copia tu <b>código</b> y pégalo en el chat; ellas lo pegan en «AÑADIR».</li>
+    <li>Comparad quién va primera en <b>nivel, victorias, modo libre, medallas, logros</b> y la ronda más alta de <b>cada pista</b>. 🏆</li></ul>`},
   {id:'n22',date:'1 dic. 2026',ic:'mochi',title:'¡Eventos semanales!',body:`<p>Pulsa el botón <b>📅</b> de la pantalla principal: <b>cada lunes</b> llega un evento nuevo con una pista y reglas especiales (solo ciertas Umas, todos los enemigos camuflados, sin heroína…).</p>
     <p>Gánalo para conseguir <b>quilates</b> y un <b>título exclusivo</b> que se muestra en tu perfil y en la pantalla principal. 🏅</p>`},
   {id:'n21',date:'1 dic. 2026',ic:'stella',title:'¡Música para cada pista!',body:`<p>Cada pista tiene ahora <b>su propia canción</b>, en versión tranquila entre rondas y con ritmo durante las carreras:</p>
@@ -3100,6 +3143,8 @@ const ACH=[
   {id:'fl60',ic:'🌌',n:'Leyenda infinita',d:'Llega a la ronda 60 en modo libre',t:60,v:p=>p.st.freeBest,r:400},
   {id:'ev1',ic:'📅',n:'Eventista',d:'Completa un evento semanal',t:1,v:p=>p.titles.length,r:150},
   {id:'ev4',ic:'🎪',n:'Leyenda de los eventos',d:'Completa 4 eventos semanales distintos',t:4,v:p=>p.titles.length,r:400},
+  {id:'fr1',ic:'👭',n:'Buena compañía',d:'Añade a una amiga en Récords con amigas',t:1,v:()=>getFriends().length,r:100},
+  {id:'fr5',ic:'🏇',n:'Club de carreras',d:'Ten 5 amigas añadidas',t:5,v:()=>getFriends().length,r:200},
   {id:'sp1',ic:'🎭',n:'Especialista',d:'Gana un modo especial',t:1,v:()=>modeWins(),r:100},
   {id:'sp2',ic:'🎖️',n:'Maestra absoluta',d:'Gana el modo Maestría',t:1,v:()=>modeWins('master'),r:400},
   {id:'r1',ic:'💰',n:'Ahorradora',d:'Termina una oleada con 10.000 monedas',t:1,v:p=>fl(p,'rich'),r:60}
@@ -3278,6 +3323,86 @@ $('setGuide').onclick=()=>{sfx('click');renderGuide();$('guide').style.display='
 $('setTut').onclick=()=>{sfx('click');startTutorial();};
 $('setProf').onclick=()=>{sfx('click');buildProfile();menuScreen('mProf');};
 $('setBack').onclick=()=>{sfx('click');showMenu();};
+/* ================= RÉCORDS CON AMIGAS (sin servidor: códigos para compartir) ================= */
+function b64e(str){return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function b64d(c){c=c.replace(/-/g,'+').replace(/_/g,'/');while(c.length%4)c+='=';return decodeURIComponent(escape(atob(c)));}
+function myFid(){const p=getProf();if(!p.fid){p.fid=Math.random().toString(36).slice(2,10);setProf(p);}return p.fid;}
+function mySummary(){
+  const p=getProf(),r=getRec();const mp={};
+  for(const m of MAPS){const x=r[m.id]||{};let best=0,fr=0,mask=0;Object.keys(DIFF).forEach((k,i)=>{const d=x[k];if(d){best=Math.max(best,Math.min(d.best,WAVES.length));fr=Math.max(fr,d.free||0);if(d.wins)mask|=1<<i;}});
+    if(best||fr||mask)mp[m.id]=[best,fr,mask];}
+  return{v:1,id:myFid(),n:p.name,a:p.av,t:p.title||'',l:plLevel(p.pxp).l,w:p.st.wins,g:p.st.games,fb:p.st.freeBest||0,k:p.st.kills,
+    m:medalCount(),ac:ACH.filter(a=>achDone(a,p)).length,ev:p.titles.length,mp,d:Date.now()};
+}
+function myCode(){return'DD1.'+b64e(JSON.stringify(mySummary()));}
+function readCode(c){
+  try{c=(c||'').trim();const i=c.indexOf('DD1.');if(i<0)return null;c=c.slice(i+4).split(/[\s&#]/)[0];
+    const o=JSON.parse(b64d(c));if(!o||o.v!==1||typeof o.n!=='string'||!o.id)return null;
+    o.n=o.n.slice(0,14);o.t=String(o.t||'').slice(0,40);if(!TOWERS[o.a])o.a='kaze';
+    for(const k of['l','w','g','fb','k','m','ac','ev','d'])o[k]=Math.max(0,+o[k]||0);o.mp=o.mp&&typeof o.mp==='object'?o.mp:{};return o;}catch(e){return null;}
+}
+function getFriends(){const f=lsGet('dd_friends');return Array.isArray(f)?f:[];}
+function addFriend(o){
+  if(!o)return 'bad';if(o.id===myFid())return 'self';
+  const f=getFriends();const i=f.findIndex(x=>x.id===o.id);
+  if(i>=0){f[i]=o;lsSet('dd_friends',f);return 'upd';}
+  if(f.length>=30)return 'full';f.push(o);lsSet('dd_friends',f);achCheck();return 'new';
+}
+const FCATS=[
+  {id:'score',ic:'🏆',n:'GENERAL',v:o=>o.l*10+o.w*20+o.m*30+o.fb*5+o.ac*15+o.ev*40,f:v=>v.toLocaleString('es')+' pts'},
+  {id:'l',ic:'⭐',n:'NIVEL',v:o=>o.l,f:v=>'Nivel '+v},
+  {id:'w',ic:'🥇',n:'VICTORIAS',v:o=>o.w,f:v=>v+' victorias'},
+  {id:'fb',ic:'♾️',n:'MODO LIBRE',v:o=>o.fb,f:v=>'Ronda '+v},
+  {id:'m',ic:'🏅',n:'MEDALLAS',v:o=>o.m,f:v=>v+' / 24'},
+  {id:'ac',ic:'🎖️',n:'LOGROS',v:o=>o.ac,f:v=>v+' / '+ACH.length},
+  {id:'maps',ic:'🗺️',n:'PISTAS'}
+];
+let fCat='score';
+const ago=t=>{const d=Math.floor((Date.now()-t)/86400000);return d<=0?'hoy':d===1?'ayer':'hace '+d+' días';};
+function buildFriends(msg){
+  const me=mySummary();me.me=true;const list=[me].concat(getFriends());
+  $('fMsg').textContent=msg||'';
+  $('fTabs').innerHTML=FCATS.map(c=>`<button class="ftab${c.id===fCat?' on':''}" data-c="${c.id}"><span>${c.ic}</span><b>${c.n}</b></button>`).join('');
+  $('fTabs').querySelectorAll('.ftab').forEach(b=>b.onclick=()=>{sfx('click');fCat=b.dataset.c;buildFriends();});
+  let h='';
+  if(fCat==='maps'){
+    h='<div class="fmap"><table><tr><th></th>'+list.map(o=>`<th>${o.me?'TÚ':o.n.replace(/</g,'')}</th>`).join('')+'</tr>';
+    for(const m of MAPS){h+=`<tr><td class="fmn">${m.name}</td>`;
+      const vals=list.map(o=>{const x=o.mp[m.id];return x?x[0]+(x[1]?x[1]*0.001:0):0;});const top=Math.max(...vals);
+      list.forEach((o,i)=>{const x=o.mp[m.id];const med=x?['F','N','D'].map((L,j)=>x[2]&(1<<j)?L:'').join(''):'';
+        h+=`<td class="${vals[i]===top&&top>0?'ftop':''}">${x?(x[0]+(x[1]?' · ♾️'+x[1]:'')+(med?'<small>'+med+'</small>':'')):'—'}</td>`;});
+      h+='</tr>';}
+    h+='</table></div>';
+  }else{
+    const c=FCATS.find(x=>x.id===fCat);const sorted=list.slice().sort((a,b)=>c.v(b)-c.v(a));
+    h=sorted.map((o,i)=>`<div class="frow${o.me?' me':''}"><span class="fpos">${['🥇','🥈','🥉'][i]||(i+1)}</span><canvas width="44" height="44" data-k="${o.a}"></canvas>
+      <div class="fnm"><b></b><small>${o.t?'🏅 ':''}</small><em>${o.me?'Tú':'Actualizado '+ago(o.d)}</em></div><span class="fval">${c.f(c.v(o))}</span>${o.me?'':`<button class="fdel" data-id="${o.id}" title="Quitar">🗑️</button>`}</div>`).join('');
+    if(list.length===1)h+='<div class="fempty">Aún no has añadido amigas. Comparte tu código o tu enlace y pídeles el suyo. 👭</div>';
+  }
+  $('fList').innerHTML=h;
+  if(fCat!=='maps'){const c=FCATS.find(x=>x.id===fCat);const sorted=list.slice().sort((a,b)=>c.v(b)-c.v(a));
+    $('fList').querySelectorAll('.frow').forEach((row,i)=>{const o=sorted[i];row.querySelector('.fnm b').textContent=o.n;row.querySelector('.fnm small').textContent=o.t?'🏅 '+o.t:'';});}
+  $('fList').querySelectorAll('canvas').forEach(cv=>drawAvatar(cv,cv.dataset.k,1.5));
+  $('fList').querySelectorAll('.fdel').forEach(b=>b.onclick=()=>{lsSet('dd_friends',getFriends().filter(x=>x.id!==b.dataset.id));sfx('sell');buildFriends('Amiga quitada.');});
+}
+function shareLink(){return location.origin+location.pathname+'?amiga='+myCode();}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}a.remove();return ok;}}
+$('fCopy').onclick=async()=>{sfx('click');const ok=await copyText(myCode());buildFriends(ok?'✔ Código copiado. Pégalo en WhatsApp, Discord…':'No se pudo copiar: '+myCode());};
+$('fShare').onclick=async()=>{sfx('click');const url=shareLink();
+  if(navigator.share){try{await navigator.share({title:'Derby Defense',text:'¡Compara tus récords conmigo en Derby Defense!',url});buildFriends('✔ Enlace compartido.');return;}catch(e){}}
+  const ok=await copyText(url);buildFriends(ok?'✔ Enlace copiado. Cuando tu amiga lo abra, te añadirá automáticamente.':'No se pudo copiar el enlace.');};
+$('fAdd').onclick=()=>{const o=readCode($('fCode').value);const r=addFriend(o);sfx(r==='new'||r==='upd'?'coins':'leak');
+  if(r==='new'||r==='upd')$('fCode').value='';
+  buildFriends({bad:'❌ Ese código no es válido.',self:'⚠ Ese es tu propio código.',full:'⚠ Ya tienes 30 amigas.',new:'✔ ¡'+(o&&o.n)+' añadida!',upd:'✔ Récords de '+(o&&o.n)+' actualizados.'}[r]);};
+$('fCode').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')$('fAdd').click();};
+$('friendBtn').onclick=()=>{sfx('click');buildFriends();menuScreen('mFriends');};
+$('fBack').onclick=()=>{sfx('click');showMenu();};
+// abrir el juego con ?amiga=CÓDIGO añade a esa amiga
+(function(){const q=new URLSearchParams(location.search).get('amiga');if(!q)return;
+  const o=readCode(q.startsWith('DD1.')?q:'DD1.'+q);const r=addFriend(o);
+  try{history.replaceState(null,'',location.pathname);}catch(e){}
+  if(r==='new'||r==='upd')setTimeout(()=>showToast('👭 <b>'+(r==='new'?'¡Nueva amiga!':'Récords actualizados:')+'</b> '+o.n.replace(/</g,'')),900);
+})();
 $('heroBack').onclick=()=>{sfx('click');showMenu();};
 // ---- colección de Umas (EXP y desbloqueos) ----
 const UCAT={kaze:['🏃','VELOCIDAD'],luna:['🎯','ALCANCE'],hana:['💥','AREA'],stella:['🎤','APOYO'],yuki:['💥','AREA'],mame:['🎤','APOYO'],rin:['🎯','ALCANCE'],kiri:['🏃','VELOCIDAD']};
