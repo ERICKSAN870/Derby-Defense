@@ -364,13 +364,17 @@
   .trash{margin-left:auto;width:46px;height:46px;border-radius:10px;background:linear-gradient(#ff7043,#e53935);border:3px solid #fff;box-shadow:0 0 0 3px #8e1b1b;font-size:22px;cursor:pointer}
   .cn{display:inline-block;width:13px;height:18px;background:var(--gem) center/contain no-repeat;border:none!important;border-radius:0!important;vertical-align:-3px;image-rendering:pixelated;font-style:normal}
   .pill .cn{width:17px;height:23px}
+  .mn,.xi{display:inline-block;width:1.05em;height:1.05em;background:var(--coin) center/contain no-repeat;image-rendering:pixelated;vertical-align:-0.17em;margin-right:2px;font-style:normal}
+  .xi{background-image:var(--shoe)}
+  .shopBtn .cost .mn{width:11px;height:11px;vertical-align:-1px}
+  #hudL .mn{width:14px;height:14px;vertical-align:-2px;margin-right:3px}
 </style>
 </head>
 <body>
 <div id="wrap">
   <div id="stage">
     <canvas id="game" width="960" height="640"></canvas>
-    <div id="hudL" class="hudTxt px"><span class="hl">❤ <b id="lives"></b></span><span class="mo">$<b id="money"></b></span></div>
+    <div id="hudL" class="hudTxt px"><span class="hl">❤ <b id="lives"></b></span><span class="mo"><i class="mn"></i><b id="money"></b></span></div>
     <div id="hudW" class="hudTxt px"><small id="diffTxt">RONDA</small><b id="wave"></b></div>
     <div id="hudR"><button id="pauseBtn" class="aBtn" title="Pausa (P / Esc)">⏸</button><button id="musBtn" class="aBtn" title="Música (M)">♪</button><button id="sfxBtn" class="aBtn" title="Efectos de sonido">🔊</button></div>
     <div id="abil"></div>
@@ -395,7 +399,7 @@
   <div class="hublogo"><h1 class="logo px">DERBY<br>DEFENSE</h1><p class="sub">¡Defiende el hipódromo con tus Umas!</p></div>
   <div id="hubProf" title="Ver tu perfil"><canvas id="hubAv" width="64" height="64"></canvas>
     <div class="hpi"><div class="hlrow"><div class="hstar"><b id="hubLvl">1</b></div><div class="hxp"><div id="hubXpF"></div><span id="hubXpT"></span></div></div><div id="hubName"></div></div></div>
-  <div id="hubTR"><div class="pill"><i class="cn"></i><b id="hubCoinTxt">0</b></div><div class="pill exp">✨ EXP <b id="hubExpTxt">0</b></div></div>
+  <div id="hubTR"><div class="pill"><i class="cn"></i><b id="hubCoinTxt">0</b></div><div class="pill exp"><i class="xi"></i> EXP <b id="hubExpTxt">0</b></div></div>
   <div id="hubL"><button class="rb" id="hubMail" title="Buzón">✉️<i id="mailBadge"></i></button><button class="rb" id="hubMed" title="Medallas y perfil">🏅</button><button class="rb" id="hubGuide" title="Guía de Umas">📖</button><button class="rb" id="hubMus" title="Música sí / no">🎵</button></div>
   <div id="hubBot">
     <button class="hb" id="colBtn"><span class="ci"><canvas id="hbUma" width="92" height="92"></canvas></span><b>UMAS</b><small id="colInfo" hidden></small></button>
@@ -440,7 +444,7 @@
   <div id="mUma" style="display:none">
     <div class="uban"><b id="ubanName" class="px"></b><span id="ubanRole"></span></div>
     <div class="uwrap">
-      <div class="uleft"><div class="hbig"><canvas id="ucv" width="120" height="140"></canvas></div><div class="coins">EXP <b id="uxpTxt"></b></div>
+      <div class="uleft"><div class="hbig"><canvas id="ucv" width="120" height="140"></canvas></div><div class="coins"><i class="xi"></i> EXP <b id="uxpTxt"></b></div>
         <div id="udesc" class="hdesc"></div><div class="hcost">Tus Umas ganan EXP con el daño que hacen en las partidas. Úsala para desbloquear sus mejoras de nivel 3 y 4.</div></div>
       <div id="upaths"></div>
     </div>
@@ -534,7 +538,7 @@ const MAPS=[
   {id:'noche',name:'Circuito Nocturno',tier:2,theme:'night',seed:2468,desc:'Carrera bajo las farolas: muy poco camino.',
     paths:[[[-40,560],[300,560],[300,330],[660,330],[660,110],[1000,110]]],
     tribune:{x1:370,x2:630,y1:400,y2:500},props:[['lamp',9],['tree',8],['bush',6]]},
-  {id:'doble',name:'Doble Pista',tier:3,theme:'grass',seed:5555,desc:'¡Dos caminos a la vez! Empiezas con +300$ extra.',money:300,
+  {id:'doble',name:'Doble Pista',tier:3,theme:'grass',seed:5555,desc:'¡Dos caminos a la vez! Empiezas con +300 monedas extra.',money:300,
     paths:[[[-40,110],[300,110],[360,170],[360,250],[600,250],[660,190],[660,110],[1000,110]],[[-40,530],[300,530],[360,470],[360,390],[600,390],[660,450],[660,530],[1000,530]]],
     props:[['tree',8],['bush',8]]},
   {id:'templo',name:'Templo de las Diosas',tier:3,theme:'temple',seed:1234,desc:'Suelo sagrado, camino corto y retorcido.',
@@ -602,7 +606,7 @@ const TOWERS={
         ['Recarga rápida',750,'Dispara un 40% más rápido.',s=>{s.rate*=0.6}],
         ['Ráfaga plateada',3000,'Dispara muchísimo más rápido.',s=>{s.rate*=0.35}]]},
       {name:'Estrategia',ups:[
-        ['Premio en metálico',400,'+60$ al terminar cada oleada.',s=>{s.income=(s.income||0)+60}],
+        ['Premio en metálico',400,'+60 monedas al terminar cada oleada.',s=>{s.income=(s.income||0)+60}],
         ['Bala aturdidora',650,'Aturde enemigos 0.6 s.',s=>{s.stun=0.6}],
         ['Metralla',1600,'Explota al impactar (área).',s=>{s.splash=55}],
         ['Lluvia de plata',3400,'Explosión enorme y +6 daño.',s=>{s.splash=90;s.dmg+=6}]]}
@@ -645,7 +649,7 @@ const TOWERS={
         ['Disipar',250,'Protege a aliadas de nubes, aturdir y flashes. x3 daño a nubes.',s=>{s.cleanse=true}],
         ['Ritmo lento',500,'Los pulsos ralentizan un 35%.',s=>{s.slow=0.65}],
         ['Mirada pura',900,'Ve camuflados y ralentiza un 50%.',s=>{s.camo=true;s.slow=0.5}],
-        ['Patrocinio',3000,'+300$ al terminar cada oleada.',s=>{s.income=(s.income||0)+300}]]}
+        ['Patrocinio',3000,'+300 monedas al terminar cada oleada.',s=>{s.income=(s.income||0)+300}]]}
     ]}
 };
 const KINDS=Object.keys(TOWERS);
@@ -668,12 +672,12 @@ const HERO={
     hair:'#f8bbd0',eye:'#8d6e63',acc:'#ff80ab',race:['#ec407a','#fff8e1','#aed581'],
     base:{range:125,rate:0.9,dmg:1,pierce:2,type:'phys',proj:'dango',pspeed:520,multi:1,income:30},
     abil:['mochi1','mochi2'],
-    lv:[[1,'Gana 30$ al final de cada oleada',null],[2,'+15$ por oleada',s=>{s.income+=15}],[3,'🍡 Habilidad: Hora del almuerzo',null],[4,'Lanza un 15% más rápido',s=>{s.rate*=0.85}],
-      [5,'+20 de alcance',s=>{s.range+=20}],[6,'Dangos explosivos (área)',s=>{s.splash=35}],[7,'+20$ por oleada',s=>{s.income+=20}],
+    lv:[[1,'Gana 30 monedas al final de cada oleada',null],[2,'+15 monedas por oleada',s=>{s.income+=15}],[3,'🍡 Habilidad: Hora del almuerzo',null],[4,'Lanza un 15% más rápido',s=>{s.rate*=0.85}],
+      [5,'+20 de alcance',s=>{s.range+=20}],[6,'Dangos explosivos (área)',s=>{s.splash=35}],[7,'+20 monedas por oleada',s=>{s.income+=20}],
       [8,'Ve enemigos camuflados',s=>{s.camo=true}],[9,'+1 daño',s=>{s.dmg+=1}],[10,'🍱 Habilidad: Banquete',null],
-      [11,'Dangos duros: dañan conos y vallas',s=>{s.armorPierce=true}],[12,'+25$ por oleada',s=>{s.income+=25}],[13,'Explosión más grande',s=>{s.splash=50}],
+      [11,'Dangos duros: dañan conos y vallas',s=>{s.armorPierce=true}],[12,'+25 monedas por oleada',s=>{s.income+=25}],[13,'Explosión más grande',s=>{s.splash=50}],
       [14,'Lanza un 15% más rápido',s=>{s.rate*=0.85}],[15,'Alcanza enemigos aéreos',s=>{s.antiAir=true}],[16,'+1 daño',s=>{s.dmg+=1}],
-      [17,'+40$ por oleada',s=>{s.income+=40}],[18,'Lanza 2 dangos',s=>{s.multi=2}],[19,'+2 daño',s=>{s.dmg+=2}],[20,'+60$ por oleada y más rápida',s=>{s.income+=60;s.rate*=0.8}]]},
+      [17,'+40 monedas por oleada',s=>{s.income+=40}],[18,'Lanza 2 dangos',s=>{s.multi=2}],[19,'+2 daño',s=>{s.dmg+=2}],[20,'+60 monedas por oleada y más rápida',s=>{s.income+=60;s.rate*=0.8}]]},
   tetsu:{name:'Tetsu Hagane',title:'La Muralla',ic:'🛡️',price:350,cost:600,
     desc:'Fuerte como el hierro. Sus pisotones dañan a todo lo que la rodea y va sembrando trampas de clavos en la pista.',
     hair:'#5d6d7e',eye:'#d84315',acc:'#b0bec5',race:['#455a64','#cfd8dc','#ff7043'],
@@ -767,7 +771,7 @@ const ABIL={
     for(let i=0;i<14;i++)addText(rnd(40,W-40),rnd(60,H-40),'♪','#ff80c0',22,1.2,3);sfx('concert');return true;}},
   stella1:{n:'Ovación',ic:'📣',cd:60,d:'todas tus Umas atacan el doble de rápido 10 s',run:t=>{
     S.ovT=10;for(const o of S.towers)burst(o.x,o.y,'#ff80dc',10,1.5);addText(480,300,'¡OVACIÓN!','#ff80dc',26,1.6,3);sfx('concert');return true;}},
-  stella2:{n:'Patrocinio VIP',ic:'💰',cd:60,d:'gana al instante 400$ + 40$ por oleada',run:t=>{
+  stella2:{n:'Patrocinio VIP',ic:'💰',cd:60,d:'gana al instante 400 monedas + 40 monedas por oleada',run:t=>{
     const g=400+S.wave*40;S.money+=g;addText(t.x,t.y,'+$'+g,'#ffd54f',22,1.6,4);burst(t.x,t.y,'#ffd54f',30,1.5);sfx('coins');return true;}}
 };
 for(const k of KINDS)TOWERS[k].paths.forEach((p,i)=>{const a=ABIL[k+i];p.ups[3][2]+=' ⚡ Habilidad «'+a.n+'»: '+a.d+'.';});
@@ -785,7 +789,7 @@ Object.assign(ABIL,{
     const r=t.s.range+60,cap=6+t.hl;let n=0;
     for(const e of alive())if(!e.def.boss&&e.hp<=cap&&dist(e.x,e.y,t.x,t.y)<=r){e.dead=true;S.money+=e.def.reward*2+2;burst(e.x,e.y,'#f48fb1',8,0.8);n++;}
     if(!n)return false;addText(t.x,t.y,'¡Ñam! x'+n,'#f48fb1',18,1.6,5);addRing(t.x,t.y,r,0.5,'#f8bbd0',0.3);sfx('coins');return true;}},
-  mochi2:{n:'Banquete',ic:'🍱',cd:70,d:'gana 200$ + 30$ por nivel y recupera 5 vidas',run:t=>{
+  mochi2:{n:'Banquete',ic:'🍱',cd:70,d:'gana 200 monedas + 30 monedas por nivel y recupera 5 vidas',run:t=>{
     const g=200+t.hl*30;S.money+=g;S.lives+=5;addText(t.x,t.y,'+$'+g+'  +5 ❤','#ffd54f',18,1.8,5);burst(t.x,t.y,'#ffd54f',30,1.5);sfx('coins');return true;}},
   tetsu1:{n:'Muro de clavos',ic:'🚧',cd:40,d:'pone 4 trampas grandes en la pista cercana',run:t=>{
     const pts=[];PATHS.forEach((P,pi)=>{for(let d=0;d<P.len;d+=20){const p=posAt(d,pi);if(dist(p.x,p.y,t.x,t.y)<=t.s.range+40)pts.push(p);}});
@@ -824,9 +828,9 @@ function updateAbilBar(){
 }
 /* ================= DIFICULTAD, GUARDADO Y RÉCORDS ================= */
 const DIFF={
-  easy:{n:'FACIL',c:'#43a047',money:900,lives:200,hp:0.8,spd:0.9,cost:0.85,d:'200 vidas · 900$ · precios -15% · enemigos más lentos y débiles'},
-  normal:{n:'NORMAL',c:'#fb8c00',money:800,lives:150,hp:1,spd:1,cost:1,d:'150 vidas · 800$ · la experiencia original'},
-  hard:{n:'DIFICIL',c:'#e53935',money:650,lives:100,hp:1.3,spd:1.1,cost:1.08,d:'100 vidas · 650$ · precios +8% · enemigos más rápidos y resistentes'}
+  easy:{n:'FACIL',c:'#43a047',money:900,lives:200,hp:0.8,spd:0.9,cost:0.85,d:'200 vidas · 900 monedas · precios -15% · enemigos más lentos y débiles'},
+  normal:{n:'NORMAL',c:'#fb8c00',money:800,lives:150,hp:1,spd:1,cost:1,d:'150 vidas · 800 monedas · la experiencia original'},
+  hard:{n:'DIFICIL',c:'#e53935',money:650,lives:100,hp:1.3,spd:1.1,cost:1.08,d:'100 vidas · 650 monedas · precios +8% · enemigos más rápidos y resistentes'}
 };
 for(const k of Object.keys(TOWERS)){const d=TOWERS[k];d.baseCost=d.cost;for(const p of d.paths)for(const u of p.ups)u.b=u[1];}
 const r5=v=>Math.max(5,Math.round(v/5)*5);
@@ -1639,6 +1643,14 @@ function bushGrid(){const g=G_(16,11);gell(g,8,6,7.5,4.6,'L');gell(g,4,6,4,4,'L'
   const cv=renderGrid(g,pal);
   document.documentElement.style.setProperty('--gem','url('+cv.toDataURL()+')');
 })();
+/* ---- moneda de premio (dinero de la partida) y herradura de EXP ---- */
+const COIN=(function(){const g=G_(12,12);gell(g,5.5,5.5,5.6,5.6,'Y');gell(g,5.5,5.5,4.1,4.1,'y');
+  gstamp(g,3,3,['.hh...','hhhh..','hhhhh.','..hhh.','..hhhh','.hhhhh']);gset(g,2,3,'W');gset(g,3,2,'W');
+  return renderGrid(g,{Y:'#f0b000',y:'=#ffd84d',h:'=#b07800',W:'=#fffbe0'});})();
+const SHOE=(function(){const g=fromStr(['.SS.....SS.','SSS.....SSS','SSk.....kSS','SS.......SS','SSk.....kSS','SS.......SS','.SSk...kSS.','.SSS...SSS.','..SSSSSSS..','...SSSSS...']);
+  gset(g,1,1,'W');gset(g,2,3,'W');return renderGrid(g,{S:'#c9d4e0',k:'=#4a5563',W:'=#ffffff'});})();
+document.documentElement.style.setProperty('--coin','url('+COIN.toDataURL()+')');
+document.documentElement.style.setProperty('--shoe','url('+SHOE.toDataURL()+')');
 const ENEMY_SPR={
   carrot:()=>spr('carrot',()=>renderGrid(carrotGrid(false),CAR_PAL)),
   gold:()=>spr('gold',()=>renderGrid(carrotGrid(true),Object.assign({},CAR_PAL,{o:'#ffca28'}))),
@@ -1828,7 +1840,7 @@ function burst(x,y,col,n,h){if(!OPTS.parts)n=Math.ceil(n/4);for(let i=0;i<n;i++)
   PARTS.push({x:x/2,y:y/2,z:(h||0.6)*10,vx:Math.cos(a)*v,vy:Math.sin(a)*v*0.6,vz:rnd(20,60),life:rnd(0.35,0.8),c:col,s:Math.random()<0.3?2:1});}}
 function addRing(x,y,max,life,col,h){S.rings.push({x,y,r:0,max,life,maxLife:life,col:typeof col==='number'?'#'+col.toString(16).padStart(6,'0'):col,h:h||0});}
 function addBolt(x1,y1,h1,x2,y2,h2){S.bolts.push({x1,y1,h1,x2,y2,h2,life:0.35});}
-function addText(x,y,t,c,size,life,h){S.texts.push({x,y,h:(h||1.5)*10,t,c,size:size||14,life:life||1.2,maxLife:life||1.2});}
+function addText(x,y,t,c,size,life,h){let coin=false;if(typeof t==='string'&&t.includes('$')){t=t.replace('$','');coin=true;}S.texts.push({x,y,h:(h||1.5)*10,t,c,coin,size:size||14,life:life||1.2,maxLife:life||1.2});}
 let banner=null;
 function showBanner(t,s,life){banner={t,s,life};}
 function clearWorld(){PARTS.length=0;banner=null;}
@@ -1969,7 +1981,8 @@ function render(rdt){
   for(const L of bossLabels){dctx.font=`${8*k}px "Press Start 2P", monospace`;const hw=dctx.measureText(L.t).width/2+4;
     const lx=Math.max(hw,Math.min(BW*SCALE-hw,L.x*SCALE)),ly=Math.max(8*k,L.y*SCALE);drawPxString(L.t,lx,ly,'#ffd54f',8*k);}
   for(const q of S.texts){q.life-=rdt;q.h+=rdt*14;dctx.globalAlpha=Math.min(1,q.life/q.maxLife*2);
-    drawPxString(q.t,q.x/2*SCALE,(q.y/2-q.h)*SCALE,q.c,(q.size>=18?16:8)*k);}
+    drawPxString(q.t,q.x/2*SCALE,(q.y/2-q.h)*SCALE,q.c,(q.size>=18?16:8)*k);
+    if(q.coin){const fs=(q.size>=18?16:8)*k,w=dctx.measureText(q.t).width;dctx.imageSmoothingEnabled=false;dctx.drawImage(COIN,Math.round(q.x/2*SCALE-w/2-fs*1.25),Math.round((q.y/2-q.h)*SCALE-fs*0.6),Math.round(fs*1.1),Math.round(fs*1.1));}}
   dctx.globalAlpha=1;
   S.texts=S.texts.filter(q=>q.life>0);
   if(banner){banner.life-=rdt;const a=Math.min(1,banner.life);dctx.globalAlpha=a;
@@ -2030,14 +2043,14 @@ function renderShop(){
   const box=document.getElementById('shop');box.innerHTML='';
   if(S.heroId){const k=S.heroId,d=TOWERS[k];const b=document.createElement('button');b.className='shopBtn heroT'+(S.placing===k?' active':'');b.dataset.k=k;
     b.title=`${d.name} (${d.role}): ${d.desc}`;
-    b.innerHTML=`<canvas width="64" height="64"></canvas><span class="hname">HEROINA</span><span class="key">H</span><span class="cost">$${d.cost}</span>`;
+    b.innerHTML=`<canvas width="64" height="64"></canvas><span class="hname">HEROINA</span><span class="key">H</span><span class="cost"><i class="mn"></i>${d.cost}</span>`;
     b.onclick=()=>{sfx('click');S.placing=S.placing===k?null:k;S.sel=null;renderShop();renderInfo();};
     b.onmouseenter=()=>{hoverKind=k;setPlaque();};b.onmouseleave=()=>{hoverKind=null;setPlaque();};
     box.appendChild(b);drawTile(b.querySelector('canvas'),k);}
   KINDS.forEach((k,i)=>{
     const d=TOWERS[k];const b=document.createElement('button');b.className='shopBtn'+(S.placing===k?' active':'');b.dataset.k=k;
     b.title=`${d.name} (${d.role}): ${d.desc}`;
-    b.innerHTML=`<canvas width="64" height="64"></canvas><span class="key">${i+1}</span><span class="cost">$${d.cost}</span>`;
+    b.innerHTML=`<canvas width="64" height="64"></canvas><span class="key">${i+1}</span><span class="cost"><i class="mn"></i>${d.cost}</span>`;
     b.onclick=()=>{sfx('click');S.placing=S.placing===k?null:k;S.sel=null;renderShop();renderInfo();};
     b.onmouseenter=()=>{hoverKind=k;setPlaque();};
     b.onmouseleave=()=>{hoverKind=null;setPlaque();};
@@ -2049,8 +2062,8 @@ function renderGuide(){
   let h='<div class="help"><b>Cómo jugar:</b> elige una Uma en la tienda y colócala junto a la pista (verde = se puede, rojo = no; <b>Shift</b> para colocar varias). Haz clic en una Uma colocada para mejorarla. Solo una rama puede pasar del nivel 2 y como máximo 2 ramas.<br>🛡️ daña conos y vallas · 👁️ ve camuflados · ✈️ alcanza aéreos<br><b>Teclas:</b> 1-4 elegir · Esc cancelar · Espacio iniciar oleada</div>';
   KINDS.forEach((k,i)=>{
     const d=TOWERS[k];
-    h+=`<div class="gu"><h3><canvas width="30" height="36" data-k="${k}"></canvas>${d.name.toUpperCase()} · $${d.cost}</h3><div>${d.role}: ${d.desc}.</div>`;
-    d.paths.forEach(p=>{h+=`<div class="gp"><b>${p.name}:</b> ${p.ups.map(u=>`${u[0]} ($${u[1]})`).join(' → ')}</div>`;});
+    h+=`<div class="gu"><h3><canvas width="30" height="36" data-k="${k}"></canvas>${d.name.toUpperCase()} · <i class="mn"></i>${d.cost}</h3><div>${d.role}: ${d.desc}.</div>`;
+    d.paths.forEach(p=>{h+=`<div class="gp"><b>${p.name}:</b> ${p.ups.map(u=>`${u[0]} (<i class="mn"></i>${u[1]})`).join(' → ')}</div>`;});
     h+='</div>';
   });
   const body=document.getElementById('gbody');body.innerHTML=h;
@@ -2081,10 +2094,10 @@ function renderInfo(){
     if(tier>=4)h+='<div class="maxed">MÁXIMO</div>';
     else if(S.unl&&S.unl[t.kind]&&tier>=S.unl[t.kind][i])h+='<div class="locked" title="Desbloquéala con EXP en el menú: Colección de Umas">🔒 Colección</div>';
     else if(!canUp(t,i))h+='<div class="locked">🔒 Bloqueada</div>';
-    else{const u=p.ups[tier];h+=`<button class="up" data-p="${i}" title="${u[2]}">${u[0]}<span class="cost">$${u[1]}</span></button>`;}
+    else{const u=p.ups[tier];h+=`<button class="up" data-p="${i}" title="${u[2]}">${u[0]}<span class="cost"><i class="mn"></i>${u[1]}</span></button>`;}
     h+='</div></div>';
   });
-  h+=`<div class="sellRow"><div class="val">$${Math.floor(t.spent*0.7)}</div><button id="sellBtn" class="sell">VENDER</button></div>`;
+  h+=`<div class="sellRow"><div class="val"><i class="mn"></i>${Math.floor(t.spent*0.7)}</div><button id="sellBtn" class="sell">VENDER</button></div>`;
   upg.innerHTML=h;
   drawPortrait(document.getElementById('pcv'),t.kind,maxTier(t),3);
   document.getElementById('tgtPrev').onclick=()=>{t.mode=(t.mode+3)%4;S.dirty=true;renderInfo();};
@@ -2128,7 +2141,7 @@ function showMenu(){
   S.placing=null;S.sel=null;renderShop();renderInfo();
   const sv=loadSave();
   $('contBtn').style.display=sv?'':'none';
-  if(sv)$('contInfo').textContent=pxUp(MAPS.find(m=>m.id===sv.map).name)+' · '+DIFF[sv.diff].n+' · RONDA '+(sv.wave+1)+' · ❤'+sv.lives+' · $'+sv.money;
+  if(sv)$('contInfo').innerHTML=pxUp(MAPS.find(m=>m.id===sv.map).name)+' · '+DIFF[sv.diff].n+' · RONDA '+(sv.wave+1)+' · ❤'+sv.lives+' · <i class="mn"></i>'+sv.money;
   const pf=getProf();$('colInfo').textContent='EXP TOTAL: '+KINDS.reduce((a,k)=>a+pf.uxp[k],0).toLocaleString('es');$('heroInfo').textContent=HERO[pf.sel].name.toUpperCase()+' · '+pf.coins+' QUILATES';
   menuScreen('mMain');$('menu').style.display='flex';
 }
@@ -2179,7 +2192,7 @@ function renderHeroInfo(t,upg){
   x+=`<div class="hnext">${t.hl<20?'<b>Nivel '+(t.hl+1)+':</b> '+(next?next[1]:''):'<b>¡NIVEL MÁXIMO!</b>'}</div>`;
   x+=`<div class="habs">${h.abil.map((id,i)=>{const a=ABIL[id],need=i?10:3;return `<div class="${t.hl>=need?'':'lk'}" title="${a.d}">${a.ic} ${a.n}${t.hl>=need?'':' · nivel '+need}</div>`;}).join('')}</div>`;
   x+=`<div class="hhint">Sube de nivel sola al terminar cada oleada.</div>`;
-  x+=`<div class="sellRow"><div class="val">$${Math.floor(t.spent*0.7)}</div><button id="sellBtn" class="sell">VENDER</button></div>`;
+  x+=`<div class="sellRow"><div class="val"><i class="mn"></i>${Math.floor(t.spent*0.7)}</div><button id="sellBtn" class="sell">VENDER</button></div>`;
   upg.innerHTML=x;
   drawPortrait(document.getElementById('pcv'),t.kind,heroVis(t),3);
   document.getElementById('tgtPrev').onclick=()=>{t.mode=(t.mode+3)%4;S.dirty=true;renderInfo();};
@@ -2209,7 +2222,7 @@ function buildHeroes(){
   let d=`<div class="hban"><b class="px">${pxUp(h.name)}</b><span>${h.ic} ${h.title}</span></div><div class="hbig"><canvas id="hcv" width="128" height="140"></canvas></div>`;
   d+=sel?'<div class="hstate px">✔ SELECCIONADA</div>':own?'<button id="hSel" class="mb green">SELECCIONAR</button>':`<button id="hBuy" class="mb gold"${pf.coins<h.price?' disabled':''}>DESBLOQUEAR · <i class="cn"></i> ${h.price}</button>`;
   if(!own&&pf.coins<h.price)d+=`<div class="hcost">Te faltan <i class="cn"></i> ${h.price-pf.coins}. Ganas quilates al terminar partidas.</div>`;
-  d+=`<div class="hcost">Coste en la partida: <b>$${h.cost}</b> (solo una heroína por partida)</div><div class="hdesc">${h.desc}</div>`;
+  d+=`<div class="hcost">Coste en la partida: <b><i class="mn"></i>${h.cost}</b> (solo una heroína por partida)</div><div class="hdesc">${h.desc}</div>`;
   d+=`<div class="hlist">${h.lv.map(([l,txt])=>`<div><span class="lvb px">${l}</span><span>${txt}</span></div>`).join('')}</div>`;
   $('hdet').innerHTML=d;
   drawPortrait($('hcv'),heroView,3,4);
@@ -2277,6 +2290,8 @@ $('hubMus').onclick=()=>{audioToggle('music');refreshHub();};
 /* ================= BUZÓN (noticias de actualizaciones) ================= */
 // Para avisar de una actualización nueva: añade un mensaje AL PRINCIPIO de esta lista con un id nuevo.
 const NEWS=[
+  {id:'n9',date:'1 dic. 2026',ic:'kaze',title:'Monedas de premio y herraduras',body:`<p>El dinero de la partida ahora son <b>monedas de premio</b> doradas con una cabeza de caballo, como el premio de una carrera. 🏇</p>
+    <p>Y la EXP de tus Umas tiene su propio icono: una <b>herradura de entrenamiento</b> brillante.</p>`},
   {id:'n8',date:'1 dic. 2026',ic:'mochi',title:'¡Nuevos quilates!',body:`<p>Las herraduras de oro ahora son <b>quilates</b>: brillantes cristales arcoíris con forma de zanahoria. 💎🥕</p>
     <p>No pierdes nada: tus herraduras se convirtieron en quilates. Úsalos para desbloquear heroínas.</p>`,gift:{coins:30}},
   {id:'n7',date:'1 dic. 2026',ic:'stella',title:'¡Llega el Buzón!',body:`<p>Ahora tienes un <b>buzón</b> en la pantalla principal. Aquí te avisaremos cada vez que el juego se actualice. 📬</p>
@@ -2341,7 +2356,7 @@ function buildCol(){
   let h='';
   for(const k of KINDS){if(cat&&UCAT[k][1]!==cat)continue;
     const n=pf.unl[k].reduce((a,b)=>a+b,0);
-    h+=`<button class="ucard" data-k="${k}"><b class="px">${pxUp(TOWERS[k].name)}</b><span class="ucat">${UCAT[k][0]}</span><canvas width="104" height="112"></canvas><span class="umej">Mejoras: ${n}/12</span><span class="uxp px">EXP: ${pf.uxp[k].toLocaleString('es')}</span></button>`;}
+    h+=`<button class="ucard" data-k="${k}"><b class="px">${pxUp(TOWERS[k].name)}</b><span class="ucat">${UCAT[k][0]}</span><canvas width="104" height="112"></canvas><span class="umej">Mejoras: ${n}/12</span><span class="uxp px"><i class="xi"></i> ${pf.uxp[k].toLocaleString('es')}</span></button>`;}
   for(const c of USOON){if(cat&&c[1]!==cat)continue;h+=`<div class="ucard soon"><b class="px">???</b><span class="ucat">${c[0]}</span><span class="q">?</span><span class="uxp px">PRONTO</span></div>`;}
   $('ugrid').innerHTML=h;
   $('utabs').innerHTML=CTABS.map((t,i)=>`<button class="utab${i===colTab?' on':''}" data-t="${i}"><span>${t[0]}</span><b class="px">${t[1]}</b></button>`).join('');
@@ -2352,7 +2367,7 @@ function buildCol(){
 }
 function buildUma(){
   const pf=getProf(),k=umaView,d=TOWERS[k],xp=pf.uxp[k],un=pf.unl[k];
-  $('ubanName').textContent=pxUp(d.name);$('ubanRole').textContent=UCAT[k][0]+' '+d.role+' · $'+d.baseCost;
+  $('ubanName').textContent=pxUp(d.name);$('ubanRole').innerHTML=UCAT[k][0]+' '+d.role+' · <i class="mn"></i>'+d.baseCost;
   $('uxpTxt').textContent=xp.toLocaleString('es');
   $('udesc').textContent=d.desc+'.';
   drawPortrait($('ucv'),k,Math.min(4,Math.max(...un)),4);
@@ -2360,9 +2375,9 @@ function buildUma(){
   d.paths.forEach((p,i)=>{
     h+=`<div class="ucol"><div class="uph px">${pxUp(p.name)}</div>`;
     p.ups.forEach((u,j)=>{const tier=j+1;
-      if(tier<=un[i])h+=`<div class="ucell ok" title="${u[2]}"><span class="un">${u[0]}</span><span class="us">✔ $${u.b}</span></div>`;
+      if(tier<=un[i])h+=`<div class="ucell ok" title="${u[2]}"><span class="un">${u[0]}</span><span class="us">✔ <i class="mn"></i>${u.b}</span></div>`;
       else if(tier===un[i]+1){const c=unlockCost(k,tier);
-        h+=`<div class="ucell buy" title="${u[2]}"><span class="un">${u[0]}</span><button class="ubuy" data-p="${i}"${xp<c?' disabled':''}>🔓 ${c.toLocaleString('es')} EXP</button></div>`;}
+        h+=`<div class="ucell buy" title="${u[2]}"><span class="un">${u[0]}</span><button class="ubuy" data-p="${i}"${xp<c?' disabled':''}>🔓 ${c.toLocaleString('es')} <i class="xi"></i></button></div>`;}
       else h+=`<div class="ucell lock" title="${u[2]}"><span class="un">🔒 ${u[0]}</span><span class="us">Desbloquea la anterior</span></div>`;});
     h+='</div>';});
   $('upaths').innerHTML=h;
