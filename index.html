@@ -537,6 +537,11 @@
   @keyframes tutP{50%{outline-color:#ff6f00;box-shadow:0 0 18px 6px rgba(255,213,79,.8)}}
   .tutq{color:#fff4d6;font-size:14px;line-height:1.5;margin:0 0 14px;text-shadow:1px 1px 0 #111}
   body.stack #tutBox{top:auto;bottom:8px}
+  /* --- aviso de actualización --- */
+  #updBar{position:fixed;left:50%;top:-120px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;max-width:94vw;box-sizing:border-box;background:linear-gradient(#b388ff,#7c4dff);border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 3px #311b92,0 8px 20px rgba(0,0,0,.45);padding:8px 12px;color:#fff;font:15px 'Lilita One','Segoe UI',sans-serif;text-shadow:1px 1px 0 #311b92;transition:top .4s}
+  #updBar.on{top:10px}
+  #updGo{background:linear-gradient(#8be04e,#3fae1a);border:2px solid #fff;border-radius:8px;box-shadow:0 0 0 2px #1f6b0c;color:#fff;font:14px 'Lilita One',sans-serif;padding:5px 12px;cursor:pointer;text-shadow:1px 1px 0 #1f6b0c}
+  #updX{background:none;border:none;color:#fff;font-size:18px;cursor:pointer;padding:0 4px}
 </style>
 </head>
 <body>
@@ -657,6 +662,7 @@
   </div>
 </div></div>
 <div id="toast"></div>
+<div id="updBar"><span>✨ ¡Hay una actualización del juego! Recarga cuando termines la ronda.</span><button id="updGo">RECARGAR</button><button id="updX" title="Más tarde">✕</button></div>
 <div id="tutBox"><div class="tstep" id="tutStep"></div><b id="tutT"></b><div id="tutX"></div><div class="tbtns"><button id="tutSkip">Saltar tutorial</button><button id="tutNext">SIGUIENTE ▶</button></div></div>
 <div id="pause"><div class="pwrap">
   <div class="pside">
@@ -2806,6 +2812,8 @@ $('hubMus').onclick=()=>{audioToggle('music');refreshHub();};
 /* ================= BUZÓN (noticias de actualizaciones) ================= */
 // Para avisar de una actualización nueva: añade un mensaje AL PRINCIPIO de esta lista con un id nuevo.
 const NEWS=[
+  {id:'n20',date:'1 dic. 2026',ic:'aoi',title:'Aviso de actualizaciones',body:`<p>A partir de ahora, si el juego se actualiza mientras juegas, arriba aparecerá un cartel morado: <b>«¡Hay una actualización!»</b>.</p>
+    <p>Tu partida no se interrumpe: pulsa <b>RECARGAR</b> cuando termines la ronda para tener la versión nueva. Tu progreso no se pierde.</p>`},
   {id:'n19',date:'1 dic. 2026',ic:'luna',title:'¡Enemigos nuevos!',body:`<ul><li>🌱 <b>Brote regenerador</b>: se cura solo.</li><li>🛡️ <b>Zanahoria acorazada</b>: solo la <b>magia</b> le hace daño de verdad.</li>
     <li>🧅 <b>Racimo de rábanos</b>: se divide en 4 rábanos rapidísimos.</li><li>🦘 <b>Zanahoria saltarina</b>: da grandes saltos.</li>
     <li>👑 <b>La Reina Zanahoria</b> (ronda 22): invoca a su corte y se protege con un <b>escudo real</b> que solo atraviesan las habilidades.</li></ul>`},
@@ -3068,6 +3076,29 @@ $('tutSkip').onclick=()=>{sfx('click');tutEnd(false);};
 $('tutYes').onclick=()=>{sfx('place');startTutorial();};
 $('tutNo').onclick=()=>{sfx('click');const p=getProf();p.tutDone=true;setProf(p);mapTab=0;buildMaps();menuScreen('mMap');};
 $('hubTut').onclick=()=>{sfx('click');startTutorial();};
+/* ================= AVISO DE ACTUALIZACIÓN ================= */
+// Compara la página publicada con la que se cargó; si cambió, avisa sin interrumpir la partida.
+const UPD={base:null,shown:false,armed:false};
+function updHash(t){let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return h;}
+async function updFetch(){
+  if(location.protocol!=='http:'&&location.protocol!=='https:')return null;
+  try{const r=await fetch(location.pathname+'?upd='+Date.now(),{cache:'no-store'});if(!r.ok)return null;return updHash(await r.text());}catch(e){return null;}
+}
+async function updCheck(){
+  if(UPD.shown||document.visibilityState!=='visible')return;
+  const h=await updFetch();if(h===null)return;
+  if(UPD.base===null){UPD.base=h;return;}
+  if(h!==UPD.base){UPD.shown=true;$('updBar').classList.add('on');sfx('clear');}
+}
+$('updGo').onclick=()=>{
+  const mid=S&&!S.menu&&!S.over&&S.waveActive;
+  if(mid&&!UPD.armed){UPD.armed=true;$('updGo').textContent='¿SEGURO? SE PIERDE ESTA RONDA';return;}
+  if(S&&!S.menu&&!S.over&&!S.waveActive)saveGame();
+  location.reload();
+};
+$('updX').onclick=()=>{$('updBar').classList.remove('on');};
+updCheck();setInterval(updCheck,4*60*1000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')updCheck();});
 $('heroBack').onclick=()=>{sfx('click');showMenu();};
 // ---- colección de Umas (EXP y desbloqueos) ----
 const UCAT={kaze:['🏃','VELOCIDAD'],luna:['🎯','ALCANCE'],hana:['💥','AREA'],stella:['🎤','APOYO'],yuki:['💥','AREA'],mame:['🎤','APOYO'],rin:['🎯','ALCANCE'],kiri:['🏃','VELOCIDAD']};
