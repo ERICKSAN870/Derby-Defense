@@ -337,7 +337,7 @@
   @media(max-width:640px){.pcols{grid-template-columns:1fr}.pmed{grid-template-columns:repeat(2,1fr)}}
   /* --- buzón --- */
   #hubMail{position:relative;padding:0}
-  #mailBadge,#dailyBadge,#achBadge,#eventBadge{position:absolute;right:-10px;top:-10px;min-width:22px;height:22px;border-radius:50%;background:#e53935;border:2px solid #fff;color:#fff;font:14px/20px 'Lilita One',sans-serif;font-style:normal;animation:mbP 1s ease-in-out infinite}
+  #mailBadge,#dailyBadge,#achBadge,#eventBadge,#passBadge{position:absolute;right:-10px;top:-10px;min-width:22px;height:22px;border-radius:50%;background:#e53935;border:2px solid #fff;color:#fff;font:14px/20px 'Lilita One',sans-serif;font-style:normal;animation:mbP 1s ease-in-out infinite}
   @keyframes mbP{50%{transform:scale(1.18)}}
   #menu.prof .mail{width:min(720px,94vw)}
   .mtitle{text-align:center;margin:0 0 10px}
@@ -614,6 +614,51 @@
   .hublogo::before{left:6px;transform:rotate(-12deg)}
   .hublogo::after{right:6px;transform:scaleX(-1) rotate(-12deg)}
   .carIco{display:block;width:100%;height:100%;background:var(--carrotImg) 28% 55%/30px auto no-repeat,var(--carrotImg) 72% 55%/30px auto no-repeat;image-rendering:pixelated}
+  /* --- marcos de avatar --- */
+  .fr-carrot{border-color:#ffb27a!important;box-shadow:0 0 0 3px #b8541a,0 0 10px #ff8a3d!important;background:linear-gradient(#ffe0c4,#ff8a3d)!important}
+  .fr-night{border-color:#b39ddb!important;box-shadow:0 0 0 3px #1a1040,0 0 12px #7e57c2!important;background:linear-gradient(#311b92,#0b0a1f)!important}
+  .fr-ice{border-color:#e1f5fe!important;box-shadow:0 0 0 3px #29b6f6,0 0 12px #b3e5fc!important;background:linear-gradient(#e1f5fe,#4fc3f7)!important}
+  .fr-sakura{border-color:#fce4ec!important;box-shadow:0 0 0 3px #ec407a,0 0 12px #f8bbd0!important;background:linear-gradient(#fce4ec,#f48fb1)!important}
+  .fr-gold{border-color:#ffe082!important;box-shadow:0 0 0 3px #c77800,0 0 14px #ffd54f!important;background:linear-gradient(#fff8e1,#ffb300)!important}
+  .fr-rainbow{border:4px solid transparent!important;background:linear-gradient(#e1bee7,#8e24aa) padding-box,conic-gradient(#ff5252,#ffb300,#ffeb3b,#69f0ae,#40c4ff,#7c4dff,#ff4081,#ff5252) border-box!important;box-shadow:0 0 12px rgba(255,255,255,.7)!important}
+  .fr-event{border-color:#ffd54f!important;box-shadow:0 0 0 3px #e65100!important;background:linear-gradient(#fff3e0,#ff7043)!important}
+  .fr-friends{border-color:#b9f6ca!important;box-shadow:0 0 0 3px #2e7d32!important;background:linear-gradient(#e8f5e9,#66bb6a)!important}
+  .avmini{display:inline-block;width:12px;height:12px;border-radius:4px;border:2px solid #fff;background:#8e24aa;vertical-align:-2px;margin-right:2px}
+  .bdg{display:inline-block;font-size:14px;margin-left:2px;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.5))}
+  #hubBadges{min-height:2px}
+  .cosh{font:13px 'Lilita One',sans-serif;margin:6px 0 4px}
+  .cosgrid{display:flex;flex-wrap:wrap;gap:6px;background:#2c547a;border-radius:8px;padding:8px}
+  .cosf,.cosb{display:flex;flex-direction:column;align-items:center;gap:3px;background:#36435f;border:3px solid #1d2638;border-radius:10px;padding:5px;cursor:pointer;color:#fff;font:inherit;min-width:64px}
+  .cosf canvas{width:44px;height:44px;border:3px solid #fff;border-radius:10px;background:linear-gradient(#e1bee7,#8e24aa);image-rendering:pixelated;box-shadow:0 0 0 2px #1a4f7a}
+  .cosf small,.cosb small{font:10px 'Segoe UI',sans-serif;font-weight:bold;max-width:70px;text-align:center;line-height:1.1}
+  .cosb span{font-size:22px}
+  .cosf.on,.cosb.on{border-color:#ffd54f;box-shadow:0 0 0 2px #ffd54f}
+  .cosf.lk,.cosb.lk{opacity:.5}
+  /* --- pase de temporada --- */
+  #hubPass{position:relative;padding:0}
+  #menu.prof .passw{width:auto}
+  .passtop{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+  .passlv{width:58px;height:58px;border-radius:50%;background:radial-gradient(#ffe082,#ff8a3d);border:3px solid #fff;box-shadow:0 0 0 3px #b8541a;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-shadow:2px 2px 0 #b8541a}
+  .passlv b{font:24px/1 'Lilita One',sans-serif;font-weight:normal}.passlv small{font:9px 'Lilita One',sans-serif}
+  .passbar{flex:1;min-width:160px;position:relative;height:22px;background:#0b3557;border:3px solid #fff;border-radius:11px;overflow:hidden}
+  #passF{height:100%;width:0;background:linear-gradient(#ffcc80,#ff8a3d)}
+  #passT{position:absolute;inset:0;text-align:center;font:14px/22px 'Lilita One',sans-serif;text-shadow:1px 1px 0 #0b3557}
+  #passLeft{font:13px 'Segoe UI',sans-serif;font-weight:bold}
+  .passbtns{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+  .passbtns .mclaim{display:block;margin:0;font-size:16px;padding:8px 14px}
+  #passBuy.on{background:linear-gradient(#8be04e,#3fae1a);box-shadow:0 0 0 3px #1f6b0c;text-shadow:2px 2px 0 #1f6b0c;cursor:default}
+  .ptrack{display:flex;gap:6px;background:#4a7fb0;border-radius:12px;box-shadow:inset 0 3px 0 #3a6a96;padding:8px;margin-bottom:8px}
+  .plabels{display:flex;flex-direction:column;justify-content:space-around;padding-top:18px;font:12px 'Lilita One',sans-serif;writing-mode:vertical-rl;transform:rotate(180deg);gap:30px}
+  .pscroll{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;flex:1}
+  .pcol{display:flex;flex-direction:column;align-items:center;gap:5px;flex:none;width:86px}
+  .pcol>b{font:14px 'Lilita One',sans-serif;font-weight:normal;background:#0b3557;border-radius:8px;padding:1px 8px}
+  .pcol.cur>b{background:#ff8a3d}
+  .pcell{position:relative;width:86px;height:70px;border-radius:10px;border:3px solid #1d2638;background:#36435f;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:13px 'Lilita One',sans-serif;cursor:default;padding:2px}
+  .pcell span{display:inline-flex;align-items:center;gap:3px;font-size:12px}
+  .pcell.gold{background:#5b3f8c;border-color:#2e1d4d}
+  .pcell.ok{border-color:#ffd54f;box-shadow:0 0 0 2px #ffd54f,0 0 10px #ffd54f;cursor:pointer;animation:dnow 1.2s ease-in-out infinite}
+  .pcell.got{opacity:.55}.pcell.lk{opacity:.75}.pcell.gl{opacity:.6}
+  .pk{position:absolute;right:3px;top:1px;font-style:normal;font-size:13px}
 </style>
 </head>
 <body>
@@ -644,9 +689,9 @@
   <canvas id="hubCv" width="960" height="640"></canvas>
   <div class="hublogo"><h1 class="logo px">DERBY<br>DEFENSE</h1><p class="sub">¡Defiende el hipódromo con tus Umas!</p></div>
   <div id="hubProf" title="Ver tu perfil"><canvas id="hubAv" width="64" height="64"></canvas>
-    <div class="hpi"><div class="hlrow"><div class="hstar"><b id="hubLvl">1</b></div><div class="hxp"><div id="hubXpF"></div><span id="hubXpT"></span></div></div><div id="hubName"></div><div id="hubTitle"></div></div></div>
+    <div class="hpi"><div class="hlrow"><div class="hstar"><b id="hubLvl">1</b></div><div class="hxp"><div id="hubXpF"></div><span id="hubXpT"></span></div></div><div id="hubName"></div><div id="hubTitle"></div><div id="hubBadges"></div></div></div>
   <div id="hubTR"><div class="pill"><i class="cn"></i><b id="hubCoinTxt">0</b></div><div class="pill exp"><i class="xi"></i> EXP <b id="hubExpTxt">0</b></div><div class="trbtns"><button class="rb sm" id="hubMail" title="Buzón">✉️<i id="mailBadge"></i></button><button class="rb sm" id="hubHelp" title="Ayuda: guía y tutorial">❓</button><button class="rb sm" id="hubSet" title="Ajustes">⚙️</button></div></div>
-  <div id="hubL"><button class="rb" id="hubEvent" title="Evento semanal">📅<i id="eventBadge"></i></button><button class="rb" id="hubDaily" title="Diario: regalo y misiones">🎁<i id="dailyBadge"></i></button><button class="rb" id="hubAch" title="Logros">🏆<i id="achBadge"></i></button></div>
+  <div id="hubL"><button class="rb" id="hubPass" title="Pase de temporada">🎫<i id="passBadge"></i></button><button class="rb" id="hubEvent" title="Evento semanal">📅<i id="eventBadge"></i></button><button class="rb" id="hubDaily" title="Diario: regalo y misiones">🎁<i id="dailyBadge"></i></button><button class="rb" id="hubAch" title="Logros">🏆<i id="achBadge"></i></button></div>
   <div id="hubBot">
     <button class="hb" id="colBtn"><span class="ci"><canvas id="hbUma" width="92" height="92"></canvas></span><b>UMAS</b><small id="colInfo" hidden></small></button>
     <button class="hb" id="heroBtn"><span class="ci"><canvas id="hbHero" width="92" height="92"></canvas></span><b>ENTRENADORES</b><small id="heroInfo" hidden></small></button>
@@ -708,6 +753,14 @@
     <div class="evnote">Los récords no se actualizan solos: cuando otro umamigo mejore, pídele que te mande su código o enlace otra vez.</div>
     <button id="fBack" class="bbk">◀ VOLVER</button>
   </div></div>
+  <div id="mPass" style="display:none"><div class="prof passw">
+    <div class="mtitle"><span id="passName">PASE DE TEMPORADA</span></div>
+    <div class="passtop"><div class="passlv"><b id="passLv">0</b><small>NIVEL</small></div><div class="passbar"><div id="passF"></div><span id="passT"></span></div><small id="passLeft"></small></div>
+    <div class="passbtns"><button id="passBuy" class="mclaim"></button><button id="passAll" class="mclaim">🎁 RECLAMAR TODO</button></div>
+    <div class="ptrack"><div class="plabels"><span>GRATIS</span><span>🏆 DORADO</span></div><div id="passTrack" class="pscroll"></div></div>
+    <div class="evnote">Sube de nivel jugando: cada oleada superada y cada victoria dan puntos. Cada mes llega una temporada nueva con premios nuevos. El pase dorado se desbloquea con <b>quilates</b>, nunca con dinero real.</div>
+    <button id="passBack" class="bbk">◀ VOLVER</button>
+  </div></div>
   <div id="mAch" style="display:none"><div class="prof achw">
     <div class="mtitle"><span>LOGROS</span></div>
     <div class="achsum" id="achSum"></div>
@@ -729,9 +782,12 @@
   </div></div>
   <div id="mProf" style="display:none"><div class="prof">
     <div class="phead"><canvas id="profAv" width="84" height="84" title="Toca para cambiar de avatar"></canvas>
-      <div class="pnm"><input id="profName" maxlength="14" title="Escribe tu nombre" spellcheck="false"><div id="profTitle" class="ptl" title="Toca para cambiar de título"></div><div class="hlrow"><div class="hstar"><b id="profLvl">1</b></div><div class="hxp wide"><div id="profXpF"></div><span id="profXpT"></span></div></div></div>
+      <div class="pnm"><input id="profName" maxlength="14" title="Escribe tu nombre" spellcheck="false"><div id="profTitle" class="ptl" title="Toca para cambiar de título"></div><div id="profBadges"></div><div class="hlrow"><div class="hstar"><b id="profLvl">1</b></div><div class="hxp wide"><div id="profXpF"></div><span id="profXpT"></span></div></div></div>
       <div class="pill"><i class="cn"></i><b id="profCoins">0</b></div></div>
     <div class="pblk"><div class="pbt">MEDALLAS <span id="profMedN"></span></div><div id="profMed" class="pmed"></div></div>
+    <div class="pblk"><div class="pbt">MARCOS E INSIGNIAS <span id="cosInfo"></span></div>
+      <div class="cosh">Marco de avatar</div><div id="cosFrames" class="cosgrid"></div>
+      <div class="cosh">Insignias (toca para mostrar hasta 3)</div><div id="cosBadges" class="cosgrid"></div></div>
     <div class="pcols">
       <div class="pleft"><div class="ribbon">TOP ENTRENADORES</div><div id="topHero" class="tops"></div><div class="ribbon">TOP UMAS</div><div id="topUma" class="tops"></div></div>
       <div class="pright"><div class="pbt2">ESTADÍSTICAS GENERALES</div><div id="profStats" class="pstats"></div></div>
@@ -1368,6 +1424,7 @@ function flushXp(){
   for(const k in S.st)if(k!=='waves'||true){pf.st[k]=(pf.st[k]||0)+S.st[k];if(S.st[k])any=true;S.st[k]=0;}
   for(const k in S.placed){pf.placed[k]=(pf.placed[k]||0)+S.placed[k];any=true;}S.placed={};
   if(S.pxp){pf.pxp+=Math.round(S.pxp);S.pxp=0;any=true;}
+  if(S.spxp){const se=getSeason(pf),l0=passLevel(se.xp);se.xp+=Math.round(S.spxp);S.spxp=0;any=true;const l1=passLevel(se.xp);if(l1>l0&&!S.menu)addText(480,230,'🎫 ¡Pase nivel '+l1+'!','#ffd54f',18,2.5,5);}
   if(!pf.ach.maps.includes(S.map)){pf.ach.maps.push(S.map);any=true;}
   for(const k in S.flags){pf.ach.flags[k]=true;any=true;}S.flags={};
   S.xp={};if(any)setProf(pf);
@@ -1379,6 +1436,7 @@ function record(won){
   m[S.diff]=x;lsSet('dd_rec',r);lsSet('dd_save',null);
   const cleared=S.free?Math.max(0,S.wave-1-WAVES.length):(won?WAVES.length:Math.max(0,S.wave-1));
   S.earned=Math.round((cleared*{easy:2,normal:3,hard:4}[S.diff]+(won?{easy:40,normal:60,hard:90}[S.diff]:0))*[1,1.2,1.4,1.6][MAP.tier]*S.gm.mult);
+  S.spxp=(S.spxp||0)+(won?150:0);
   S.pxp+=won?Math.round(300*[1,1.2,1.4,1.6][MAP.tier]):0;flushXp();const pf=getProf();pf.coins+=S.earned;
   if(won)missionTick({win:1});
   S.evMsg='';if(won&&S.event&&S.evWeek&&!pf.evDone[S.evWeek]){const ev=EVENTS.find(e=>e.id===S.event);if(ev){pf.evDone[S.evWeek]=true;pf.coins+=ev.reward;S.earned+=ev.reward;if(!pf.titles.includes(ev.title))pf.titles.push(ev.title);S.evMsg='📅 ¡Evento completado! Título: «'+ev.title+'»';}}
@@ -1685,7 +1743,7 @@ function endWave(){
   if(S.gm.budget)bonus=Math.round(bonus*0.5);
   if(!S.gm.life1)for(const t of S.towers)if(t.s.heal){S.lives+=t.s.heal;addText(t.x,t.y,'+'+t.s.heal+' ❤','#ff80ab',14,1.4,4);}
   for(const t of S.towers)if(t.hero){t.xp+=40+S.wave*10;heroLevelCheck(t);}else S.xp[t.kind]=(S.xp[t.kind]||0)+8+S.wave*2;
-  S.st.waves++;S.pxp+=20+S.wave*2;
+  S.st.waves++;S.pxp+=20+S.wave*2;S.spxp=(S.spxp||0)+12+Math.floor(S.wave/2);
   S.money+=bonus;if(S.money>=10000)S.flags.rich=true;flushXp();
   addText(480,320,'+$'+bonus+' ¡Oleada superada!','#ffd54f',22,2.5);
   if(!S.free&&S.wave>=WAVES.length){win();return;}
@@ -2817,8 +2875,8 @@ function showMenu(){
   menuScreen('mMain');$('menu').style.display='flex';
   if(!window.__dailyShown&&dailyView(getDaily()).next){window.__dailyShown=true;buildDaily();menuScreen('mDaily');}
 }
-function menuScreen(id){for(const k of['mMain','mFriends','mSet','mEvent','mTutAsk','mMap','mDiff','mMode','mHero','mCol','mUma','mProf','mMail','mDaily','mAch'])$(k).style.display=k===id?'':'none';$('menu').classList.toggle('wide',id!=='mMain'&&id!=='mDiff');
-  $('menu').classList.toggle('sub',id!=='mMain');$('menu').classList.toggle('prof',['mProf','mMail','mDaily','mAch','mEvent','mSet','mFriends'].includes(id));if(id==='mMain')refreshHub();setHub(true);}
+function menuScreen(id){for(const k of['mMain','mPass','mFriends','mSet','mEvent','mTutAsk','mMap','mDiff','mMode','mHero','mCol','mUma','mProf','mMail','mDaily','mAch'])$(k).style.display=k===id?'':'none';$('menu').classList.toggle('wide',id!=='mMain'&&id!=='mDiff');
+  $('menu').classList.toggle('sub',id!=='mMain');$('menu').classList.toggle('prof',['mProf','mMail','mDaily','mAch','mEvent','mSet','mFriends','mPass'].includes(id));if(id==='mMain')refreshHub();setHub(true);}
 let selMap='prado',mapTab=0;
 const pxUp=t=>t.toUpperCase().replace(/[ÁÉÍÓÚ]/g,c=>({Á:'A',É:'E',Í:'I',Ó:'O',Ú:'U'})[c]);
 function buildMaps(){
@@ -2913,7 +2971,7 @@ function refreshHub(){
   drawAvatar($('hubAv'),pf.av,3);$('hubName').textContent=pf.name;fillLevel(pf,'hubLvl','hubXpF','hubXpT');
   $('hubCoinTxt').textContent=pf.coins.toLocaleString('es');$('hubExpTxt').textContent=KINDS.reduce((a,k)=>a+pf.uxp[k],0).toLocaleString('es');
   drawAvatar($('hbUma'),'kaze',4);drawAvatar($('hbHero'),pf.sel,4);
-  achCheck();updateMailBadge();updateDailyBadge();updateAchBadge();updateEventBadge();$('hubTitle').textContent=pf.title?'🏅 '+pf.title:'';
+  achCheck();updateMailBadge();updateDailyBadge();updateAchBadge();updateEventBadge();updatePassBadge();$('hubTitle').textContent=pf.title?'🏅 '+pf.title:'';$('hubBadges').innerHTML=badgeHtml(myBadges(pf));frameClass($('hubAv'),myFrame(pf));
 }
 // escena animada: las Umas corren por la pista del último mapa
 const hubBuf=document.createElement('canvas');hubBuf.width=BW;hubBuf.height=BH;
@@ -2937,7 +2995,7 @@ function setHub(on){if(on&&!hubOn){hubOn=true;refreshHub();requestAnimationFrame
 // ---- perfil ----
 function buildProfile(){
   const pf=getProf(),st=pf.st;
-  drawAvatar($('profAv'),pf.av,3);$('profName').value=pf.name;$('profTitle').textContent=pf.title?'🏅 '+pf.title:(pf.titles.length?'🏅 Toca para elegir un título':'Sin títulos todavía: gana eventos semanales');fillLevel(pf,'profLvl','profXpF','profXpT');
+  drawAvatar($('profAv'),pf.av,3);frameClass($('profAv'),myFrame(pf));$('profBadges').innerHTML=badgeHtml(myBadges(pf));buildCosmetics();$('profName').value=pf.name;$('profTitle').textContent=pf.title?'🏅 '+pf.title:(pf.titles.length?'🏅 Toca para elegir un título':'Sin títulos todavía: gana eventos semanales');fillLevel(pf,'profLvl','profXpF','profXpT');
   $('profCoins').textContent=pf.coins.toLocaleString('es');
   const rec=getRec();let won=0;
   $('profMed').innerHTML=MAPS.map(m=>{const r=rec[m.id]||{};
@@ -2959,6 +3017,9 @@ for(const id of['hubProf'])$(id).onclick=()=>{sfx('click');buildProfile();menuSc
 /* ================= BUZÓN (noticias de actualizaciones) ================= */
 // Para avisar de una actualización nueva: añade un mensaje AL PRINCIPIO de esta lista con un id nuevo.
 const NEWS=[
+  {id:'n26',date:'1 dic. 2026',ic:'stella',title:'¡Pase de temporada, marcos e insignias!',body:`<ul><li><b>🎫 Pase de temporada</b>: 30 niveles que subes jugando, con quilates, EXP, marcos, insignias y títulos. ¡Cada mes, temporada nueva!</li>
+    <li>El <b>pase dorado</b> da premios extra y se desbloquea con <b>quilates</b> (nunca con dinero real).</li>
+    <li><b>Marcos de avatar e insignias</b>: equípalos en tu perfil. Se ven en la pantalla principal y en Umamigos.</li></ul>`},
   {id:'n25',date:'1 dic. 2026',ic:'kaze',title:'¡Nuevos colores!',body:`<p>El juego estrena paleta: <b>azul cielo</b> con <b>naranja zanahoria</b> 🥕, y una zanahoria como mascota junto al logo.</p><p>¡Gracias a la comunidad por la idea!</p>`},
   {id:'n24',date:'1 dic. 2026',ic:'aoi',title:'Nuevos nombres',body:`<ul><li>Las <b>heroínas</b> ahora se llaman <b>Entrenadores</b>: guían a tu equipo como un entrenador de verdad.</li><li><b>Récords con amigos</b> ahora es <b>🤝 UMAMIGOS</b>.</li></ul><p>Todo tu progreso sigue igual.</p>`},
   {id:'n23',date:'1 dic. 2026',ic:'kaze',title:'¡Récords con umamigos!',body:`<p>Nuevo botón <b>🤝 UMAMIGOS</b> en la pantalla principal:</p>
@@ -3149,8 +3210,8 @@ const ACH=[
   {id:'s7',ic:'📅',n:'Constancia',d:'Consigue una racha diaria de 7 días',t:1,v:p=>fl(p,'streak7'),r:150},
   {id:'fl40',ic:'♾️',n:'Sin fin',d:'Llega a la ronda 40 en modo libre',t:40,v:p=>p.st.freeBest,r:150},
   {id:'fl60',ic:'🌌',n:'Leyenda infinita',d:'Llega a la ronda 60 en modo libre',t:60,v:p=>p.st.freeBest,r:400},
-  {id:'ev1',ic:'📅',n:'Eventista',d:'Completa un evento semanal',t:1,v:p=>p.titles.length,r:150},
-  {id:'ev4',ic:'🎪',n:'Leyenda de los eventos',d:'Completa 4 eventos semanales distintos',t:4,v:p=>p.titles.length,r:400},
+  {id:'ev1',ic:'📅',n:'Eventista',d:'Completa un evento semanal',t:1,v:p=>Object.keys(p.evDone||{}).length,r:150},
+  {id:'ev4',ic:'🎪',n:'Leyenda de los eventos',d:'Completa 4 eventos semanales distintos',t:4,v:p=>Object.keys(p.evDone||{}).length,r:400},
   {id:'fr1',ic:'🤝',n:'Buena compañía',d:'Añade a un umamigo en Récords con umamigos',t:1,v:()=>getFriends().length,r:100},
   {id:'fr5',ic:'🏇',n:'Club de carreras',d:'Ten 5 umamigos añadidos',t:5,v:()=>getFriends().length,r:200},
   {id:'sp1',ic:'🎭',n:'Especialista',d:'Gana un modo especial',t:1,v:()=>modeWins(),r:100},
@@ -3339,14 +3400,14 @@ function mySummary(){
   const p=getProf(),r=getRec();const mp={};
   for(const m of MAPS){const x=r[m.id]||{};let best=0,fr=0,mask=0;Object.keys(DIFF).forEach((k,i)=>{const d=x[k];if(d){best=Math.max(best,Math.min(d.best,WAVES.length));fr=Math.max(fr,d.free||0);if(d.wins)mask|=1<<i;}});
     if(best||fr||mask)mp[m.id]=[best,fr,mask];}
-  return{v:1,id:myFid(),n:p.name,a:p.av,t:p.title||'',l:plLevel(p.pxp).l,w:p.st.wins,g:p.st.games,fb:p.st.freeBest||0,k:p.st.kills,
-    m:medalCount(),ac:ACH.filter(a=>achDone(a,p)).length,ev:p.titles.length,mp,d:Date.now()};
+  return{v:1,id:myFid(),n:p.name,a:p.av,t:p.title||'',fr:myFrame(p),bd:myBadges(p),l:plLevel(p.pxp).l,w:p.st.wins,g:p.st.games,fb:p.st.freeBest||0,k:p.st.kills,
+    m:medalCount(),ac:ACH.filter(a=>achDone(a,p)).length,ev:Object.keys(p.evDone||{}).length,mp,d:Date.now()};
 }
 function myCode(){return'DD1.'+b64e(JSON.stringify(mySummary()));}
 function readCode(c){
   try{c=(c||'').trim();const i=c.indexOf('DD1.');if(i<0)return null;c=c.slice(i+4).split(/[\s&#]/)[0];
     const o=JSON.parse(b64d(c));if(!o||o.v!==1||typeof o.n!=='string'||!o.id)return null;
-    o.n=o.n.slice(0,14);o.t=String(o.t||'').slice(0,40);if(!TOWERS[o.a])o.a='kaze';
+    o.n=o.n.slice(0,14);o.fr=FRAMES[o.fr]?o.fr:'basic';o.bd=Array.isArray(o.bd)?o.bd.filter(b=>BADGES[b]).slice(0,3):[];o.t=String(o.t||'').slice(0,40);if(!TOWERS[o.a])o.a='kaze';
     for(const k of['l','w','g','fb','k','m','ac','ev','d'])o[k]=Math.max(0,+o[k]||0);o.mp=o.mp&&typeof o.mp==='object'?o.mp:{};return o;}catch(e){return null;}
 }
 function getFriends(){const f=lsGet('dd_friends');return Array.isArray(f)?f:[];}
@@ -3383,13 +3444,13 @@ function buildFriends(msg){
     h+='</table></div>';
   }else{
     const c=FCATS.find(x=>x.id===fCat);const sorted=list.slice().sort((a,b)=>c.v(b)-c.v(a));
-    h=sorted.map((o,i)=>`<div class="frow${o.me?' me':''}"><span class="fpos">${['🥇','🥈','🥉'][i]||(i+1)}</span><canvas width="44" height="44" data-k="${o.a}"></canvas>
+    h=sorted.map((o,i)=>`<div class="frow${o.me?' me':''}"><span class="fpos">${['🥇','🥈','🥉'][i]||(i+1)}</span><canvas width="44" height="44" data-k="${o.a}" class="avf fr-${o.fr||'basic'}"></canvas>
       <div class="fnm"><b></b><small>${o.t?'🏅 ':''}</small><em>${o.me?'Tú':'Actualizado '+ago(o.d)}</em></div><span class="fval">${c.f(c.v(o))}</span>${o.me?'':`<button class="fdel" data-id="${o.id}" title="Quitar">🗑️</button>`}</div>`).join('');
     if(list.length===1)h+='<div class="fempty">Aún no has añadido umamigos. Comparte tu código o tu enlace y pídeles el suyo. 🤝</div>';
   }
   $('fList').innerHTML=h;
   if(fCat!=='maps'){const c=FCATS.find(x=>x.id===fCat);const sorted=list.slice().sort((a,b)=>c.v(b)-c.v(a));
-    $('fList').querySelectorAll('.frow').forEach((row,i)=>{const o=sorted[i];row.querySelector('.fnm b').textContent=o.n;row.querySelector('.fnm small').textContent=o.t?'🏅 '+o.t:'';});}
+    $('fList').querySelectorAll('.frow').forEach((row,i)=>{const o=sorted[i];row.querySelector('.fnm b').textContent=o.n;row.querySelector('.fnm b').insertAdjacentHTML('beforeend',' '+badgeHtml(o.bd||[]));row.querySelector('.fnm small').textContent=o.t?'🏅 '+o.t:'';});}
   $('fList').querySelectorAll('canvas').forEach(cv=>drawAvatar(cv,cv.dataset.k,1.5));
   $('fList').querySelectorAll('.fdel').forEach(b=>b.onclick=()=>{lsSet('dd_friends',getFriends().filter(x=>x.id!==b.dataset.id));sfx('sell');buildFriends('Umamigo quitado de la lista.');});
 }
@@ -3412,6 +3473,99 @@ $('fBack').onclick=()=>{sfx('click');showMenu();};
   if(r==='new'||r==='upd')setTimeout(()=>showToast('🤝 <b>'+(r==='new'?'¡Nuevo umamigo añadido!':'Récords actualizados:')+'</b> '+o.n.replace(/</g,'')),900);
 })();
 document.documentElement.style.setProperty('--carrotImg','url('+ENEMY_SPR.carrot().toDataURL()+')');
+/* ================= MARCOS E INSIGNIAS ================= */
+const FRAMES={
+  basic:{n:'Clásico',src:'Disponible desde el principio'},
+  carrot:{n:'Zanahoria',src:'Pase de temporada gratis · nivel 10'},
+  night:{n:'Noche estrellada',src:'Pase de temporada gratis · nivel 20'},
+  ice:{n:'Hielo',src:'Pase dorado · nivel 5'},
+  sakura:{n:'Sakura',src:'Pase dorado · nivel 15'},
+  rainbow:{n:'Arcoíris',src:'Pase dorado · nivel 30'},
+  gold:{n:'Oro',src:'Gana 10 partidas'},
+  event:{n:'Evento',src:'Completa un evento semanal'},
+  friends:{n:'Umamigos',src:'Añade a 5 umamigos'}
+};
+const achOk=id=>{const a=ACH.find(x=>x.id===id);return a?achDone(a,getProf()):false;};
+const BADGES={
+  first_win:{ic:'🥇',n:'Primera victoria',src:'Gana una partida',c:()=>achOk('w1')},
+  champion:{ic:'👑',n:'Campeón',src:'Gana 10 partidas',c:()=>achOk('w10')},
+  perfect:{ic:'💖',n:'Sin un rasguño',src:'Gana sin perder ninguna vida',c:()=>achOk('f1')},
+  hard:{ic:'🔥',n:'Difícil',src:'Gana una partida en Difícil',c:()=>achOk('f2')},
+  expert:{ic:'💀',n:'Experto',src:'Gana en una pista Experto',c:()=>achOk('f4')},
+  medals:{ic:'🌟',n:'Medallista',src:'Consigue las 24 medallas',c:()=>achOk('m3')},
+  infinite:{ic:'🌌',n:'Infinito',src:'Llega a la ronda 60 en modo libre',c:()=>achOk('fl60')},
+  master:{ic:'🎖️',n:'Maestría',src:'Gana el modo Maestría',c:()=>achOk('sp2')},
+  event:{ic:'📅',n:'Eventista',src:'Completa un evento semanal',c:()=>achOk('ev1')},
+  event4:{ic:'🎪',n:'Leyenda de eventos',src:'Completa 4 eventos',c:()=>achOk('ev4')},
+  friends:{ic:'🤝',n:'Buena compañía',src:'Añade a un umamigo',c:()=>achOk('fr1')},
+  season:{ic:'🎫',n:'Temporada completa',src:'Pase de temporada gratis · nivel 30'},
+  goldpass:{ic:'🏆',n:'Pase dorado',src:'Pase dorado · nivel 30'}
+};
+function getCos(p){p.cos=p.cos||{};const c=p.cos;c.frames=Array.isArray(c.frames)?c.frames:[];c.badges=Array.isArray(c.badges)?c.badges:[];c.show=Array.isArray(c.show)?c.show:[];c.frame=c.frame||'basic';return c;}
+function ownedFrames(p){const c=getCos(p),o=['basic'].concat(c.frames);if(achOk('w10'))o.push('gold');if(Object.keys(p.evDone||{}).length)o.push('event');if(getFriends().length>=5)o.push('friends');return [...new Set(o)];}
+function ownedBadges(p){const c=getCos(p);return Object.keys(BADGES).filter(k=>c.badges.includes(k)||(BADGES[k].c&&BADGES[k].c()));}
+function myFrame(p){p=p||getProf();const f=getCos(p).frame;return ownedFrames(p).includes(f)?f:'basic';}
+function myBadges(p){p=p||getProf();const ob=ownedBadges(p);return getCos(p).show.filter(b=>ob.includes(b)).slice(0,3);}
+function frameClass(el,f){for(const k of Object.keys(FRAMES))el.classList.remove('fr-'+k);el.classList.add('fr-'+(FRAMES[f]?f:'basic'));}
+function badgeHtml(list){return list.filter(b=>BADGES[b]).map(b=>`<span class="bdg" title="${BADGES[b].n}">${BADGES[b].ic}</span>`).join('');}
+function buildCosmetics(){
+  const p=getProf(),c=getCos(p),of=ownedFrames(p),ob=ownedBadges(p),cur=myFrame(p),shown=myBadges(p);
+  $('cosFrames').innerHTML=Object.keys(FRAMES).map(k=>`<button class="cosf${of.includes(k)?'':' lk'}${k===cur?' on':''}" data-f="${k}" title="${FRAMES[k].n}: ${FRAMES[k].src}"><canvas width="44" height="44" class="avf fr-${k}"></canvas><small>${of.includes(k)?FRAMES[k].n:'🔒'}</small></button>`).join('');
+  $('cosFrames').querySelectorAll('canvas').forEach(cv=>drawAvatar(cv,p.av,1.5));
+  $('cosFrames').querySelectorAll('.cosf').forEach(b=>b.onclick=()=>{const k=b.dataset.f;if(!ownedFrames(getProf()).includes(k)){showToast('🔒 '+FRAMES[k].src);return;}
+    const q=getProf();getCos(q).frame=k;setProf(q);sfx('click');buildProfile();refreshHub();});
+  $('cosBadges').innerHTML=Object.keys(BADGES).map(k=>`<button class="cosb${ob.includes(k)?'':' lk'}${shown.includes(k)?' on':''}" data-b="${k}" title="${BADGES[k].n}: ${BADGES[k].src}"><span>${ob.includes(k)?BADGES[k].ic:'🔒'}</span><small>${BADGES[k].n}</small></button>`).join('');
+  $('cosBadges').querySelectorAll('.cosb').forEach(b=>b.onclick=()=>{const k=b.dataset.b,q=getProf(),cc=getCos(q);if(!ownedBadges(q).includes(k)){showToast('🔒 '+BADGES[k].src);return;}
+    if(cc.show.includes(k))cc.show=cc.show.filter(x=>x!==k);else{cc.show=myBadges(q).concat([k]);if(cc.show.length>3)cc.show.shift();}
+    setProf(q);sfx('click');buildProfile();refreshHub();});
+  $('cosInfo').textContent='Marcos: '+of.length+'/'+Object.keys(FRAMES).length+' · Insignias: '+ob.length+'/'+Object.keys(BADGES).length+' (puedes mostrar 3)';
+}
+/* ================= PASE DE TEMPORADA ================= */
+const PASS_LV=30,PASS_XP=250,PASS_PRICE=600;
+const SEASON_N=['Año Nuevo','San Valentín','Primavera','Lluvias','Flores','Verano','Playa','Fiestas','Otoño','Halloween','Cosecha','Invierno'];
+const SEASON_IC=['🎆','💝','🌱','☔','🌸','☀️','🏖️','🎉','🍂','🎃','🥕','❄️'];
+const seasonId=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1);};
+function getSeason(p){if(!p.season||p.season.id!==seasonId())p.season={id:seasonId(),xp:0,cf:[],cp:[],gold:false};const s=p.season;s.cf=s.cf||[];s.cp=s.cp||[];return s;}
+const passLevel=xp=>Math.min(PASS_LV,Math.floor(xp/PASS_XP));
+const PASS_R=(()=>{const r=[];for(let l=1;l<=PASS_LV;l++)r.push({f:l%5===0?{coins:80}:(l%2?{coins:30}:{exp:60}),p:{coins:40}});
+  const set=(l,t,v)=>{r[l-1][t]=v;};
+  set(10,'f',{frame:'carrot'});set(20,'f',{frame:'night'});set(30,'f',{badge:'season',coins:150});
+  set(5,'p',{frame:'ice'});set(10,'p',{coins:120,exp:200});set(15,'p',{frame:'sakura'});set(20,'p',{title:'Estrella de temporada'});set(25,'p',{coins:200});
+  set(30,'p',{frame:'rainbow',badge:'goldpass',title:'Leyenda dorada'});return r;})();
+function rewardHtml(r){let h='';if(r.coins)h+=`<span><i class="cn"></i>${r.coins}</span>`;if(r.exp)h+=`<span><i class="xi"></i>${r.exp}</span>`;
+  if(r.frame)h+=`<span class="rf"><i class="avmini fr-${r.frame}"></i>Marco</span>`;if(r.badge)h+=`<span>${BADGES[r.badge].ic} Insignia</span>`;if(r.title)h+=`<span>🏅 Título</span>`;return h;}
+function giveCos(r,p){if(r.coins)p.coins+=r.coins;if(r.exp)for(const k of KINDS)p.uxp[k]+=r.exp;const c=getCos(p);
+  if(r.frame&&!c.frames.includes(r.frame))c.frames.push(r.frame);if(r.badge&&!c.badges.includes(r.badge))c.badges.push(r.badge);if(r.title&&!p.titles.includes(r.title))p.titles.push(r.title);}
+function passClaimable(p){p=p||getProf();const s=getSeason(p),lv=passLevel(s.xp);let n=0;for(let l=1;l<=lv;l++){if(!s.cf.includes(l))n++;if(s.gold&&!s.cp.includes(l))n++;}return n;}
+function updatePassBadge(){const n=passClaimable();const b=$('passBadge');b.textContent=n>9?'9+':n;b.style.display=n?'':'none';}
+function claimPass(l,t){const p=getProf(),s=getSeason(p);if(l>passLevel(s.xp))return false;
+  if(t==='f'){if(s.cf.includes(l))return false;s.cf.push(l);giveCos(PASS_R[l-1].f,p);}
+  else{if(!s.gold||s.cp.includes(l))return false;s.cp.push(l);giveCos(PASS_R[l-1].p,p);}
+  setProf(p);return true;}
+function buildPass(){
+  const p=getProf(),s=getSeason(p),lv=passLevel(s.xp),m=new Date().getMonth();setProf(p);
+  $('passName').textContent=SEASON_IC[m]+' TEMPORADA DE '+SEASON_N[m].toUpperCase();
+  $('passLv').textContent=lv;const into=lv>=PASS_LV?PASS_XP:s.xp-lv*PASS_XP;
+  $('passF').style.width=(into/PASS_XP*100)+'%';$('passT').textContent=lv>=PASS_LV?'¡PASE COMPLETO!':into+' / '+PASS_XP+' pts';
+  const end=new Date(new Date().getFullYear(),m+1,1),days=Math.max(0,Math.ceil((end-new Date())/86400000));$('passLeft').textContent='Termina en '+days+' días';
+  $('passBuy').innerHTML=s.gold?'✔ PASE DORADO ACTIVO':`🏆 DESBLOQUEAR PASE DORADO · <i class="cn"></i> ${PASS_PRICE}`;$('passBuy').classList.toggle('on',s.gold);
+  let h='';
+  for(let l=1;l<=PASS_LV;l++){const r=PASS_R[l-1],reach=l<=lv;
+    const fs=s.cf.includes(l)?'got':reach?'ok':'lk',ps=s.cp.includes(l)?'got':!s.gold?'gl':reach?'ok':'lk';
+    h+=`<div class="pcol${l===lv?' cur':''}"><b>${l}</b><button class="pcell ${fs}" data-l="${l}" data-t="f">${rewardHtml(r.f)}${fs==='got'?'<i class="pk">✔</i>':''}</button>
+      <button class="pcell gold ${ps}" data-l="${l}" data-t="p">${rewardHtml(r.p)}${ps==='got'?'<i class="pk">✔</i>':ps==='gl'?'<i class="pk">🔒</i>':''}</button></div>`;}
+  $('passTrack').innerHTML=h;
+  $('passTrack').querySelectorAll('.pcell.ok').forEach(b=>b.onclick=()=>{if(claimPass(+b.dataset.l,b.dataset.t)){sfx('coins');buildPass();refreshHub();}});
+  const cur=$('passTrack').querySelector('.pcol.cur');if(cur){const tr=$('passTrack');tr.scrollLeft=Math.max(0,cur.getBoundingClientRect().left-tr.getBoundingClientRect().left+tr.scrollLeft-tr.clientWidth/2+43);}
+  $('passAll').style.display=passClaimable(p)?'':'none';
+  updatePassBadge();
+}
+$('passBuy').onclick=()=>{const p=getProf(),s=getSeason(p);if(s.gold)return;
+  if(p.coins<PASS_PRICE){showToast('Te faltan <i class="cn"></i> '+(PASS_PRICE-p.coins)+' quilates');sfx('leak');return;}
+  p.coins-=PASS_PRICE;s.gold=true;setProf(p);sfx('win');showToast('🏆 <b>¡Pase dorado desbloqueado!</b>');buildPass();refreshHub();};
+$('passAll').onclick=()=>{const p0=getProf(),s=getSeason(p0),lv=passLevel(s.xp);let n=0;for(let l=1;l<=lv;l++){if(claimPass(l,'f'))n++;if(claimPass(l,'p'))n++;}if(n){sfx('coins');showToast('🎫 '+n+' premios reclamados');}buildPass();refreshHub();};
+$('hubPass').onclick=()=>{sfx('click');menuScreen('mPass');buildPass();};
+$('passBack').onclick=()=>{sfx('click');showMenu();};
 $('heroBack').onclick=()=>{sfx('click');showMenu();};
 // ---- colección de Umas (EXP y desbloqueos) ----
 const UCAT={kaze:['🏃','VELOCIDAD'],luna:['🎯','ALCANCE'],hana:['💥','AREA'],stella:['🎤','APOYO'],yuki:['💥','AREA'],mame:['🎤','APOYO'],rin:['🎯','ALCANCE'],kiri:['🏃','VELOCIDAD']};
