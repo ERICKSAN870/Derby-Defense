@@ -957,8 +957,8 @@ const TOWERS={
         ['Haru Oscura',7500,'Despierta su lado oscuro: el doble de rápida, +3 daño y +3 perforación.',s=>{s.rate*=0.5;s.dmg+=3;s.pierce+=3}]]},
       {name:'Precisión',ups:[
         ['Ojos atentos',100,'+25 de alcance.',s=>{s.range+=25}],
-        ['Detectar camuflaje',220,'Ve enemigos camuflados. ¡Nuevo look: overol!',s=>{s.camo=true}],
-        ['Triple dardo',500,'Lanza 3 dardos y alcanza aéreos.',s=>{s.multi=3;s.antiAir=true}],
+        ['Detectar camuflaje',220,'Ve enemigos camuflados.',s=>{s.camo=true}],
+        ['Triple dardo',500,'Lanza 3 dardos y alcanza aéreos. ¡Nuevo look: overol!',s=>{s.multi=3;s.antiAir=true}],
         ['Tormenta de dardos',2800,'Lanza 6 dardos con +1 daño.',s=>{s.multi=6;s.dmg+=1}],
         ['Haru Militar',7000,'Fuego de comando: 8 dardos, +2 daño y +60 de alcance.',s=>{s.multi=8;s.dmg+=2;s.range+=60}]]},
       {name:'Fuerza',ups:[
@@ -2215,7 +2215,7 @@ const HARU={ok:false,img:{},pend:[],
     im.src=src;HARU.img[k]=im;}
 })();
 // Look según las mejoras: [nivel mínimo, look] por camino (Velocidad, Precisión, Fuerza). Gana el camino más alto.
-const HARU_RULES=[[[5,'oscura'],[3,'boxeadora']],[[5,'militar'],[2,'zanahoria']],[[5,'yacute'],[3,'cantante']]];
+const HARU_RULES=[[[5,'oscura'],[3,'boxeadora']],[[5,'militar'],[3,'zanahoria']],[[5,'yacute'],[3,'cantante']]];
 function haruForm(tiers){let best='golpe',bt=0;tiers.forEach((v,i)=>{for(const[th,f]of HARU_RULES[i])if(v>=th){if(v>bt){bt=v;best=f;}break;}});return best;}
 const HARU_COL=[2,1,0,7,6,5,4,3];
 function haruBlit(c,form,ang,atk,x,foot){const im=HARU.img['b_'+form];
@@ -3629,12 +3629,19 @@ function buildUma(){
   d.paths.forEach((p,i)=>{
     h+=`<div class="ucol"><div class="uph px">${pxUp(p.name)}</div>`;
     p.ups.forEach((u,j)=>{const tier=j+1;
-      if(tier<=un[i])h+=`<div class="ucell ok" title="${u[2]}"><span class="un">${u[0]}</span><span class="us">✔ <i class="mn"></i>${u.b}</span></div>`;
+      const hf=k==='kaze'?(HARU_RULES[i].find(r=>r[0]===tier)||[])[1]:'';const fa=hf?` data-f="${hf}" style="cursor:pointer"`:'';const fl=hf?' 👗':'';
+      if(tier<=un[i]||(tier>4&&un[i]>=4))h+=`<div class="ucell ok" title="${u[2]}"${fa}><span class="un">${u[0]}${fl}</span><span class="us">✔ <i class="mn"></i>${u.b}</span></div>`;
+      else if(tier>4)h+=`<div class="ucell lock" title="${u[2]}"${fa}><span class="un">🔒 ${u[0]}${fl}</span><span class="us">Desbloquea el nivel 4</span></div>`;
       else if(tier===un[i]+1){const c=unlockCost(k,tier);
-        h+=`<div class="ucell buy" title="${u[2]}"><span class="un">${u[0]}</span><button class="ubuy" data-p="${i}"${xp<c?' disabled':''}>🔓 ${c.toLocaleString('es')} <i class="xi"></i></button></div>`;}
-      else h+=`<div class="ucell lock" title="${u[2]}"><span class="un">🔒 ${u[0]}</span><span class="us">Desbloquea la anterior</span></div>`;});
+        h+=`<div class="ucell buy" title="${u[2]}"${fa}><span class="un">${u[0]}${fl}</span><button class="ubuy" data-p="${i}"${xp<c?' disabled':''}>🔓 ${c.toLocaleString('es')} <i class="xi"></i></button></div>`;}
+      else h+=`<div class="ucell lock" title="${u[2]}"${fa}><span class="un">🔒 ${u[0]}${fl}</span><span class="us">Desbloquea la anterior</span></div>`;});
     h+='</div>';});
   $('upaths').innerHTML=h;
+  // Haru: tocar una mejora con 👗 (niveles 3 y 5) muestra ese look; tocarla otra vez vuelve al uniforme base
+  $('upaths').querySelectorAll('.ucell[data-f]').forEach(cel=>cel.onclick=ev=>{if(ev.target.closest('.ubuy'))return;
+    const f=cel.classList.contains('on')?'golpe':cel.dataset.f;$('upaths').querySelectorAll('.ucell.on').forEach(x=>{x.classList.remove('on');x.style.outline='';});
+    if(f!=='golpe'){cel.classList.add('on');cel.style.outline='3px solid #ff8fb1';}
+    sfx('click');haruIcon($('ucv'),'r_'+f,2);});
   $('upaths').querySelectorAll('.ubuy').forEach(b=>b.onclick=()=>{
     const p=getProf(),i=+b.dataset.p,tier=p.unl[k][i]+1,c=unlockCost(k,tier);if(p.uxp[k]<c||tier>4)return;
     p.uxp[k]-=c;p.unl[k][i]=tier;setProf(p);sfx('upgrade');buildUma();});
