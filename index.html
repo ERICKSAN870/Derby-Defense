@@ -945,25 +945,28 @@ function waterDepth(x,y){
 }
 
 const TOWERS={
-  kaze:{name:'Kaze Hayate',role:'Sprinter',desc:'Dardos rápidos a corta distancia',cost:200,
+  kaze:{name:'Haru',role:'Sprinter',desc:'Dardos rápidos a corta distancia',cost:200,
     hair:'#ff6f91',eye:'#c2185b',acc:'#ffd54f',accType:'ribbon',race:['#ff4f81','#ffffff','#ffd54f'],
     base:{range:115,rate:0.5,dmg:1,pierce:1,type:'phys',proj:'dart',pspeed:620,multi:1},
     paths:[
       {name:'Velocidad',ups:[
         ['Zancada rápida',140,'Ataca un 25% más rápido.',s=>{s.rate*=0.75}],
         ['Ritmo explosivo',260,'Aún más rápida.',s=>{s.rate*=0.7}],
-        ['Último sprint',800,'Velocidad brutal y +1 daño.',s=>{s.rate*=0.6;s.dmg+=1}],
-        ['Velocidad divina',2600,'Ráfaga imparable y +2 perforación.',s=>{s.rate*=0.45;s.pierce+=2}]]},
+        ['Último sprint',800,'Velocidad brutal y +1 daño. ¡Nuevo look: boxeadora!',s=>{s.rate*=0.6;s.dmg+=1}],
+        ['Velocidad divina',2600,'Ráfaga imparable y +2 perforación.',s=>{s.rate*=0.45;s.pierce+=2}],
+        ['Haru Oscura',7500,'Despierta su lado oscuro: el doble de rápida, +3 daño y +3 perforación.',s=>{s.rate*=0.5;s.dmg+=3;s.pierce+=3}]]},
       {name:'Precisión',ups:[
         ['Ojos atentos',100,'+25 de alcance.',s=>{s.range+=25}],
-        ['Detectar camuflaje',220,'Ve enemigos camuflados.',s=>{s.camo=true}],
+        ['Detectar camuflaje',220,'Ve enemigos camuflados. ¡Nuevo look: overol!',s=>{s.camo=true}],
         ['Triple dardo',500,'Lanza 3 dardos y alcanza aéreos.',s=>{s.multi=3;s.antiAir=true}],
-        ['Tormenta de dardos',2800,'Lanza 6 dardos con +1 daño.',s=>{s.multi=6;s.dmg+=1}]]},
+        ['Tormenta de dardos',2800,'Lanza 6 dardos con +1 daño.',s=>{s.multi=6;s.dmg+=1}],
+        ['Haru Militar',7000,'Fuego de comando: 8 dardos, +2 daño y +60 de alcance.',s=>{s.multi=8;s.dmg+=2;s.range+=60}]]},
       {name:'Fuerza',ups:[
         ['Dardos afilados',150,'+1 perforación.',s=>{s.pierce+=1}],
         ['Dardos de acero',380,'Atraviesan conos y vallas.',s=>{s.armorPierce=true}],
-        ['Dardo gigante',950,'+2 daño y +3 perforación.',s=>{s.dmg+=2;s.pierce+=3;s.big=true}],
-        ['Dardo meteoro',3200,'+5 daño y triple daño a jefes.',s=>{s.dmg+=5;s.bossMult=3}]]}
+        ['Dardo gigante',950,'+2 daño y +3 perforación. ¡Nuevo look: cantante!',s=>{s.dmg+=2;s.pierce+=3;s.big=true}],
+        ['Dardo meteoro',3200,'+5 daño y triple daño a jefes.',s=>{s.dmg+=5;s.bossMult=3}],
+        ['Haru Yacute',8000,'¡Poder Yacute!: +8 daño, +5 perforación y daño x5 a jefes.',s=>{s.dmg+=8;s.pierce+=5;s.bossMult=5}]]}
     ]},
   luna:{name:'Luna Silverline',role:'Stayer',desc:'Francotiradora de largo alcance',cost:320,
     hair:'#d7dfee',eye:'#3949ab',acc:'#5c6bc0',accType:'star',race:['#283593','#e8eaf6','#90caf9'],
@@ -1682,7 +1685,7 @@ function newGame(diff,save,mapId,mode){
   document.getElementById('overlay').style.display='none';
   document.getElementById('spdTxt').textContent='x1';
   document.getElementById('diffTxt').textContent='RONDA · '+dm.n+(S.mode!=='std'?' '+S.gm.ic:'');
-  if(save){S.loading=true;for(const o of save.towers){const t=placeTower(o.kind,o.x,o.y);t.tiers=o.tiers.map(v=>Math.max(0,Math.min(4,v|0)));t.mode=(o.mode|0)%4;t.spent=o.spent||t.spent;if(t.hero){t.hl=Math.max(1,Math.min(20,o.hl|0||1));t.xp=o.xp||0;}if(o.aim)t.aim=o.aim;computeStats(t);if(o.cd)for(const k in o.cd)if(k in t.cd)t.cd[k]=+o.cd[k]||0;}
+  if(save){S.loading=true;for(const o of save.towers){const t=placeTower(o.kind,o.x,o.y);t.tiers=o.tiers.map((v,i)=>Math.max(0,Math.min(tierMax(o.kind,i),v|0)));t.mode=(o.mode|0)%4;t.spent=o.spent||t.spent;if(t.hero){t.hl=Math.max(1,Math.min(20,o.hl|0||1));t.xp=o.xp||0;}if(o.aim)t.aim=o.aim;computeStats(t);if(o.cd)for(const k in o.cd)if(k in t.cd)t.cd[k]=+o.cd[k]||0;}
     S.money=save.money;S.lives=save.lives;S.wave=save.wave;S.free=!!save.free;PARTS.length=0;S.loading=false;}
   renderShop();renderInfo();
 }
@@ -1763,13 +1766,15 @@ function computeStats(t){
   if(t.hero)t.s=heroStats(t.kind,t.hl);
   t.cd=t.cd||{};
   if(t.hero)t.abl=HERO[t.kind].abil.filter((id,i)=>t.hl>=(i?10:3));
-  else{const i4=t.tiers.indexOf(4);t.abl=i4>=0?[t.kind+i4]:[];}
+  else{const i4=t.tiers.findIndex(v=>v>=4);t.abl=i4>=0?[t.kind+i4]:[];}
   for(const id of t.abl)if(t.cd[id]===undefined)t.cd[id]=0;
 }
 const maxTier=t=>Math.max(...t.tiers);
+function tierMax(kind,i){const P=TOWERS[kind].paths;return P&&P[i]?P[i].ups.length:4;}
+function tierCap(kind,i){const u=S.unl&&S.unl[kind]?S.unl[kind][i]:99;return u>=4?tierMax(kind,i):u;}
 function canUp(t,i){
-  if(t.tiers[i]>=4)return false;
-  if(!t.hero&&S.unl&&S.unl[t.kind]&&t.tiers[i]>=S.unl[t.kind][i])return false;
+  if(t.tiers[i]>=tierMax(t.kind,i))return false;
+  if(!t.hero&&t.tiers[i]>=tierCap(t.kind,i))return false;
   const others=t.tiers.filter((v,j)=>j!==i&&v>0).length;
   if(t.tiers[i]===0&&others>=2)return false;
   if(t.tiers[i]>=2&&t.tiers.some((v,j)=>j!==i&&v>2))return false;
@@ -2197,6 +2202,29 @@ function umaPal(kind,lvl){
     C:shade(def.race[0],-0.3),Y:def.acc,F:def.acc,V:'=#fff59d',Q:'=#ec407a',Z:'#ffd54f',G:'=#e53935'};
 }
 const umaSpr=(kind,lvl,atk)=>spr('uma'+kind+lvl+(atk?1:0),()=>renderGrid(umaGrid(kind,lvl,atk),umaPal(kind,lvl)));
+// =================== HARU: sprites PNG propios (reemplaza el dibujo de la uma 'kaze') ===================
+// Hojas de batalla: 8 columnas (S,SE,E,NE,N,NO,O,SO) x 2 filas (reposo, ataque), cuadros de 40x44.
+const HARU={ok:false,img:{},pend:[],
+  forms:{golpe:'Uniforme marinero',zanahoria:'Overol',boxeadora:'Boxeadora',cantante:'Cantante',oscura:'Haru Oscura',militar:'Haru Militar',yacute:'Haru Yacute'}};
+(function(){const base='sprites/haru/',L=[['cabeza',base+'cabeza.png']];
+  for(const f of Object.keys(HARU.forms)){L.push(['b_'+f,base+'batalla/'+f+'.png']);L.push(['r_'+f,base+'retratos/'+f+'.png']);}
+  let n=L.length;
+  for(const[k,src]of L){const im=new Image();
+    im.onload=()=>{if(--n===0){HARU.ok=true;const p=HARU.pend;HARU.pend=[];for(const f of p){try{f();}catch(e){}}}};
+    im.onerror=()=>console.warn('Haru: no se pudo cargar',src);
+    im.src=src;HARU.img[k]=im;}
+})();
+// Look según las mejoras: [nivel mínimo, look] por camino (Velocidad, Precisión, Fuerza). Gana el camino más alto.
+const HARU_RULES=[[[5,'oscura'],[3,'boxeadora']],[[5,'militar'],[2,'zanahoria']],[[5,'yacute'],[3,'cantante']]];
+function haruForm(tiers){let best='golpe',bt=0;tiers.forEach((v,i)=>{for(const[th,f]of HARU_RULES[i])if(v>=th){if(v>bt){bt=v;best=f;}break;}});return best;}
+const HARU_COL=[2,1,0,7,6,5,4,3];
+function haruBlit(c,form,ang,atk,x,foot){const im=HARU.img['b_'+form];
+  c.drawImage(im,HARU_COL[((Math.round(ang/(Math.PI/4))%8)+8)%8]*40,atk?44:0,40,44,Math.round(x-20),Math.round(foot-42),40,44);}
+function haruFit(canvas,key,pad){const c=canvas.getContext('2d'),im=HARU.img[key];c.clearRect(0,0,canvas.width,canvas.height);
+  const sc=Math.min((canvas.width-2*pad)/im.width,(canvas.height-2*pad)/im.height),w=Math.round(im.width*sc),h=Math.round(im.height*sc);
+  c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(im,Math.round((canvas.width-w)/2),Math.round((canvas.height-h)/2),w,h);c.imageSmoothingEnabled=false;}
+function haruIcon(canvas,key,pad){if(HARU.ok){haruFit(canvas,key,pad);return true;}
+  HARU.pend.push(()=>{if(canvas.isConnected)haruFit(canvas,key,pad);});return false;}
 const pedSpr=kind=>spr('ped'+kind,()=>{const g=G_(24,9);gell(g,11.5,4.5,11.5,4,'G');gell(g,11.5,3,10,2.2,'X');gell(g,11.5,3,8.4,1.5,'T');
   return renderGrid(g,{G:'#b8a58c',X:TOWERS[kind].race[0],T:'=#e6d6bd'});});
 
@@ -2620,10 +2648,11 @@ function drawTower(c,t,T){
   const atk=t.anim>0;
   const u=umaSpr(t.kind,lvl,atk);
   const flip=Math.cos(t.ang)<-0.05;
-  blit(c,u,x-u.width/2,y+2-u.height+bob-(atk?1:0),flip);
+  if(t.kind==='kaze'&&HARU.ok){const hb=stunned?0:-Math.round(Math.abs(Math.sin(T*3.2+t.id*0.7))*2);haruBlit(c,haruForm(t.tiers),t.ang,atk,x,y+2+hb);}
+  else blit(c,u,x-u.width/2,y+2-u.height+bob-(atk?1:0),flip);
   // pips de mejora
   if(t.hero){const lb='NV'+t.hl;c.fillStyle=OUTLINE;c.fillRect(Math.round(x-lb.length*2)-2,Math.round(y+6),lb.length*4+3,7);pxText(c,lb,Math.round(x-lb.length*2),Math.round(y+7),'#ffd54f');}
-  else for(let i=0;i<3;i++)for(let k=0;k<t.tiers[i];k++){c.fillStyle=OUTLINE;c.fillRect(Math.round(x-9+i*7+k*2)-1,Math.round(y+8)-1,3,3);c.fillStyle=PATH_COLS[i];c.fillRect(Math.round(x-9+i*7+k*2),Math.round(y+8),1,1);}
+  else{const g5=tierMax(t.kind,0)>4,gp=g5?11:7,gx=g5?-15:-9;for(let i=0;i<3;i++)for(let k=0;k<t.tiers[i];k++){c.fillStyle=OUTLINE;c.fillRect(Math.round(x+gx+i*gp+k*2)-1,Math.round(y+8)-1,3,3);c.fillStyle=PATH_COLS[i];c.fillRect(Math.round(x+gx+i*gp+k*2),Math.round(y+8),1,1);}}
   if(lvl>=3)for(let i=0;i<2;i++){const a=T*2.5+i*Math.PI;pstar(c,x+Math.cos(a)*13,y-16+Math.sin(a)*8,'#fff59d');}
   const top=y+2-u.height;
   if(stunned){pxText(c,'ZZZ',Math.round(x+6),Math.round(top-2+Math.sin(T*3)*1.5),'#80d8ff');}
@@ -2685,7 +2714,7 @@ function render(rdt){
   if(S.placing&&mouse.in){
     const ok=validSpot(mouse.x,mouse.y)&&S.money>=TOWERS[S.placing].cost;const x=mouse.x/2,y=mouse.y/2,r=Math.min(TOWERS[S.placing].base.range,700)/2;
     pdisc(c,x,y,r,ok?'rgba(102,255,102,0.18)':'rgba(255,68,68,0.22)');pcircle(c,x,y,r,ok?'#66ff66':'#ff4444',true);
-    c.globalAlpha=0.65;const ped=pedSpr(S.placing);blit(c,ped,x-ped.width/2,y-2);const u=umaSpr(S.placing,0,false);blit(c,u,x-u.width/2,y+2-u.height);c.globalAlpha=1;
+    c.globalAlpha=0.65;const ped=pedSpr(S.placing);blit(c,ped,x-ped.width/2,y-2);const u=umaSpr(S.placing,0,false);if(S.placing==='kaze'&&HARU.ok)haruBlit(c,'golpe',Math.PI/2,false,x,y+2);else blit(c,u,x-u.width/2,y+2-u.height);c.globalAlpha=1;
     if(!ok){pline(c,x-5,y-18,x+5,y-8,'#ff4444');pline(c,x+5,y-18,x-5,y-8,'#ff4444');}
     else if(lastPtr!=='mouse'){const tx='TOCA OTRA VEZ';c.fillStyle=OUTLINE;c.fillRect(Math.round(x-tx.length*2)-2,Math.round(y-46),tx.length*4+3,8);pxText(c,tx,Math.round(x-tx.length*2),Math.round(y-45),'#7cfc6a');}
   }
@@ -2746,13 +2775,15 @@ cv.addEventListener('click',ev=>{
   let found=null;for(const t of S.towers)if(dist(t.x,t.y-14,p.x,p.y)<26)found=t;
   S.sel=found;renderInfo();
 });
-function drawPortrait(canvas,kind,lvl,scale){
+function drawPortrait(canvas,kind,lvl,scale,t){
+  if(kind==='kaze'&&haruIcon(canvas,t?'r_'+haruForm(t.tiers):(canvas.id==='ucv'?'r_golpe':'cabeza'),2))return;
   const c=canvas.getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,canvas.width,canvas.height);
   const s=umaSpr(kind,lvl,false);const w=s.width*scale,h=s.height*scale;
   c.drawImage(s,Math.round((canvas.width-w)/2),Math.round((canvas.height-h)/2),w,h);
 }
 // Casilla de la tienda: retrato que llena la casilla (se recortan los pies, como en Bloons)
 function drawTile(canvas,kind){
+  if(kind==='kaze'&&haruIcon(canvas,'cabeza',3))return;
   const c=canvas.getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,canvas.width,canvas.height);
   const s=umaSpr(kind,TOWERS[kind].hero?3:0,false);c.drawImage(s,Math.round((canvas.width-s.width*2)/2),2,s.width*2,s.height*2);
 }
@@ -2808,23 +2839,23 @@ function renderInfo(){
   if(t.x>W*0.55){upg.style.left='8px';upg.style.right='';}else{upg.style.right='8px';upg.style.left='';}
   if(t.hero){renderHeroInfo(t,upg);return;}
   let h=`<div class="uhead"><div class="tname">${def.name.toUpperCase()}</div><button class="x" id="closeUpg" title="Cerrar (Esc)">✕</button></div>`;
-  h+=`<div class="card"><canvas id="pcv" width="78" height="96"></canvas><div class="mid"><div class="outf">${def.role} · 👗 ${outfit(def,maxTier(t)).name}${maxTier(t)>=4?' 👑':''}</div>
+  h+=`<div class="card"><canvas id="pcv" width="78" height="96"></canvas><div class="mid"><div class="outf">${def.role} · 👗 ${t.kind==='kaze'?HARU.forms[haruForm(t.tiers)]:outfit(def,maxTier(t)).name}${maxTier(t)>=4?' 👑':''}</div>
       <div class="tgt"><button class="arr" id="tgtPrev">◀</button><b>${MODES[t.mode].toUpperCase()}</b><button class="arr" id="tgtNext">▶</button></div></div></div>`;
   h+=`<div class="tstats" id="tstats"></div>`;
   if(t.kind==='rin')h+=`<button class="aimBtn${S.aiming===t?' on':''}" id="aimBtn">🎯 ${S.aiming===t?'TOCA EL MAPA':'ELEGIR OBJETIVO'}</button>`;
   def.paths.forEach((p,i)=>{
-    const tier=t.tiers[i];let pips='';for(let k=0;k<4;k++)pips+=`<span class="${k<tier?'on':''}"></span>`;
+    const tier=t.tiers[i];let pips='';for(let k=0;k<p.ups.length;k++)pips+=`<span class="${k<tier?'on':''}"></span>`;
     const cur=tier>0?p.ups[tier-1][0]:'Sin mejorar';
     h+=`<div class="prow"><div class="pcur" title="${p.name}"><div class="pn">${p.name}: ${cur}</div><div class="pips">${pips}</div></div><div class="pnext">`;
-    if(tier>=4)h+='<div class="maxed">MÁXIMO</div>';
-    else if(S.unl&&S.unl[t.kind]&&tier>=S.unl[t.kind][i])h+='<div class="locked" title="Desbloquéala con EXP en el menú: Colección de Umas">🔒 Colección</div>';
+    if(tier>=p.ups.length)h+='<div class="maxed">MÁXIMO</div>';
+    else if(tier>=tierCap(t.kind,i))h+='<div class="locked" title="Desbloquéala con EXP en el menú: Colección de Umas">🔒 Colección</div>';
     else if(!canUp(t,i))h+='<div class="locked">🔒 Bloqueada</div>';
     else{const u=p.ups[tier];h+=`<button class="up" data-p="${i}" title="${u[2]}">${u[0]}<span class="cost"><i class="mn"></i>${u[1]}</span></button>`;}
     h+='</div></div>';
   });
   h+=`<div class="sellRow"><div class="val"><i class="mn"></i>${Math.floor(t.spent*0.7)}</div><button id="sellBtn" class="sell"${S.gm.nosell?' disabled title="Modo sin vender"':''}>${S.gm.nosell?'🚫':'VENDER'}</button></div>`;
   upg.innerHTML=h;
-  drawPortrait(document.getElementById('pcv'),t.kind,maxTier(t),3);
+  drawPortrait(document.getElementById('pcv'),t.kind,maxTier(t),3,t);
   const ab=document.getElementById('aimBtn');if(ab)ab.onclick=()=>{S.aiming=S.aiming===t?null:t;sfx('click');renderInfo();};
   document.getElementById('tgtPrev').onclick=()=>{t.mode=(t.mode+3)%4;S.dirty=true;renderInfo();};
   document.getElementById('tgtNext').onclick=()=>{t.mode=(t.mode+1)%4;S.dirty=true;renderInfo();};
@@ -2832,7 +2863,8 @@ function renderInfo(){
   document.getElementById('sellBtn').onclick=()=>{S.money+=Math.floor(t.spent*0.7);S.towers=S.towers.filter(o=>o!==t);sfx('sell');S.sold=true;S.dirty=true;burst(t.x,t.y,'#ffd54f',12,1);S.sel=null;renderInfo();};
   upg.querySelectorAll('button.up').forEach(b=>b.onclick=()=>{
     const i=+b.dataset.p;if(!canUp(t,i))return;const u=def.paths[i].ups[t.tiers[i]];if(S.money<u[1])return;
-    S.money-=u[1];t.spent+=u[1];S.dirty=true;const before=maxTier(t);t.tiers[i]++;computeStats(t);if(t.tiers[i]>=4)S.flags.tier4=true;
+    S.money-=u[1];t.spent+=u[1];S.dirty=true;const before=maxTier(t),fBefore=t.kind==='kaze'?haruForm(t.tiers):'';t.tiers[i]++;computeStats(t);
+    if(t.kind==='kaze'){const fa=haruForm(t.tiers);if(fa!==fBefore)addText(t.x,t.y-30,'¡'+HARU.forms[fa]+'!','#ff8fb1',14,1.6,3.2);}if(t.tiers[i]>=4)S.flags.tier4=true;
     burst(t.x,t.y,'#fff59d',24,1.5);sfx('upgrade');
     const after=maxTier(t);
     if(after>before){const msg=['','¡Accesorio nuevo!','¡Uniforme escolar!','¡Traje de carrera!','¡Corona y aura!'][after];if(msg)addText(t.x,t.y,msg,'#ffd54f',14,1.4,3.2);}
@@ -2962,7 +2994,7 @@ function buildHeroes(){
 $('heroBtn').onclick=()=>{sfx('click');heroView=getProf().sel;buildHeroes();menuScreen('mHero');};
 /* ================= PANTALLA PRINCIPAL Y PERFIL ================= */
 function plLevel(x){let l=1,need=450;while(x>=need&&l<99){x-=need;l++;need=300+l*150;}return{l,cur:x,need};}
-function drawAvatar(cv,k,scale){const c=cv.getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,cv.width,cv.height);
+function drawAvatar(cv,k,scale){if(k==='kaze'&&haruIcon(cv,'cabeza',1))return;const c=cv.getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,cv.width,cv.height);
   const s=umaSpr(k,3,false);c.drawImage(s,Math.round((cv.width-s.width*scale)/2),Math.round(cv.height*0.04),s.width*scale,s.height*scale);}
 function avatarList(){const pf=getProf();return KINDS.concat(HERO_IDS.filter(h=>pf.owned.includes(h)));}
 function fillLevel(pf,lv,fill,txt){const L=plLevel(pf.pxp);$(lv).textContent=L.l;$(fill).style.width=(L.cur/L.need*100)+'%';$(txt).textContent=L.cur.toLocaleString('es')+'/'+L.need.toLocaleString('es');}
@@ -2986,7 +3018,7 @@ function hubLoop(){
   const pf=getProf(),run=KINDS.concat([pf.sel]);const P=PATHS[0];
   run.forEach((k,i)=>{const d=(T*(80+i*3)+i*55)%(P.len+200)-100;if(d<0)return;const p=posAt(d,0),n=posAt(d+6,0);
     const bob=Math.round(Math.abs(Math.sin(T*12+i))*3);
-    list.push({y:p.y,f:()=>{drawShadow(c,p.x/2,p.y/2+1,8,2);const s=umaSpr(k,3,Math.floor(T*8+i)%2===0);blit(c,s,p.x/2-s.width/2,p.y/2+2-s.height-bob,n.x<p.x);}});});
+    list.push({y:p.y,f:()=>{drawShadow(c,p.x/2,p.y/2+1,8,2);if(k==='kaze'&&HARU.ok){haruBlit(c,'golpe',n.x<p.x?Math.PI:0,false,p.x/2,p.y/2+2-bob);return;}const s=umaSpr(k,3,Math.floor(T*8+i)%2===0);blit(c,s,p.x/2-s.width/2,p.y/2+2-s.height-bob,n.x<p.x);}});});
   list.sort((a,b)=>a.y-b.y);for(const o of list)o.f();
   const v=$('hubCv'),vc=v.getContext('2d');vc.imageSmoothingEnabled=false;vc.drawImage(hubBuf,0,0,v.width,v.height);
   requestAnimationFrame(hubLoop);
@@ -3257,11 +3289,11 @@ $('modeBack').onclick=()=>{sfx('click');buildDiff();menuScreen('mDiff');};
 /* ================= TUTORIAL ================= */
 const TUT=[
   {t:'¡Te damos la bienvenida a Derby Defense!',x:'Las zanahorias y sus amigos quieren llegar a la <b>META</b>. Tus Umas tienen que detenerlos antes. ¡Vamos a aprender en un momento!',next:true},
-  {t:'Elige a tu primera Uma',x:'Toca la casilla de <b>Kaze Hayate</b> (la del número 1) en la tienda.',hl:()=>document.querySelector('.shopBtn[data-k="kaze"]'),done:()=>S.placing==='kaze'||S.towers.some(t=>t.kind==='kaze')},
+  {t:'Elige a tu primera Uma',x:'Toca la casilla de <b>Haru</b> (la del número 1) en la tienda.',hl:()=>document.querySelector('.shopBtn[data-k="kaze"]'),done:()=>S.placing==='kaze'||S.towers.some(t=>t.kind==='kaze')},
   {t:'Colócala junto a la pista',x:'Toca el mapa en el <b>círculo amarillo</b>, cerca del camino. El círculo verde muestra hasta dónde ataca.<br><small>En celular: un toque para ver dónde va y otro para colocarla.</small>',hl:()=>$('game'),mark:true,done:()=>S.towers.some(t=>t.kind==='kaze')},
   {t:'¡Empieza la carrera!',x:'Pulsa el botón verde <b>▶</b> para que salga la primera oleada.',hl:()=>$('startBtn'),done:()=>S.waveActive||S.wave>=1},
-  {t:'Mira a Kaze en acción',x:'Cada enemigo derrotado te da <b>monedas</b>. Espera a que termine la oleada (puedes pulsar ⚡ para ir más rápido).',done:()=>S.wave>=1&&!S.waveActive},
-  {t:'Mejora a tu Uma',x:'Toca a <b>Kaze</b> en el mapa para abrir su panel de mejoras.',hl:()=>$('game'),done:()=>!!(S.sel&&S.sel.kind==='kaze')},
+  {t:'Mira a Haru en acción',x:'Cada enemigo derrotado te da <b>monedas</b>. Espera a que termine la oleada (puedes pulsar ⚡ para ir más rápido).',done:()=>S.wave>=1&&!S.waveActive},
+  {t:'Mejora a tu Uma',x:'Toca a <b>Haru</b> en el mapa para abrir su panel de mejoras.',hl:()=>$('game'),done:()=>!!(S.sel&&S.sel.kind==='kaze')},
   {t:'Compra una mejora',x:'Pulsa uno de los <b>botones verdes</b> del panel. Cada Uma tiene 3 ramas de mejoras y su ropa cambia al mejorar.',hl:()=>$('upg'),done:()=>S.towers.some(t=>t.kind==='kaze'&&t.tiers.some(v=>v>0))},
   {t:'Tu entrenador',x:'La <b>casilla dorada</b> es tu entrenador: solo puede haber uno y sube de nivel sola en cada oleada. Colócala cuando tengas monedas.',hl:()=>document.querySelector('.shopBtn.heroT'),done:()=>S.towers.some(t=>t.hero),next:true},
   {t:'Velocidad y pausa',x:'<b>⚡</b> acelera el juego (x1, x2, x3). Arriba a la derecha está <b>⏸</b>: la pausa con el volumen y las <b>oleadas automáticas</b>.',hl:()=>$('speedBtn'),next:true},
@@ -3337,7 +3369,7 @@ const EVENTS=[
   {id:'vida',ic:'💖',n:'Carrera de una vida',map:'prado',diff:'normal',mode:'life1',title:'Intocable',reward:250,
     d:'Una sola vida en el Prado. ¡Ni un enemigo puede llegar a la meta!'},
   {id:'gemelas',ic:'🛣️',n:'Doble o nada',map:'doble',diff:'normal',mode:'std',only:['kaze','luna'],title:'Gemelas veloces',reward:300,
-    d:'Doble Pista usando solo a Kaze y Luna (y tu entrenador).'}
+    d:'Doble Pista usando solo a Haru y Luna (y tu entrenador).'}
 ];
 function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);
   const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));return{y:t.getUTCFullYear(),w:Math.ceil(((t-y0)/86400000+1)/7)};}
@@ -3584,7 +3616,7 @@ function buildCol(){
   $('utabs').innerHTML=CTABS.map((t,i)=>`<button class="utab${i===colTab?' on':''}" data-t="${i}"><span>${t[0]}</span><b class="px">${t[1]}</b></button>`).join('');
   $('utabs').querySelectorAll('.utab').forEach(b=>b.onclick=()=>{sfx('click');colTab=+b.dataset.t;buildCol();});
   $('ugrid').querySelectorAll('.ucard[data-k]').forEach(b=>{const c=b.querySelector('canvas').getContext('2d');c.imageSmoothingEnabled=false;
-    const s=umaSpr(b.dataset.k,3,false);c.drawImage(s,Math.round((104-s.width*3)/2),Math.round((112-s.height*3)/2)+4,s.width*3,s.height*3);
+    const s=umaSpr(b.dataset.k,3,false);if(!(b.dataset.k==='kaze'&&haruIcon(b.querySelector('canvas'),'cabeza',8)))c.drawImage(s,Math.round((104-s.width*3)/2),Math.round((112-s.height*3)/2)+4,s.width*3,s.height*3);
     b.onclick=()=>{sfx('click');umaView=b.dataset.k;buildUma();menuScreen('mUma');};});
 }
 function buildUma(){
